@@ -7,6 +7,8 @@ const DOMAIN = 'https://wenoidaescorts.com';
 const BRAND = 'Escorts Hub Noida';
 const PHONE = '+91 99999 99999';
 const PHONE_CLEAN = '9999999999';
+const WHATSAPP = '+91 8218125815';
+const WHATSAPP_CLEAN = '8218125815';
 
 if (!fs.existsSync(indexPath)) {
   console.error('dist/index.html not found. Run vite build first.');
@@ -1115,8 +1117,8 @@ subRoutes.forEach((route) => {
             </div>
 
             <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between flex-wrap gap-4">
-              <span class="text-xs text-slate-600">Direct WhatsApp Assistance: <strong class="text-slate-900">${PHONE}</strong></span>
-              <a href="https://wa.me/${PHONE_CLEAN}" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm">
+              <span class="text-xs text-slate-600">Direct WhatsApp Assistance: <strong class="text-slate-900">${WHATSAPP}</strong></span>
+              <a href="https://wa.me/${WHATSAPP_CLEAN}" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm">
                 Connect on WhatsApp →
               </a>
             </div>
