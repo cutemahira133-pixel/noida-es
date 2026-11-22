@@ -1347,16 +1347,32 @@ subRoutes.forEach((route) => {
               `).join('')}
             </div>
 
-            <!-- Contextual Authority Callout to Master Noida Page -->
-            <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Central Noida Hub</span>
-                <h4 class="font-black text-slate-900 text-sm">Escorts in Noida — Master Authority Directory &amp; All 18 Sector Guides</h4>
-                <p class="text-xs text-slate-600">Access comprehensive hotel outcall coverage, companion categories, zero-advance COD terms, and verified profiles.</p>
+            <!-- Contextual Authority Callout to Master Noida Pages & 3000+ Word Deep Guides -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                <span class="text-[10px] font-black uppercase tracking-wider text-rose-800 bg-rose-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Primary Money Hub</span>
+                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-in-noida/" class="hover:text-rose-600 hover:underline">Escorts in Noida</a></h4>
+                <p class="text-xs text-slate-600 mb-2">Master authority directory, 18 sector logistics, 5-star hotel visitor rules, and genuine photo-verified independent models.</p>
+                <a href="/escorts-in-noida/" class="text-xs font-bold text-rose-700 hover:underline">Explore Escorts in Noida →</a>
               </div>
-              <a href="/escorts-in-noida/" class="shrink-0 px-4 py-2 rounded-lg bg-amber-600 text-white font-bold text-xs uppercase hover:bg-amber-500 transition-colors">
-                Explore Noida Hub →
-              </a>
+              <div class="p-4 rounded-xl bg-pink-50 border border-pink-200">
+                <span class="text-[10px] font-black uppercase tracking-wider text-pink-800 bg-pink-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Doorstep Outcalls</span>
+                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/call-girl-in-noida/" class="hover:text-pink-600 hover:underline">Call Girl in Noida</a></h4>
+                <p class="text-xs text-slate-600 mb-2">Verified 24/7 hotel doorstep service, transparent COD rates, zero advance token, and 20-min arrival near Sector 18 & 62.</p>
+                <a href="/call-girl-in-noida/" class="text-xs font-bold text-pink-700 hover:underline">Explore Call Girl in Noida →</a>
+              </div>
+              <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                <span class="text-[10px] font-black uppercase tracking-wider text-indigo-800 bg-indigo-200/80 px-2 py-0.5 rounded-full inline-block mb-1">VIP Corporate Hospitality</span>
+                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-service-in-noida/" class="hover:text-indigo-600 hover:underline">Escorts Service in Noida</a></h4>
+                <p class="text-xs text-slate-600 mb-2">Five-star executive companionship, air hostess models, and discrete hotel room visits along Noida-Greater Noida Expressway.</p>
+                <a href="/escorts-service-in-noida/" class="text-xs font-bold text-indigo-700 hover:underline">Explore Escorts Service →</a>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full inline-block mb-1">2026 Deep Authority Guides</span>
+                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="hover:text-amber-700 hover:underline">Noida Escorts 3500+ Word VIP Guide</a></h4>
+                <p class="text-xs text-slate-600 mb-2">Comprehensive 2026 hotel check-in protocols, anti-scam defense manual, realistic pricing tables, and 12 detailed FAQs.</p>
+                <a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="text-xs font-bold text-amber-800 hover:underline">Read Deep Guide →</a>
+              </div>
             </div>
           </section>
 
