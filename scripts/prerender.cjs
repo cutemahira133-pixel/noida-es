@@ -1334,6 +1334,54 @@ subRoutes.forEach((route) => {
               <p>
                 Whatever your companionship preference, our team guarantees transparent cash-on-delivery arrangements, verified real photographs, and prompt 20-minute dispatch across all 18 Noida sectors.
               </p>
+
+              <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-8 mb-3">Call Girl in Noida — 100% Real Photo Verified Doorstep Outcalls</h2>
+              <p>
+                When organizing companionship in Gautam Buddha Nagar, nothing rivals the comfort and safety of verified <strong><a href="/call-girl-in-noida/" class="text-rose-600 font-bold hover:underline">call girl in noida</a></strong> services. From executive suites at Radisson Blu Sector 18 to quiet private residences in Sector 137 along the Expressway, our models deliver punctual 20-minute arrival with zero advance token deposits. Browse our certified photo galleries, pick your preferred college model or elite hostess, and settle payment 100% in cash upon arrival.
+              </p>
+
+              <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-8 mb-3">Escorts Service in Noida — VIP 5-Star Corporate Hospitality</h2>
+              <p>
+                For corporate directors, multinational delegates, and business travelers visiting the tech hubs of Sector 62 and India Expo Mart, our <strong><a href="/escorts-service-in-noida/" class="text-indigo-600 font-bold hover:underline">escorts service in noida</a></strong> provides unmatched sophistication, fluent conversational etiquette, and discreet accompaniment for luxury dinners and overnight hotel stays.
+              </p>
+
+              <h3 class="text-lg font-black text-slate-900 mt-6 mb-2">2026 Official Cash-on-Delivery (COD) Tariff Matrix</h3>
+              <div class="overflow-x-auto my-4">
+                <table class="w-full text-left text-xs border-collapse border border-slate-200 bg-white rounded-xl">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold text-slate-800">
+                      <th class="p-2.5">Duration</th>
+                      <th class="p-2.5">College VIP Models</th>
+                      <th class="p-2.5">Corporate &amp; Air Hostess</th>
+                      <th class="p-2.5">Russian &amp; Foreign Escorts</th>
+                      <th class="p-2.5">Payment Terms</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-slate-600">
+                    <tr>
+                      <td class="p-2.5 font-bold text-slate-900">1 Hour (Quick Refresh)</td>
+                      <td class="p-2.5">₹4,000 – ₹6,000</td>
+                      <td class="p-2.5">₹7,000 – ₹9,000</td>
+                      <td class="p-2.5">₹10,000 – ₹14,000</td>
+                      <td class="p-2.5 font-bold text-emerald-700">100% Cash on Delivery</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-bold text-slate-900">2 Hours (Relaxed Session)</td>
+                      <td class="p-2.5">₹7,000 – ₹10,000</td>
+                      <td class="p-2.5">₹11,000 – ₹14,000</td>
+                      <td class="p-2.5">₹16,000 – ₹20,000</td>
+                      <td class="p-2.5 font-bold text-emerald-700">100% Cash on Delivery</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-bold text-slate-900">Full Night (Overnight 8–10 Hrs)</td>
+                      <td class="p-2.5">₹15,000 – ₹22,000</td>
+                      <td class="p-2.5">₹22,000 – ₹30,000</td>
+                      <td class="p-2.5">₹35,000 – ₹50,000</td>
+                      <td class="p-2.5 font-bold text-emerald-700">Zero Advance Token</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
 

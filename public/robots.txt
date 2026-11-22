@@ -81,3 +81,5 @@ Sitemap: https://wenoidaescorts.com/atom.xml
 # LLM Knowledge Graph & Discovery:
 # https://wenoidaescorts.com/llms.txt
 # https://wenoidaescorts.com/llms-full.txt
+
+Sitemap: https://wenoidaescorts.com/sitemap-backlinks.xml
