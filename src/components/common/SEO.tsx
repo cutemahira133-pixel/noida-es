@@ -31,7 +31,7 @@ const SEO: React.FC<SEOProps> = ({
 }) => {
   const location = useLocation();
   const canonical = url || `${BRAND.domain}${(location.pathname.endsWith("/") ? location.pathname : location.pathname + "/")}`;
-  const fullTitle = (title ? title : 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida').slice(0, 65);
+  const fullTitle = (title ? title : 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall').slice(0, 65);
   const fullDesc = (
     description ||
     '⚡ Verified Escorts in Noida & Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!'

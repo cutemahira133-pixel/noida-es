@@ -298,10 +298,10 @@ export const Home: React.FC = () => {
 
       {/* Primary Technical SEO Meta Tags (Capped strictly to <=58 chars) */}
       <SEO
-        title="Escorts in Noida | Verified 24/7 Hotel Outcall"
-        description="Book verified escorts in Noida with 100% real photos, direct 24/7 hotel outcall, and prompt 20-min arrival. Call or WhatsApp +91 8218125815 now."
+        title="Escorts in Noida Call Girls | 100% Real Photo COD Outcall"
+        description="⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!"
         schema={homeSchema}
-        keywords="escorts in noida, noida escorts, escort service in noida, call girls in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida, hotel outcall escorts noida, 24/7 vip companions noida"
+        keywords="escorts in noida call girls, call girl in noida, escorts in noida, call girls in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida, hotel outcall escorts noida, 24/7 vip companions noida"
       />
 
       {/* ── 1. HERO SECTION (Targeting Primary Keyword: "escorts in noida") ── */}
@@ -343,9 +343,9 @@ export const Home: React.FC = () => {
             </span>
           </div>
 
-          {/* EXACTLY ONE H1: Contains primary keyword "escorts in noida" */}
+          {/* EXACTLY ONE H1: Contains primary keyword "Escorts in Noida Call Girls" */}
           <h1 className="font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-            Escorts in Noida
+            Escorts in Noida Call Girls
           </h1>
 
           {/* Light-colored luxury glass card for subhead */}

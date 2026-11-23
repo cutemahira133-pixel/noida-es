@@ -80,9 +80,9 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     }
     return {
       slug: 'escorts-in-noida',
-      title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
-      desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
-      h1Top: 'Escorts in Noida',
+      title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+      desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
+      h1Top: 'Escorts in Noida Call Girls',
       h1Sub: 'Verified Call Girls & 24/7 Hotel Outcalls',
       h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
       subtitle: 'Welcome to the official master directory for genuine escort services in Noida. Experience uncompromising discretion, verified real photos, and prompt 20 to 30-minute doorstep arrival to all luxury 4-star and 5-star hotels across Sector 18, Sector 62, Greater Noida, and the Noida-Greater Noida Expressway corridor.',

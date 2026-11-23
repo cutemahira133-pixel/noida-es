@@ -5,8 +5,8 @@ const distDir = path.join(__dirname, '..', 'dist');
 const indexPath = path.join(distDir, 'index.html');
 const DOMAIN = 'https://wenoidaescorts.com';
 const BRAND = 'Escorts Hub Noida';
-const PHONE = '+91 99999 99999';
-const PHONE_CLEAN = '9999999999';
+const PHONE = '+91 8218125815';
+const PHONE_CLEAN = '8218125815';
 const WHATSAPP = '+91 8218125815';
 const WHATSAPP_CLEAN = '8218125815';
 
@@ -578,9 +578,9 @@ const subRoutes = [];
 // 0. Homepage
 subRoutes.push({
   path: '',
-  title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida',
-  desc: '⚡ Verified Escorts in Noida & Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
-  h1: 'Escorts in Noida',
+  title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+  desc: '⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
+  h1: 'Escorts in Noida Call Girls',
   h2: 'Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India & Noida Expressway',
   isHome: true
 });
@@ -729,23 +729,23 @@ subRoutes.push(...INFO_PAGES);
 const MASTER_SEO_ROUTES = [
   {
     path: 'escorts-in-noida',
-    title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
-    desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
-    h1: 'Escorts in Noida — 100% Verified Call Girls & VIP Hotel Outcalls',
+    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+    desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
+    h1: 'Escorts in Noida Call Girls — 100% Verified Call Girls & VIP Hotel Outcalls',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
-    keyword: 'escorts in noida, call girls in noida, noida escorts, escort service in noida',
+    keyword: 'escorts in noida call girls, escorts in noida, call girls in noida, noida escorts, escort service in noida',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
     isMasterNoidaHub: true
   },
   {
     path: 'noida',
-    title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
-    desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
-    h1: 'Escorts in Noida — 100% Verified Call Girls & VIP Hotel Outcalls',
+    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+    desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
+    h1: 'Escorts in Noida Call Girls — 100% Verified Call Girls & VIP Hotel Outcalls',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
-    keyword: 'escorts in noida, call girls in noida, noida escorts, escort service in noida',
+    keyword: 'escorts in noida call girls, escorts in noida, call girls in noida, noida escorts, escort service in noida',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
     isMasterNoidaHub: true
   },
@@ -1253,7 +1253,7 @@ subRoutes.forEach((route) => {
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6 text-center">
             <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Escorts Hub Noida • Verified 24/7 Dispatch</div>
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">Escorts in Noida</h1>
+            <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">${route.h1}</h1>
             <p class="text-sm md:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
               Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro Gate 2, Botanical Garden interchange, and along the Noida-Greater Noida Expressway. Genuine independent companions with complete privacy.
             </p>
