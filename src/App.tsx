@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'r
 import Header from '@/components/layout/Header';
 import NewsFooter from '@/components/layout/NewsFooter';
 import WhatsAppButton from '@/components/layout/WhatsAppButton';
+import AgeVerificationModal from '@/components/common/AgeVerificationModal';
 import WatermarkBackground from '@/components/common/WatermarkBackground';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
 import LocationTracker, { LocationData } from '@/components/common/LocationTracker';
@@ -193,6 +194,7 @@ const AppContent: React.FC = () => {
 
           <NewsFooter />
           <WhatsAppButton />
+          <AgeVerificationModal />
         </div>
       </div>
     </ErrorBoundary>

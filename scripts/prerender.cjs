@@ -578,8 +578,8 @@ const subRoutes = [];
 // 0. Homepage
 subRoutes.push({
   path: '',
-  title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida 【Zero Advance COD】',
-  desc: '⚡ Verified Escorts in Noida & Call Girls with 100% genuine photos. 20-30 min doorstep hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD) - Zero advance token! Call or WhatsApp +91 8218125815.',
+  title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida',
+  desc: '⚡ Verified Escorts in Noida & Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
   h1: 'Escorts in Noida',
   h2: 'Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India & Noida Expressway',
   isHome: true
@@ -589,8 +589,8 @@ subRoutes.push({
 CATEGORIES.forEach((cat) => {
   subRoutes.push({
     path: cat.slug,
-    title: `${cat.name} in Noida 🟢 100% Real Photo 【Zero Advance COD】`,
-    desc: `⚡ Book verified ${cat.name.toLowerCase()} in Noida with 100% real photos. 24/7 doorstep hotel outcall across all 18 sectors. Cash on Delivery - Zero advance token! Call 8218125815.`,
+    title: `${cat.name} in Noida 🟢 Real Photo VIP COD`,
+    desc: `⚡ Verified ${cat.name.toLowerCase()} in Noida with 100% real photos. 20-min 5-star hotel outcall. Cash on Delivery (COD) zero advance. Call +91 8218125815.`.slice(0, 155),
     h1: cat.h1,
     h2: `Verified 24/7 Doorstep Service Across All 18 Noida & NCR Sectors`,
     locName: 'Noida & NCR',
@@ -641,8 +641,8 @@ CATEGORIES.forEach((cat) => {
 LOCALITIES.forEach((loc) => {
   subRoutes.push({
     path: `area/${loc.slug}`,
-    title: `${loc.name} Escorts & Call Girls 🟢 100% Real Photo 【Zero Advance】`,
-    desc: `⚡ Comprehensive 2026 local guide for verified escorts & call girls in ${loc.name}. 15-20 min hotel outcall, luxury hotel guide, genuine photos & COD payment. Call 8218125815.`.slice(0, 160),
+    title: `${loc.name} Escorts & Call Girls 🟢 Verified COD Outcall`.slice(0, 65),
+    desc: `⚡ Verified escorts & call girls in ${loc.name}. 15-20 min 5-star hotel outcall, real photos & Cash on Delivery (COD) payment. Call +91 8218125815.`.slice(0, 155),
     h1: `${loc.name} Escorts & Outcall Companion Guide`,
     h2: `100% Verified Profiles, 4-Star & 5-Star Hotel Guide & 20-Min Arrival near ${loc.landmarks[0]}`,
     locName: `${loc.name}, Noida NCR`,
@@ -729,8 +729,8 @@ subRoutes.push(...INFO_PAGES);
 const MASTER_SEO_ROUTES = [
   {
     path: 'escorts-in-noida',
-    title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida 【Zero Advance COD】',
-    desc: '⚡ Verified Escorts in Noida & Call Girls with 100% genuine photos. 20-30 min doorstep hotel outcall across all 18 Noida sectors. Cash on Delivery (COD) - Zero advance token! Call +91 8218125815.',
+    title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
+    desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
     h1: 'Escorts in Noida — 100% Verified Call Girls & VIP Hotel Outcalls',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
@@ -740,8 +740,8 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'noida',
-    title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida 【Zero Advance COD】',
-    desc: '⚡ Verified Escorts in Noida & Call Girls with 100% genuine photos. 20-30 min doorstep hotel outcall across all 18 Noida sectors. Cash on Delivery (COD) - Zero advance token! WhatsApp +91 8218125815.',
+    title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
+    desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
     h1: 'Escorts in Noida — 100% Verified Call Girls & VIP Hotel Outcalls',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
@@ -751,8 +751,8 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'call-girl-in-noida',
-    title: 'Call Girl in Noida 🟢 100% Real Photo | Verified VIP COD Services',
-    desc: '⚡ Verified Call Girl in Noida with 100% genuine photos. 20-30 min doorstep hotel outcalls across Sector 18, 62 & Expressway. Cash on Delivery (COD) - Zero advance! WhatsApp +91 8218125815.',
+    title: 'Call Girl in Noida 🟢 100% Real Photo | Verified VIP COD',
+    desc: '⚡ Verified Call Girl in Noida with real photos. Punctual 20-min hotel outcall in Sector 18, 62 & Expressway. Zero advance COD. WhatsApp 8218125815.',
     h1: 'Call Girl in Noida — 100% Verified Independent Companions & 24/7 Hotel Outcall',
     h2: 'Doorstep 20-30 min hotel room visits across Sector 18, 62, 50, 137 & Greater Noida. Zero advance token COD!',
     locName: 'Noida',
@@ -762,8 +762,8 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'escorts-service-in-noida',
-    title: 'Escorts Service in Noida 🟢 Top VIP 24/7 Hotel Outcall Companions',
-    desc: '⚡ Premium Escorts Service in Noida offering 100% genuine photo verified VIP companions. Fast 20-min arrival to luxury 4 & 5-star hotels. Zero advance deposit! WhatsApp +91 8218125815.',
+    title: 'Escorts Service in Noida 🟢 Top VIP Hotel Outcall Models',
+    desc: '⚡ Verified Escorts Service in Noida with real photos. Fast 20-min arrival to 5-star hotels. Zero advance deposit (COD). WhatsApp +91 8218125815.',
     h1: 'Escorts Service in Noida — Premier 24/7 Verified Companion Directory',
     h2: 'Verified 24/7 doorstep hotel outcalls across all 18 Noida sectors. 100% real photo verification and Zero advance token COD.',
     locName: 'Noida',
@@ -773,7 +773,7 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'noida-escorts',
-    title: 'Noida Escorts Rate List 2026 🟢 【Zero Advance COD】 Verified Outcall',
+    title: 'Noida Escorts Rate List 2026 🟢 Verified COD Hotel Outcall',
     desc: '⚡ Official 2026 Noida escorts price list and step-by-step hotel outcall booking guide. Transparent per-hour rates, zero advance, 20-min arrival in Noida & NCR.',
     h1: 'Noida Escorts Price List & Booking Guide (2026)',
     h2: 'Transparent Pricing Tiers, Exact Inclusions & 4-Step Outcall Sequence',
@@ -824,8 +824,8 @@ try {
     const modelName = ad.title.split(' - ')[0];
     subRoutes.push({
       path: `${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`,
-      title: `${modelName} (${ad.age}) VIP Escort in ${ad.locality} 🟢 100% Real Photo 【COD】`,
-      desc: (ad.description || `⚡ Verified profile of ${modelName} (${ad.age} Yrs) in ${ad.locality}. 100% real photo, 20-min hotel doorstep outcall, zero advance deposit. WhatsApp +91 8218125815.`).slice(0, 160),
+      title: `${modelName} (${ad.age}) Escort ${ad.locality} 🟢 Real Photo COD`.slice(0, 65),
+      desc: (ad.description || `⚡ Book ${modelName} (${ad.age}) in ${ad.locality}. 100% verified real photos, 20-min hotel outcall, Cash on Delivery COD. Call +91 8218125815.`).slice(0, 155),
       h1: ad.title,
       h2: `${ad.services ? ad.services.join(' • ') : 'Verified VIP Outcall'} | ${ad.locality}`,
       catName: ad.categorySlug,

@@ -51,8 +51,8 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     if (variant === 'call-girl') {
       return {
         slug: 'call-girl-in-noida',
-        title: 'Call Girl in Noida 🟢 100% Real Photo | Verified VIP COD Services',
-        desc: '⚡ Verified Call Girl in Noida with 100% genuine photos. 20-30 min doorstep hotel outcalls across Sector 18, 62 & Expressway. Cash on Delivery (COD) - Zero advance! WhatsApp +91 8218125815.',
+        title: 'Call Girl in Noida 🟢 100% Real Photo | Verified VIP COD',
+        desc: '⚡ Verified Call Girl in Noida with real photos. Punctual 20-min hotel outcall in Sector 18, 62 & Expressway. Zero advance COD. WhatsApp 8218125815.',
         h1Top: 'Call Girl in Noida',
         h1Sub: '100% Verified Independent Companions & COD Outcalls',
         h2: 'Doorstep 20-30 min hotel room visits across Sector 18, 62, 50, 137 & Greater Noida. Zero advance token COD!',
@@ -66,8 +66,8 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     if (variant === 'escorts-service') {
       return {
         slug: 'escorts-service-in-noida',
-        title: 'Escorts Service in Noida 🟢 Top VIP 24/7 Hotel Outcall Companions',
-        desc: '⚡ Premium Escorts Service in Noida offering 100% genuine photo verified VIP companions. Fast 20-min arrival to luxury 4 & 5-star hotels. Zero advance deposit! WhatsApp +91 8218125815.',
+        title: 'Escorts Service in Noida 🟢 Top VIP Hotel Outcall Models',
+        desc: '⚡ Verified Escorts Service in Noida with real photos. Fast 20-min arrival to 5-star hotels. Zero advance deposit (COD). WhatsApp +91 8218125815.',
         h1Top: 'Escorts Service in Noida',
         h1Sub: 'Premier 24/7 VIP Outcalls & Verified Models',
         h2: 'Verified 24/7 doorstep hotel outcalls across all 18 Noida sectors. 100% real photo verification and Zero advance token COD.',
@@ -80,8 +80,8 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     }
     return {
       slug: 'escorts-in-noida',
-      title: 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida 【Zero Advance COD】',
-      desc: '⚡ Verified Escorts in Noida & Call Girls with 100% genuine photos. 20-30 min doorstep hotel outcall across all 18 Noida sectors. Cash on Delivery (COD) - Zero advance token! Call +91 8218125815.',
+      title: 'Escorts in Noida 🟢 100% Real Photo | VIP Call Girls COD',
+      desc: '⚡ Verified Escorts in Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
       h1Top: 'Escorts in Noida',
       h1Sub: 'Verified Call Girls & 24/7 Hotel Outcalls',
       h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',

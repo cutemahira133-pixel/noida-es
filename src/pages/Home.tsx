@@ -397,9 +397,6 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 18+ Age Disclaimer Modal (Rendered after Hero so H1 is first in DOM tree) */}
-      <AgeVerificationModal />
-
       {/* ── 2. PROFILE GRID (Photos First - Featured Verified Companions) ── */}
       <section className="py-10 sm:py-14 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

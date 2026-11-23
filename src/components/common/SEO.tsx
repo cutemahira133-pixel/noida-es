@@ -31,10 +31,11 @@ const SEO: React.FC<SEOProps> = ({
 }) => {
   const location = useLocation();
   const canonical = url || `${BRAND.domain}${(location.pathname.endsWith("/") ? location.pathname : location.pathname + "/")}`;
-  const fullTitle = (title ? title : 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida 【Zero Advance COD】').slice(0, 78);
-  const fullDesc =
+  const fullTitle = (title ? title : 'Escorts in Noida 🟢 100% Real Photo | Call Girls in Noida').slice(0, 65);
+  const fullDesc = (
     description ||
-    '⚡ Verified Escorts in Noida & Call Girls with 100% genuine photos. 20-30 min doorstep hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD) - Zero advance token!';
+    '⚡ Verified Escorts in Noida & Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!'
+  ).slice(0, 160);
 
   useEffect(() => {
     // ── Title ─────────────────────────────────────────────────
