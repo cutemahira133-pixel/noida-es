@@ -9,7 +9,7 @@ export const SafetyGuidePage: React.FC = () => {
   const safetySchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    '@id': `${BRAND.domain}/safety#breadcrumb`,
+    '@id': `${BRAND.domain}/safety/#breadcrumb`,
     itemListElement: [
       {
         '@type': 'ListItem',
@@ -21,7 +21,7 @@ export const SafetyGuidePage: React.FC = () => {
         '@type': 'ListItem',
         position: 2,
         name: 'Safety Guide',
-        item: `${BRAND.domain}/safety`,
+        item: `${BRAND.domain}/safety/`,
       },
     ],
   };

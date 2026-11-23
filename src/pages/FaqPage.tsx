@@ -46,7 +46,7 @@ const FaqPage: React.FC = () => {
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${BRAND.domain}/faq#breadcrumb`,
+        '@id': `${BRAND.domain}/faq/#breadcrumb`,
         itemListElement: [
           {
             '@type': 'ListItem',
@@ -58,7 +58,7 @@ const FaqPage: React.FC = () => {
             '@type': 'ListItem',
             position: 2,
             name: 'FAQ',
-            item: `${BRAND.domain}/faq`,
+            item: `${BRAND.domain}/faq/`,
           },
         ],
       },

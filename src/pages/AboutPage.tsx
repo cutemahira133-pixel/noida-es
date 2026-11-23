@@ -9,7 +9,7 @@ const AboutPage: React.FC = () => {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    '@id': `${BRAND.domain}/about#breadcrumb`,
+    '@id': `${BRAND.domain}/about/#breadcrumb`,
     itemListElement: [
       {
         '@type': 'ListItem',
@@ -21,7 +21,7 @@ const AboutPage: React.FC = () => {
         '@type': 'ListItem',
         position: 2,
         name: 'About Us',
-        item: `${BRAND.domain}/about`,
+        item: `${BRAND.domain}/about/`,
       },
     ],
   };

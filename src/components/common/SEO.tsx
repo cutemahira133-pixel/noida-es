@@ -92,14 +92,25 @@ const SEO: React.FC<SEOProps> = ({
 
     if (breadcrumbs && breadcrumbs.length > 0) {
       removeSchema('seo-breadcrumb-schema');
+      // Filter out redundant 'Home' entry if already passed in breadcrumbs
+      const filteredBreadcrumbs = breadcrumbs.filter(
+        b => b.name.toLowerCase() !== 'home' && b.url !== '/' && b.url !== `${BRAND.domain}/` && b.url !== BRAND.domain
+      );
       const bcList = [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${BRAND.domain}/` },
-        ...breadcrumbs.map((b, i) => ({
-          '@type': 'ListItem',
-          position: i + 2,
-          name: b.name,
-          item: b.url,
-        })),
+        ...filteredBreadcrumbs.map((b, i) => {
+          let itemUrl = b.url;
+          if (!itemUrl.startsWith('http')) {
+            const cleanPath = itemUrl.startsWith('/') ? itemUrl : `/${itemUrl}`;
+            itemUrl = `${BRAND.domain}${cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'}`;
+          }
+          return {
+            '@type': 'ListItem',
+            position: i + 2,
+            name: b.name,
+            item: itemUrl,
+          };
+        }),
       ];
       const bcSchema = {
         '@context': 'https://schema.org',

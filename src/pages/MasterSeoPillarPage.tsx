@@ -154,19 +154,19 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
       },
       {
         "@type": "BreadcrumbList",
-        "@id": `${BRAND.domain}/${config.slug}#breadcrumb`,
+        "@id": `${BRAND.domain}/${config.slug}/#breadcrumb`,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": BRAND.domain
+            "item": `${BRAND.domain}/`
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": config.h1,
-            "item": `${BRAND.domain}/${config.slug}`
+            "item": `${BRAND.domain}/${config.slug}/`
           }
         ]
       }
@@ -178,12 +178,11 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
       <SEO
         title={config.metaTitle}
         description={config.metaDescription}
-        url={`${BRAND.domain}/${config.slug}`}
+        url={`${BRAND.domain}/${config.slug}/`}
         schema={schemaData}
         keywords={config.relatedKeywords ? config.relatedKeywords.join(', ') : undefined}
         breadcrumbs={[
-          { name: 'Home', url: '/' },
-          { name: config.targetKeyword.toUpperCase(), url: `/${config.slug}` }
+          { name: config.h1, url: `${BRAND.domain}/${config.slug}/` }
         ]}
       />
 
