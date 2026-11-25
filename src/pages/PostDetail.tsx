@@ -5,6 +5,7 @@ import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { getLiveBlogBySlug, getLiveBlogs } from '@/services/autoPublishEngine';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const PostDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -40,33 +41,57 @@ const PostDetail: React.FC = () => {
         description={post.metaDescription || post.excerpt}
         url={currentUrl}
         type="article"
-        schema={{
-          '@type': 'Article',
-          '@id': `${BRAND.domain}/blog/${post.slug}#article`,
-          headline: post.title,
-          description: post.metaDescription || post.excerpt,
-          image: post.image || BRAND.ogImage,
-          datePublished: post.date,
-          author: {
-            '@type': 'Person',
-            name: 'Noida Hospitality & Nightlife Reviewer',
-            jobTitle: 'Senior Hospitality & Nightlife Reviewer',
-            url: `${BRAND.domain}/about`,
-          },
-          dateModified: '2026-11-14T10:00:00+05:30',
-          publisher: {
-            '@type': 'Organization',
-            name: BRAND.name,
-            logo: {
-              '@type': 'ImageObject',
-              url: `${BRAND.domain}/ecj-logo.svg`,
+        schema={buildFullPageSchema({
+          pagePath: `/blog/${post.slug}/`,
+          pageName: post.title,
+          pageDescription: post.metaDescription || post.excerpt,
+          serviceName: post.category || 'Noida Escorts City Guides',
+          serviceDescription: post.excerpt,
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Blog Guides', path: '/blog/' },
+            { name: post.title, path: `/blog/${post.slug}/` },
+          ],
+          faqs: [
+            {
+              question: 'How can I book verified escorts covered in this Noida guide?',
+              answer: 'Message our 24/7 dispatch desk on +91 8218125815 for real catalog photos and 20-minute doorstep arrival in Noida & Greater Noida.',
             },
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': `${BRAND.domain}/blog/${post.slug}`,
-          },
-        }}
+            {
+              question: 'Do you accept Cash on Delivery without advance token payment?',
+              answer: 'Yes, 100% Cash on Delivery applies to every verified hotel outcall across Sector 18, Sector 62, and Expressway suites.',
+            },
+          ],
+          extraNodes: [
+            {
+              '@type': 'Article',
+              '@id': `${BRAND.domain}/blog/${post.slug}/#article`,
+              headline: post.title,
+              description: post.metaDescription || post.excerpt,
+              image: post.image || BRAND.ogImage,
+              datePublished: post.date,
+              dateModified: '2026-11-25T10:00:00+05:30',
+              author: {
+                '@type': 'Person',
+                name: 'Noida Hospitality & Nightlife Reviewer',
+                jobTitle: 'Senior Hospitality & Nightlife Reviewer',
+                url: `${BRAND.domain}/about/`,
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: BRAND.name,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${BRAND.domain}/ecj-logo.svg`,
+                },
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': `${BRAND.domain}/blog/${post.slug}/`,
+              },
+            },
+          ],
+        })}
       />
 
       {/* Hero Section */}
@@ -170,6 +195,19 @@ const PostDetail: React.FC = () => {
                   <span>•</span>
                   <Link to="/safety-guide#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
                 </div>
+              </div>
+            </div>
+
+            {/* Quick Article FAQs (Visibly Rendered in HTML) */}
+            <div className="mt-8 pt-6 border-t border-slate-100 space-y-3">
+              <h2 className="text-base font-black text-slate-900">Quick Booking &amp; Safety FAQs</h2>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1">How can I book verified escorts covered in this Noida guide?</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">Message our 24/7 dispatch desk on +91 8218125815 for real catalog photos and 20-minute doorstep arrival in Noida &amp; Greater Noida.</p>
+              </div>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1">Do you accept Cash on Delivery without advance token payment?</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">Yes, 100% Cash on Delivery applies to every verified hotel outcall across Sector 18, Sector 62, and Expressway suites.</p>
               </div>
             </div>
 

@@ -14,8 +14,8 @@ const NOIDA_SEO_TARGETS = [
   { area: 'Botanical Garden', therapy: 'Metro Interchange Doorstep Outcall', keywords: ['Escorts Botanical Garden', 'Call Girls Botanical Garden Noida', 'Fast Outcall Metro Gate'] },
 ];
 
-const LAST_AUTO_BLOG_KEY = 'purebliss_last_auto_blog_time';
-const GENERATED_BLOGS_KEY = 'purebliss_generated_blogs';
+const LAST_AUTO_BLOG_KEY = 'noidahub_last_auto_blog_time';
+const GENERATED_BLOGS_KEY = 'noidahub_generated_blogs';
 
 /**
  * Generates a hyper-local No.1 Google ranking SEO blog article for Noida areas
@@ -88,7 +88,7 @@ export const checkAndRunAutoBlogScheduler = (): void => {
 
     // If never run OR 7 days have passed, auto-generate a new weekly blog!
     if (!lastTime || now - lastTime >= ONE_WEEK_MS) {
-      const generatedCount = parseInt(localStorage.getItem('purebliss_auto_blog_count') || '0', 10);
+      const generatedCount = parseInt(localStorage.getItem('noidahub_auto_blog_count') || '0', 10);
       const newBlog = generateHyperlocalNoidaArticle(generatedCount);
 
       // Prepend to live memory
@@ -99,7 +99,7 @@ export const checkAndRunAutoBlogScheduler = (): void => {
       currentSaved.unshift(newBlog);
       localStorage.setItem(GENERATED_BLOGS_KEY, JSON.stringify(currentSaved));
       localStorage.setItem(LAST_AUTO_BLOG_KEY, now.toString());
-      localStorage.setItem('purebliss_auto_blog_count', (generatedCount + 1).toString());
+      localStorage.setItem('noidahub_auto_blog_count', (generatedCount + 1).toString());
 
       console.log(`[Escorts Hub Noida AUTO-SEO BLOGGER] Published new weekly article: "${newBlog.title}"`);
     }

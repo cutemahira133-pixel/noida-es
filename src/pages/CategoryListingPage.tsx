@@ -445,26 +445,12 @@ export const CategoryListingPage: React.FC = () => {
             {seoData.faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-colors"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
               >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-rose-600 transition-colors cursor-pointer"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-rose-600 transition-transform duration-200 ${
-                      openFaqIdx === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 ${
-                    openFaqIdx === idx ? 'block' : 'hidden'
-                  }`}
-                >
+                <h3 className="p-5 pb-3 font-bold text-sm text-slate-900 bg-slate-50/60">
+                  {faq.question}
+                </h3>
+                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 block">
                   {faq.answer}
                 </div>
               </div>

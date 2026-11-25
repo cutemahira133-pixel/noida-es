@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import SEO from '@/components/common/SEO';
 import { AdCard } from '@/components/common/AdCard';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import { 
   NOIDA_LOCALITIES, 
@@ -129,146 +130,60 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     `Hello ${BRAND.name}, I am visiting your Noida Master Page. I am looking for a 20-minute verified hotel outcall in Noida. Please share available real photos and rates.`
   )}`;
 
-  // Structured Data Schema for Google #1 Ranking
   const canonicalUrl = `${BRAND.domain}/${pageConfig.slug}/`;
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const hubSchemaFaqs = [
+    {
+      question: "How to book verified escorts in Noida with zero advance?",
+      answer: "Booking is 100% risk-free. Simply select your preferred model from our verified gallery, send her profile on our 24/7 WhatsApp concierge (+91 8218125815), share your hotel room number or private address, and she arrives within 20 to 30 minutes. You settle payment in person via Cash or UPI after mutual satisfaction."
+    },
+    {
+      question: "Are the profile photographs on Escorts Hub Noida genuine?",
+      answer: "Yes. Every profile listed on our portal undergoes multi-point real-time video/photo authentication. If the companion arriving at your hotel does not match her verified pictures, you hold a 100% right of refusal with zero cancellation fee."
+    },
+    {
+      question: "Which luxury hotels in Noida accommodate 24/7 companion outcalls?",
+      answer: "Our companions frequently visit leading 4-star and 5-star business hotels including Radisson Blu Sector 18, Mosaic Hotel Sector 18, Sandal Suites by Lemon Tree on Noida Expressway, Crowne Plaza Greater Noida, Savoy Suites, and Park Ascent Sector 62."
+    },
+    {
+      question: "What are the standard escort rates in Noida?",
+      answer: "Standard hotel outcall rates start from ₹2,500 to ₹4,500 for 1-hour sessions, ₹6,000 to ₹10,000 for 2-3 hour extended romantic evenings, and ₹12,000 to ₹25,000 for overnight (8-10 hour) VIP stays. Elite Russian and fashion models carry premium pricing."
+    },
+    {
+      question: "Is my privacy and client discretion safeguarded?",
+      answer: "Absolutely. We enforce an uncompromising digital privacy protocol. No client names, hotel receipts, or phone logs are saved on remote database servers. All chat logs are wiped immediately upon session completion."
+    }
+  ];
+
+  const schemaData = buildFullPageSchema({
+    pagePath: `/${pageConfig.slug}/`,
+    pageName: pageConfig.title,
+    pageDescription: pageConfig.businessDesc,
+    pageType: 'CollectionPage',
+    serviceName: pageConfig.businessName,
+    serviceDescription: pageConfig.businessDesc,
+    areaServed: NOIDA_LOCALITIES.map((l) => l.name),
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: pageConfig.breadcrumbName, path: `/${pageConfig.slug}/` },
+    ],
+    faqs: hubSchemaFaqs,
+    ratingValue: '4.9',
+    reviewCount: '218',
+    extraNodes: [
       {
-        "@type": "LocalBusiness",
-        "@id": `${canonicalUrl}#business`,
-        "name": pageConfig.businessName,
-        "description": pageConfig.businessDesc,
-        "url": canonicalUrl,
-        "telephone": CONTACT.phone,
-        "priceRange": "₹2,500 - ₹25,000",
-        "image": `${BRAND.domain}/images/hero-hot-model-bg.webp`,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Sector 18 Commercial Hub & Expressway",
-          "addressLocality": "Noida",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "201301",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "28.5708",
-          "longitude": "77.3271"
-        },
-        "areaServed": NOIDA_LOCALITIES.map(l => l.name),
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "218",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        },
-        "sameAs": [
-          "https://en.wikipedia.org/wiki/Noida",
-          "https://www.wikidata.org/wiki/Q200021",
-          "https://wa.me/918218125815"
-        ]
+        '@type': 'ItemList',
+        '@id': `${canonicalUrl}#localities-list`,
+        name: 'Noida & NCR Hyperlocal Escort Service Localities',
+        description: 'Complete programmatic index of all 18 Noida sectors and NCR satellite hubs.',
+        itemListElement: NOIDA_LOCALITIES.map((loc, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: `Escorts in ${loc.name}`,
+          url: `${BRAND.domain}/area/${loc.slug}/`,
+        })),
       },
-      {
-        "@type": "WebPage",
-        "@id": `${canonicalUrl}#webpage`,
-        "url": canonicalUrl,
-        "name": pageConfig.title,
-        "headline": `${pageConfig.h1Top} — ${pageConfig.h1Sub}`,
-        "datePublished": "2026-01-15T08:00:00+05:30",
-        "dateModified": new Date().toISOString(),
-        "isPartOf": { "@id": `${BRAND.domain}/#website` },
-        "about": { "@id": `${canonicalUrl}#business` },
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": ["h1", "h2", ".hero-subtitle", ".overview-box p"]
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonicalUrl}#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BRAND.domain}/`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": pageConfig.breadcrumbName,
-            "item": canonicalUrl
-          }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${canonicalUrl}#localities-list`,
-        "name": "Noida & NCR Hyperlocal Escort Service Localities",
-        "description": "Complete programmatic index of all 18 Noida sectors and NCR satellite hubs.",
-        "itemListElement": NOIDA_LOCALITIES.map((loc, idx) => ({
-          "@type": "ListItem",
-          "position": idx + 1,
-          "name": `Escorts in ${loc.name}`,
-          "url": `${BRAND.domain}/area/${loc.slug}/`
-        }))
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${canonicalUrl}#faq`,
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How to book verified escorts in Noida with zero advance?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Booking is 100% risk-free. Simply select your preferred model from our verified gallery, send her profile on our 24/7 WhatsApp concierge (+91 8218125815), share your hotel room number or private address, and she arrives within 20 to 30 minutes. You settle payment in person via Cash or UPI after mutual satisfaction."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the profile photographs on Escorts Hub Noida genuine?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every profile listed on our portal undergoes multi-point real-time video/photo authentication. If the companion arriving at your hotel does not match her verified pictures, you hold a 100% right of refusal with zero cancellation fee."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which luxury hotels in Noida accommodate 24/7 companion outcalls?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our companions frequently visit leading 4-star and 5-star business hotels including Radisson Blu Sector 18, Mosaic Hotel Sector 18, Sandal Suites by Lemon Tree on Noida Expressway, Crowne Plaza Greater Noida, Savoy Suites, and Park Ascent Sector 62."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are the standard escort rates in Noida?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Standard hotel outcall rates start from ₹2,500 to ₹4,500 for 1-hour sessions, ₹6,000 to ₹10,000 for 2-3 hour extended romantic evenings, and ₹12,000 to ₹25,000 for overnight (8-10 hour) VIP stays. Elite Russian and fashion models carry premium pricing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my privacy and client discretion safeguarded?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Absolutely. We enforce an uncompromising digital privacy protocol. No client names, hotel receipts, or phone logs are saved on remote database servers. All chat logs are wiped immediately upon session completion."
-            }
-          }
-        ]
-      }
-    ]
-  };
+    ],
+  });
 
   const FAQS = [
     {
@@ -872,30 +787,19 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
         </div>
 
         <div className="space-y-4">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openFaqIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs transition-all"
-              >
-                <button
-                  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left font-bold text-slate-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:text-rose-600 transition-colors"
-                >
-                  <span>{faq.q}</span>
-                  <span className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'rotate-180 bg-rose-50 text-rose-600' : ''}`}>
-                    ↓
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    {faq.a}
-                  </div>
-                )}
+          {FAQS.map((faq, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs"
+            >
+              <h3 className="p-5 sm:p-6 pb-3 font-bold text-slate-900 text-sm sm:text-base bg-slate-50/70">
+                {faq.q}
+              </h3>
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4 block">
+                {faq.a}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 

@@ -4,6 +4,18 @@ import { MapPin, Sparkles, Heart, UserCheck, Users, Flame, ChevronRight } from '
 import { NOIDA_LOCALITIES, PORTAL_CATEGORIES } from '@/config/portalData';
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const AREAS_FAQS = [
+  {
+    question: 'Which Noida & NCR sectors receive the fastest 20-minute hotel outcall?',
+    answer: 'Sector 18, Sector 62 Electronic City, Film City (Sector 16), Sector 50, Botanical Garden, and Sector 137 Expressway feature local companion hubs with 15–22 minute arrivals.',
+  },
+  {
+    question: 'Are Greater Noida and Indirapuram covered on Cash on Delivery?',
+    answer: 'Yes. All 18 listed NCR neighborhoods including Pari Chowk, Knowledge Park, Noida Extension, Indirapuram, Vaishali, and Kaushambi qualify for zero-advance COD dispatch.',
+  },
+];
 
 const getCategoryIcon = (iconName: string) => {
   switch (iconName) {
@@ -16,25 +28,19 @@ const getCategoryIcon = (iconName: string) => {
 };
 
 export const NoidaAreasPage: React.FC = () => {
-  const areasSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${BRAND.domain}/areas#breadcrumb`,
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${BRAND.domain}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Areas',
-        item: `${BRAND.domain}/areas`,
-      },
+  const areasSchema = buildFullPageSchema({
+    pagePath: '/noida-areas/',
+    pageName: `Noida & NCR Areas Directory - ${BRAND.name}`,
+    pageDescription: 'Browse verified companions and independent escort services across 18 prime sectors in Noida, Greater Noida, and Ghaziabad.',
+    pageType: 'CollectionPage',
+    serviceName: '18 Noida & NCR Outcall Service Sectors',
+    serviceDescription: 'Verified local companion coverage spanning Sector 18, Sector 62, Expressway, Greater Noida, Indirapuram, and Vaishali.',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Noida Areas', path: '/noida-areas/' },
     ],
-  };
+    faqs: AREAS_FAQS,
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pt-6 pb-20">
@@ -109,6 +115,19 @@ export const NoidaAreasPage: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Service Areas FAQs (Visibly Rendered) */}
+        <div className="mt-10 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">Noida &amp; NCR Sector Coverage FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {AREAS_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>

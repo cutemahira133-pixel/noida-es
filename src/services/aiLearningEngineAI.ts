@@ -11,7 +11,7 @@ export interface StrategyFeedbackScore {
   actionTaken: string;
 }
 
-const STORAGE_KEY = 'purebliss_ai_learning_scores';
+const STORAGE_KEY = 'noidahub_ai_learning_scores';
 
 /**
  * 1. AI Reinforcement Learning & Strategy Feedback Loop Engine

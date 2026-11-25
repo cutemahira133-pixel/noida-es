@@ -17,6 +17,7 @@ import {
 import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_LOCALITIES, PORTAL_CATEGORIES } from '@/config/portalData';
 import SEO from '@/components/common/SEO';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const BookingPage: React.FC = () => {
   const [selectedSector, setSelectedSector] = useState(NOIDA_LOCALITIES[0].slug);
@@ -34,31 +35,28 @@ const BookingPage: React.FC = () => {
     );
   };
 
-  const bookingSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': 'https://wenoidaescorts.com/booking#webpage',
-    'url': 'https://wenoidaescorts.com/booking',
-    'name': '24/7 Outcall Companion Booking in Noida',
-    'description': 'Direct outcall booking desk for verified escorts and call girls across all 18 Noida & NCR sectors with verified companion service.',
-    'breadcrumb': {
-      '@type': 'BreadcrumbList',
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'Home',
-          'item': 'https://wenoidaescorts.com/'
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': 'Booking',
-          'item': 'https://wenoidaescorts.com/booking'
-        }
-      ]
-    }
-  };
+  const bookingSchema = buildFullPageSchema({
+    pagePath: '/booking/',
+    pageName: '24/7 Outcall Companion Booking in Noida',
+    pageDescription: 'Direct outcall booking desk for verified escorts and call girls across all 18 Noida & NCR sectors with verified companion service.',
+    pageType: 'WebPage',
+    serviceName: '24/7 Discreet Noida Hotel Outcall Dispatch',
+    serviceDescription: 'Book verified independent call girls and VIP models across Noida hotels with zero advance fee and 20-minute doorstep delivery.',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Booking', path: '/booking/' },
+    ],
+    faqs: [
+      {
+        question: 'How fast does hotel outcall delivery reach Noida properties?',
+        answer: 'Local companion hubs near Sector 18, Sector 62, and Expressway Metro enable 15 to 25-minute arrival windows across Noida luxury hotels.',
+      },
+      {
+        question: 'Do companions carry valid ID for overnight hotel check-in?',
+        answer: 'Yes, all verified companions carry valid original government photo identification for seamless front-desk hotel registration.',
+      },
+    ],
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-20">
@@ -67,7 +65,7 @@ const BookingPage: React.FC = () => {
       <SEO
         title="Fast 24/7 Outcall Booking in Noida | Escorts Hub"
         description="Book verified outcall escorts in Noida with verified hotel outcall. Fast 20-min hotel arrival in Sector 18, 62 & Expressway. Call or WhatsApp +91 8218125815 now."
-        url="https://wenoidaescorts.com/booking"
+        url="https://wenoidaescorts.com/booking/"
         schema={bookingSchema}
       />
 
@@ -330,6 +328,21 @@ const BookingPage: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Booking FAQs (Visibly Rendered in HTML) */}
+        <section className="mt-10 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">Booking &amp; Outcall Dispatch FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">How fast does hotel outcall delivery reach Noida properties?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">Local companion hubs near Sector 18, Sector 62, and Expressway Metro enable 15 to 25-minute arrival windows across Noida luxury hotels.</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">Do companions carry valid ID for overnight hotel check-in?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">Yes, all verified companions carry valid original government photo identification for seamless front-desk hotel registration.</p>
+            </div>
+          </div>
+        </section>
 
       </div>
 

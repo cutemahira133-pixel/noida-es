@@ -4,27 +4,31 @@ import { ShieldCheck, Sparkles, Heart, MapPin, MessageCircle, Phone, CheckCircle
 import SEO from '@/components/common/SEO';
 import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_LOCALITIES } from '@/config/portalData';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const AboutPage: React.FC = () => {
-  const aboutSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${BRAND.domain}/about/#breadcrumb`,
-    itemListElement: [
+  const aboutSchema = buildFullPageSchema({
+    pagePath: '/about/',
+    pageName: `About ${BRAND.name} | #1 Verified Companion Directory in Noida & NCR`,
+    pageDescription: `Learn about ${BRAND.name}, NCR's premier verified companion directory offering 100% verified models, 24/7 hotel outcall, and complete client discretion.`,
+    pageType: 'AboutPage',
+    serviceName: `${BRAND.name} Verified Companion Directory`,
+    serviceDescription: 'Discreet 24/7 independent companion outcalls across Sector 18, Sector 62, Expressway, and Greater Noida.',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about/' },
+    ],
+    faqs: [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${BRAND.domain}/`,
+        question: `How does ${BRAND.name} verify independent companions?`,
+        answer: 'Every companion listed on our portal completes real-photo verification and local Noida transit onboarding before appearing online.',
       },
       {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About Us',
-        item: `${BRAND.domain}/about/`,
+        question: `Why does ${BRAND.name} prohibit advance UPI deposits?`,
+        answer: 'To protect clients from online QR advance scams, all outcalls in Noida strictly operate on Cash on Delivery upon arrival in your hotel room.',
       },
     ],
-  };
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-20">
@@ -127,6 +131,21 @@ const AboutPage: React.FC = () => {
           >
             <MessageCircle size={16} /> WhatsApp Coordinator ({CONTACT.phoneDisplay})
           </a>
+        </div>
+
+        {/* Visibly Rendered About FAQs */}
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-lg font-black text-slate-900">Frequently Asked Questions About {BRAND.name}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">How does {BRAND.name} verify independent companions?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">Every companion listed on our portal completes real-photo verification and local Noida transit onboarding before appearing online.</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">Why does {BRAND.name} prohibit advance UPI deposits?</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">To protect clients from online QR advance scams, all outcalls in Noida strictly operate on Cash on Delivery upon arrival in your hotel room.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

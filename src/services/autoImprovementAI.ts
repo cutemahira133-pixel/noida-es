@@ -13,7 +13,7 @@ export interface WeeklyImprovementLog {
   status: string;
 }
 
-const IMPROVEMENT_LOG_KEY = 'purebliss_weekly_auto_improvements';
+const IMPROVEMENT_LOG_KEY = 'noidahub_weekly_auto_improvements';
 
 /**
  * 2. AI Auto Improvement Engine

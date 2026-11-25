@@ -1504,7 +1504,7 @@ export const MASTER_FAQS: FaqItem[] = [
     "a": "Sector 18, Sector 16 (Film City), and Botanical Garden (Sector 37) boast the fastest arrival times, typically 15 to 20 minutes flat due to dense companion availability."
   },
   {
-    "q": "Can I book a companion for a weekend getaway to Agra or Jaipur?",
+    "q": "Can I book a companion for a weekend getaway to Agra or Jim Corbett?",
     "a": "Yes, weekend travel companionship is available with senior verified models. Travel bookings require 24-hour advance coordination and include travel and accommodation arrangements."
   },
   {
@@ -1703,7 +1703,7 @@ export const RATES_PACKAGES_LIST: RatePackage[] = [
   {
     "name": "Weekend Getaway & Travel Companion",
     "duration": "24 to 48 Hours",
-    "idealFor": "Outstation luxury road trips, Agra, Jaipur & resort holidays",
+    "idealFor": "Outstation luxury road trips, Agra, Neemrana & resort holidays",
     "includes": [
       "Dedicated travel companion",
       "Full trip accompaniment",

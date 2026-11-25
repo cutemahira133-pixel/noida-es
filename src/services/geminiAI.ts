@@ -6,7 +6,7 @@
 
 import { BlogPost } from '@/types';
 import { saveBlogToStorage, getStoredBlogs } from '@/services/blogStorage';
-import { buildMasterGeminiPrompt, selectKeywordForDay, SERVICES } from '@/services/pureblissBrain';
+import { buildMasterGeminiPrompt, selectKeywordForDay, SERVICES } from '@/services/noidaHubBrain';
 import { generateSpaBlogWithClaude, queryVeoClaude } from '@/services/veoClaudeAI';
 
 // ── Smart API Key Rotation System ─────────────────────────────────────────

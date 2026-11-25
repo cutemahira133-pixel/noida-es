@@ -137,14 +137,18 @@ const SEO: React.FC<SEOProps> = ({
 
     removeSchema('seo-page-schema');
     if (schema) {
-      const schemaData = Array.isArray(schema) ? schema : [schema];
+      removeSchema('static-page-schema');
+      const payload =
+        !Array.isArray(schema) && typeof schema === 'object' && '@graph' in schema
+          ? schema
+          : {
+              '@context': 'https://schema.org',
+              '@graph': Array.isArray(schema) ? schema : [schema],
+            };
       const script = document.createElement('script');
       script.id = 'seo-page-schema';
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@graph': schemaData,
-      });
+      script.textContent = JSON.stringify(payload);
       document.head.appendChild(script);
     }
 
@@ -156,7 +160,7 @@ const SEO: React.FC<SEOProps> = ({
 
   return (
     <>
-      <SchemaReviewMarkup />
+      <SchemaReviewMarkup enabled={!schema} />
       <GeoSeoEngine />
     </>
   );

@@ -5,6 +5,7 @@
 import { PORTAL_CATEGORIES, NOIDA_LOCALITIES, PortalCategory, NoidaLocality } from './portalData';
 import { BRAND, CONTACT } from './site';
 import { NOIDA_AREAS_DATA, generateSimilarKeywordGroups, getAllAreaKeywords, SimilarKeywordGroup } from '@/data/noidaAreasData';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 export interface LocalizedSeoData {
   h1: string;
@@ -260,86 +261,26 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
           distance: l.zone === (locality?.zone || 'Central Noida') ? '5-10 min drive' : '15-25 min drive',
         }));
 
-  // JSON-LD Multi-Schema (FAQPage + LocalBusiness + BreadcrumbList)
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'LocalBusiness',
-        '@id': `${BRAND.domain}/${category.slug}${locality ? `/${locality.slug}` : ''}#business`,
-        name: `${BRAND.name} - ${category.name} in ${locName}`,
-        description: metaDescription,
-        url: `${BRAND.domain}/${category.slug}${locality ? `/${locality.slug}` : ''}`,
-        telephone: `+${CONTACT.whatsapp1}`,
-        image: BRAND.ogImage,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: landmark,
-          addressLocality: locName,
-          addressRegion: 'Uttar Pradesh',
-          postalCode: '201301',
-          addressCountry: 'IN',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: geo.lat,
-          longitude: geo.lng,
-        },
-        currenciesAccepted: 'INR',
-        paymentAccepted: 'Cash, UPI',
-        areaServed: {
-          '@type': 'City',
-          name: `${locName}, Noida NCR`,
-        },
-        openingHoursSpecification: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59',
-        },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${BRAND.domain}/${category.slug}${locality ? `/${locality.slug}` : ''}#faq`,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${BRAND.domain}/${category.slug}${locality ? `/${locality.slug}` : ''}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${BRAND.domain}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: category.name,
-            item: `${BRAND.domain}/${category.slug}`,
-          },
-          ...(locality
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: locality.name,
-                  item: `${BRAND.domain}/${category.slug}/${locality.slug}`,
-                },
-              ]
-            : []),
-        ],
-      },
-    ],
-  };
+  // JSON-LD Unified Multi-Schema (LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating)
+  const pagePath = `/${category.slug}${locality ? `/${locality.slug}` : ''}/`;
+  const breadcrumbs = [
+    { name: 'Home', path: '/' },
+    { name: category.name, path: `/${category.slug}/` },
+    ...(locality ? [{ name: locality.name, path: pagePath }] : []),
+  ];
+  const schema = buildFullPageSchema({
+    pagePath,
+    pageName: `${category.name} in ${locName} | ${BRAND.name}`,
+    pageDescription: metaDescription,
+    pageType: 'CollectionPage',
+    serviceName: `${category.name} in ${locName}`,
+    serviceDescription: metaDescription,
+    areaServed: `${locName}, Noida NCR`,
+    breadcrumbs,
+    faqs,
+    ratingValue: '4.9',
+    reviewCount: '164',
+  });
 
   // Similar Keyword Groups & Targeted Keyword Cloud
   let similarKeywordGroups: SimilarKeywordGroup[] = [];

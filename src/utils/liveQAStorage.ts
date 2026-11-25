@@ -5,7 +5,7 @@ export interface LiveQA {
   date: string;
 }
 
-const STORAGE_KEY = 'purebliss_live_qa';
+const STORAGE_KEY = 'noidahub_live_qa';
 
 export const getLiveQAs = (): LiveQA[] => {
   try {

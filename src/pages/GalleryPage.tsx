@@ -4,6 +4,18 @@ import SEO from '@/components/common/SEO';
 import { BRAND } from '@/config/site';
 import { Camera, ShieldCheck, MapPin } from 'lucide-react';
 import { INITIAL_CLASSIFIED_ADS } from '@/config/portalData';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const GALLERY_FAQS = [
+  {
+    question: 'Are photos shown in the Escorts Hub Noida gallery 100% genuine?',
+    answer: 'Yes. Every visual gallery preview belongs to a verified independent companion active in Noida & NCR, backed by free replacement guarantees upon arrival.',
+  },
+  {
+    question: 'How do I book a model seen inside the gallery page?',
+    answer: 'Click any profile card to view full measurements, rates, client reviews, and FAQs, then message +91 8218125815 on WhatsApp with zero advance deposit.',
+  },
+];
 
 const galleryItems = INITIAL_CLASSIFIED_ADS.slice(0, 18).map(ad => ({
   url: ad.images[0],
@@ -11,7 +23,7 @@ const galleryItems = INITIAL_CLASSIFIED_ADS.slice(0, 18).map(ad => ({
   alt: ad.alt || `${ad.title.split(' - ')[0]} ${ad.age} Yrs VIP Escort in ${ad.locality}`,
   locality: ad.locality,
   age: ad.age,
-  link: `/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`
+  link: `/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`
 }));
 
 const GalleryPage: React.FC = () => {
@@ -20,6 +32,19 @@ const GalleryPage: React.FC = () => {
       <SEO
         title={`VIP Gallery & Verified Model Visuals | ${BRAND.name}`}
         description={`Explore verified photos and luxury suite ambiance at ${BRAND.name}, Noida. 100% genuine photo verified companion directory.`}
+        schema={buildFullPageSchema({
+          pagePath: '/gallery/',
+          pageName: `VIP Gallery & Verified Model Visuals | ${BRAND.name}`,
+          pageDescription: `Explore verified photos and luxury suite ambiance at ${BRAND.name}, Noida. 100% genuine photo verified companion directory.`,
+          pageType: 'CollectionPage',
+          serviceName: 'Verified Noida VIP Model Photo Gallery',
+          serviceDescription: 'Real-photo verified independent escort showcase covering Sector 18, Sector 62, Expressway, and Greater Noida.',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'VIP Gallery', path: '/gallery/' },
+          ],
+          faqs: GALLERY_FAQS,
+        })}
       />
 
       {/* Hero */}
@@ -73,6 +98,19 @@ const GalleryPage: React.FC = () => {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Gallery FAQs (Visibly Rendered) */}
+        <div className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">Gallery Verification FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {GALLERY_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

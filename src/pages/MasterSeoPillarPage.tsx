@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import SEO from '@/components/common/SEO';
 import { AdCard } from '@/components/common/AdCard';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import { INITIAL_CLASSIFIED_ADS, ClassifiedAd } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
 import { 
@@ -78,100 +79,23 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
     `Hello ${BRAND.name}, I am on your verified ${config.targetKeyword} page. I am looking for a 20-minute hotel outcall in Noida. Please share available real photos and rates.`
   )}`;
 
-  // Structured Data Schema for Google #1 Ranking
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": `${BRAND.domain}/${config.slug}#localbusiness`,
-        "name": `${BRAND.name} - ${config.h1}`,
-        "description": config.metaDescription,
-        "url": `${BRAND.domain}/${config.slug}`,
-        "telephone": CONTACT.phone,
-        "priceRange": "₹₹ - ₹₹₹₹",
-        "image": `${BRAND.domain}/images/hero-hot-model-bg.webp`,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Sector 18 Commercial Hub & Expressway",
-          "addressLocality": "Noida",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "201301",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "28.5708",
-          "longitude": "77.3271"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "489",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      },
-      {
-        "@type": "Service",
-        "@id": `${BRAND.domain}/${config.slug}#service`,
-        "name": config.h1,
-        "serviceType": "Adult Entertainment & Companion Outcall Service",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": BRAND.name,
-          "telephone": CONTACT.phone
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Noida" },
-          { "@type": "City", "name": "Greater Noida" },
-          { "@type": "City", "name": "Ghaziabad" }
-        ],
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "2500",
-          "highPrice": "20000",
-          "priceCurrency": "INR"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${BRAND.domain}/${config.slug}#faq`,
-        "mainEntity": MASTER_FAQS.slice(0, 15).map(f => ({
-          "@type": "Question",
-          "name": f.q,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": f.a
-          }
-        }))
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${BRAND.domain}/${config.slug}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BRAND.domain}/`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": config.h1,
-            "item": `${BRAND.domain}/${config.slug}/`
-          }
-        ]
-      }
-    ]
-  };
+  // Full Unified Schema JSON-LD: LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating
+  const schemaData = buildFullPageSchema({
+    pagePath: `/${config.slug}/`,
+    pageName: config.metaTitle,
+    pageDescription: config.metaDescription,
+    pageType: 'CollectionPage',
+    serviceName: config.h1,
+    serviceDescription: config.metaDescription,
+    areaServed: ['Noida', 'Greater Noida', 'Ghaziabad'],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: config.h1, path: `/${config.slug}/` },
+    ],
+    faqs: MASTER_FAQS.slice(0, 15).map((f) => ({ question: f.q, answer: f.a })),
+    ratingValue: '4.9',
+    reviewCount: '489',
+  });
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-amber-500/20">
@@ -723,28 +647,19 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
         </div>
 
         <div className="space-y-3">
-          {filteredFaqs.map((faq, idx) => {
-            const isOpen = openFaqIndex === idx;
-            return (
-              <div 
-                key={idx}
-                className="bg-white border border-slate-200 rounded-xl overflow-hidden transition-all shadow-sm"
-              >
-                <button
-                  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full py-4 px-5 text-left font-bold text-slate-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown size={18} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-amber-600' : ''}`} />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </div>
-                )}
+          {filteredFaqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm"
+            >
+              <h3 className="py-4 px-5 pb-3 font-bold text-slate-900 text-sm sm:text-base bg-slate-50/70">
+                {faq.q}
+              </h3>
+              <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 block">
+                {faq.a}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 

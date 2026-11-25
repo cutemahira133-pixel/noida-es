@@ -4,27 +4,33 @@ import { ShieldCheck, AlertTriangle, CheckCircle, Phone, Lock, Eye, AlertOctagon
 import SEO from '@/components/common/SEO';
 import { SAFETY_TIPS } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const SAFETY_FAQS = [
+  {
+    question: 'How do I avoid online escort UPI deposit scams in Noida?',
+    answer: 'Never send token advance, registration fees, or taxi deposits over UPI or QR links. Verified outcalls operate strictly on Cash on Delivery inside your hotel suite.',
+  },
+  {
+    question: 'Can guests verify photos before confirming an arrival?',
+    answer: 'Yes. Message +91 8218125815 for real preview photographs and exercise your free right of refusal if expectations differ upon doorstep meeting.',
+  },
+];
 
 export const SafetyGuidePage: React.FC = () => {
-  const safetySchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${BRAND.domain}/safety/#breadcrumb`,
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${BRAND.domain}/`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Safety Guide',
-        item: `${BRAND.domain}/safety/`,
-      },
+  const safetySchema = buildFullPageSchema({
+    pagePath: '/safety-guide/',
+    pageName: `Safety Guidelines & Scam Prevention – ${BRAND.name}`,
+    pageDescription: 'Learn essential safety advice, fraud prevention tips, and verified booking protocols for adult classifieds in Noida & NCR.',
+    pageType: 'WebPage',
+    serviceName: `${BRAND.name} Client Safety & Anti-Fraud Desk`,
+    serviceDescription: 'Zero advance COD companion verification standards and hotel safety guidelines for Noida & NCR.',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Safety Guide', path: '/safety-guide/' },
     ],
-  };
+    faqs: SAFETY_FAQS,
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pt-6 pb-20">
@@ -104,6 +110,19 @@ export const SafetyGuidePage: React.FC = () => {
           >
             <Phone size={15} /> Contact Verification Hotline
           </a>
+        </div>
+
+        {/* Safety FAQs (Visibly Rendered in HTML) */}
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 className="text-lg font-black text-slate-900">Safety &amp; Scam Verification FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {SAFETY_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>

@@ -23,6 +23,7 @@ import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_AREAS_DATA, getNoidaAreaDetail, getAllAreaKeywords } from '@/data/noidaAreasData';
 import { INITIAL_CLASSIFIED_ADS } from '@/config/portalData';
 import AdCard from '@/components/common/AdCard';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import NotFoundPage from '@/pages/NotFoundPage';
@@ -39,89 +40,23 @@ export const CityLanding: React.FC = () => {
   // Filter verified classified ads for this locality
   const localAds = INITIAL_CLASSIFIED_ADS.filter(ad => ad.localitySlug === area.slug);
 
-  const toggleFaq = (idx: number) => {
-    setOpenFaqIdx(openFaqIdx === idx ? null : idx);
-  };
-
-  // Structured Data (FAQPage + LocalBusiness + BreadcrumbList)
-  const canonicalUrl = `${BRAND.domain}/area/${area.slug}/`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'EntertainmentBusiness',
-        '@id': `${canonicalUrl}#business`,
-        name: `${BRAND.name} - ${area.name}`,
-        description: area.metaDescription,
-        url: canonicalUrl,
-        telephone: `+91${CONTACT.phone}`,
-        image: BRAND.ogImage,
-        priceRange: '₹2,500 - ₹20,000',
-        paymentAccepted: 'Cash, UPI',
-        currenciesAccepted: 'INR',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: area.landmarks.join(', '),
-          addressLocality: area.name,
-          addressRegion: 'Uttar Pradesh',
-          postalCode: '201301',
-          addressCountry: 'IN'
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: area.geo.lat,
-          longitude: area.geo.lng
-        },
-        openingHoursSpecification: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59'
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.95',
-          reviewCount: '128'
-        }
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        mainEntity: area.faqs.map(faq => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer
-          }
-        }))
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${BRAND.domain}/`
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Noida Areas',
-            item: `${BRAND.domain}/noida-areas/`
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: area.name,
-            item: canonicalUrl
-          }
-        ]
-      }
-    ]
-  };
+  const schema = buildFullPageSchema({
+    pagePath: `/area/${area.slug}/`,
+    pageName: area.metaTitle,
+    pageDescription: area.metaDescription,
+    pageType: 'CollectionPage',
+    serviceName: `Verified Escorts & Call Girls in ${area.name}`,
+    serviceDescription: area.metaDescription,
+    areaServed: [area.name, 'Noida NCR'],
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Noida Areas', path: '/noida-areas/' },
+      { name: area.name, path: `/area/${area.slug}/` },
+    ],
+    faqs: area.faqs,
+    ratingValue: '4.9',
+    reviewCount: '128',
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] font-sans pb-20">
@@ -399,26 +334,12 @@ export const CityLanding: React.FC = () => {
             {area.faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-colors"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
               >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-rose-600 transition-colors cursor-pointer"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-rose-600 transition-transform duration-200 ${
-                      openFaqIdx === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 ${
-                    openFaqIdx === idx ? 'block' : 'hidden'
-                  }`}
-                >
+                <h3 className="p-5 pb-3 font-bold text-sm text-slate-900 bg-slate-50/60">
+                  {faq.question}
+                </h3>
+                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 block">
                   {faq.answer}
                 </div>
               </div>

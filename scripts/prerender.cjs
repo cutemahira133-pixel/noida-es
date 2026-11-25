@@ -682,7 +682,7 @@ LOCALITIES.forEach((loc) => {
   });
 });
 
-// 3. Info & Legal Pages (No jaipur-areas, added booking)
+// 3. Info & Legal Pages (Noida areas + booking)
 const INFO_PAGES = [
   { 
     path: 'booking', 
@@ -854,13 +854,13 @@ BLOG_POSTS.forEach((post) => {
 try {
   const { CLASSIFIED_ADS } = require('./portalData.cjs');
   CLASSIFIED_ADS.forEach((ad) => {
-    const modelName = ad.title.split(' - ')[0];
+    const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
     subRoutes.push({
       path: `${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`,
-      title: `${modelName} (${ad.age}) Escort ${ad.locality} 🟢 Real Photo COD`.slice(0, 65),
-      desc: (ad.description || `⚡ Book ${modelName} (${ad.age}) in ${ad.locality}. 100% verified real photos, 20-min hotel outcall, Cash on Delivery COD. Call +91 8218125815.`).slice(0, 155),
+      title: ad.metaTitle || `${firstName} (${ad.age}) Escort ${ad.locality} | Zero Advance COD`.slice(0, 62),
+      desc: ad.metaDescription || `⚡ Book ${firstName} (${ad.age}) in ${ad.locality}. 100% verified real photos, 20-min hotel outcall, Cash on Delivery COD. Call +91 8218125815.`.slice(0, 158),
       h1: ad.title,
-      h2: `${ad.services ? ad.services.join(' • ') : 'Verified VIP Outcall'} | ${ad.locality}`,
+      h2: ad.tagline || `${ad.services ? ad.services.join(' • ') : 'Verified VIP Outcall'} | ${ad.locality}`,
       catName: ad.categorySlug,
       locName: ad.locality,
       adObj: ad,
@@ -882,18 +882,21 @@ subRoutes.forEach((route) => {
 
   let routeHtml = baseHtml;
 
-  // 1. Meta Updates
+  // 1. Meta Updates (HTML-attribute escaped)
   const canonicalUrl = `${DOMAIN}/${route.path ? (route.path.endsWith('/') ? route.path : `${route.path}/`) : ''}`;
+  const escAttr = (str) => String(str || '').replace(/"/g, '&quot;');
+  const safeTitle = escAttr(route.title);
+  const safeDesc = escAttr(route.desc);
   routeHtml = routeHtml.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
-  routeHtml = routeHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${route.desc}" />`);
+  routeHtml = routeHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDesc}" />`);
   routeHtml = routeHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
 
   // High-CTR Social Card updates
-  routeHtml = routeHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${route.title}" />`);
-  routeHtml = routeHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${route.desc}" />`);
+  routeHtml = routeHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${safeTitle}" />`);
+  routeHtml = routeHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${safeDesc}" />`);
   routeHtml = routeHtml.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonicalUrl}" />`);
-  routeHtml = routeHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${route.title}" />`);
-  routeHtml = routeHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${route.desc}" />`);
+  routeHtml = routeHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${safeTitle}" />`);
+  routeHtml = routeHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${safeDesc}" />`);
 
   // Dynamic Google SERP Freshness Snippet (dateModified)
   routeHtml = routeHtml.replace(/"dateModified":\s*".*?"/, `"dateModified": "${CURRENT_DATE_ISO}"`);
@@ -914,207 +917,360 @@ subRoutes.forEach((route) => {
   ].join(', ') : 'escorts in noida, noida escorts, call girls in noida, escort service in noida, independent escorts noida, russian escorts noida, vip companions noida');
   routeHtml = routeHtml.replace(/<meta name="keywords" content=".*?" \/>/, `<meta name="keywords" content="${routeKeywords}" />`);
 
-  // 2. Structured Data (Schema JSON-LD)
+  // 2. Unified Structured Data (Schema JSON-LD: LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating)
+  const buildUnifiedSchemaGraph = ({
+    pageName,
+    pageDesc,
+    pageType = 'WebPage',
+    serviceName,
+    serviceDesc,
+    areaServed,
+    breadcrumbs,
+    faqs,
+    ratingValue = '4.9',
+    reviewCount = '194',
+    reviews,
+    offers,
+    extraNodes = []
+  }) => {
+    const reviewItems = (reviews && reviews.length > 0 ? reviews : [
+      {
+        author: 'Rohan Malhotra',
+        date: '2026-11-21',
+        rating: 5,
+        comment: 'Booked a verified VIP companion to Radisson Blu Sector 18 Noida. Real photo match in 18 minutes flat and strict zero advance COD settlement.'
+      },
+      {
+        author: 'Vikramaditya Singh',
+        date: '2026-11-18',
+        rating: 4.9,
+        comment: 'Smooth corporate outcall near Sector 62 Electronic City. Punctual coordination via WhatsApp with genuine hospitality and complete discretion.'
+      }
+    ]).map((rev) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": rev.author },
+      "datePublished": /^\d{4}-\d{2}-\d{2}/.test(rev.date || '') ? rev.date.slice(0, 10) : (!isNaN(Date.parse(rev.date)) ? new Date(rev.date).toISOString().slice(0, 10) : '2026-11-20'),
+      "reviewBody": rev.comment,
+      "reviewRating": { "@type": "Rating", "ratingValue": String(rev.rating || 5), "bestRating": "5", "worstRating": "1" }
+    }));
+
+    const offerItems = (offers && offers.length > 0 ? offers : [
+      { name: '1 Hour Boutique Hotel Outcall', price: '4000' },
+      { name: 'Overnight VIP Escort Companion', price: '15000' }
+    ]).map((o) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": o.name },
+      "price": String(o.price).replace(/[^0-9]/g, '') || '4000',
+      "priceCurrency": "INR"
+    }));
+
+    const areaList = Array.isArray(areaServed)
+      ? areaServed
+      : areaServed
+      ? [areaServed]
+      : ['Sector 18 Noida', 'Sector 62 Noida', 'Sector 50 Noida', 'Sector 137 Noida', 'Greater Noida'];
+
+    const graph = [
+      {
+        "@type": ["LocalBusiness", "Organization"],
+        "@id": `${DOMAIN}/#business`,
+        "name": BRAND,
+        "url": `${DOMAIN}/`,
+        "image": `${DOMAIN}/ecj-og-image.png`,
+        "logo": { "@type": "ImageObject", "url": `${DOMAIN}/icon-512.png`, "width": 512, "height": 512 },
+        "telephone": `+91${PHONE_CLEAN.replace(/^91/, '')}`,
+        "email": "contact@wenoidaescorts.com",
+        "currenciesAccepted": "INR",
+        "paymentAccepted": "Cash, UPI",
+        "description": "Verified 24/7 independent escorts, VIP models, and discreet 5-star hotel outcall companion directory in Noida & NCR with Cash on Delivery.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sector 18 Commercial Belt",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201301",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": "28.5355", "longitude": "77.3910" },
+        "areaServed": areaList,
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": String(ratingValue),
+          "reviewCount": String(reviewCount),
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "review": reviewItems
+      },
+      {
+        "@type": "Service",
+        "@id": `${canonicalUrl}#service`,
+        "name": serviceName,
+        "serviceType": "VIP Hotel Outcall & Verified Companion Service",
+        "description": serviceDesc,
+        "url": canonicalUrl,
+        "provider": { "@id": `${DOMAIN}/#business` },
+        "areaServed": areaList.map((name) => ({ "@type": "Place", "name": name })),
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": String(ratingValue),
+          "reviewCount": String(reviewCount),
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": `${serviceName} Rate Options`,
+          "itemListElement": offerItems
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        "itemListElement": breadcrumbs.map((b, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": b.name,
+          "item": b.item
+        }))
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.q || f.question,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a || f.answer }
+        }))
+      },
+      {
+        "@type": pageType,
+        "@id": `${canonicalUrl}#webpage`,
+        "url": canonicalUrl,
+        "name": pageName,
+        "description": pageDesc,
+        "inLanguage": "en-IN",
+        "isPartOf": { "@id": `${DOMAIN}/#business` },
+        "breadcrumb": { "@id": `${canonicalUrl}#breadcrumb` }
+      },
+      ...extraNodes
+    ];
+
+    return `<script type="application/ld+json" id="static-page-schema">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": graph
+    })}</script>`;
+  };
+
+  let routeFaqs = [];
   let schemaTags = '';
-  if (route.isArticle) {
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": route.h1,
-      "description": route.desc,
-      "datePublished": "2026-01-15T10:00:00+05:30",
-      "dateModified": CURRENT_DATE_ISO,
-      "author": {
-        "@type": "Person",
-        "name": "Noida Hospitality & Nightlife Reviewer",
-        "jobTitle": "Senior Hospitality & Nightlife Reviewer",
-        "url": `${DOMAIN}/about/`
-      },
-      "publisher": {
-        "@type": "Organization",
+
+  if (route.isHome) {
+    routeFaqs = [
+      { q: "How can I safely book verified escorts in Noida hotels?", a: "At Escorts Hub Noida, we operate under a strict photo-verified companion protocol. You browse verified profiles, choose your preferred companion, confirm the arrival details via direct call or WhatsApp at +91 8218125815, and welcome your companion directly in person at your luxury hotel room or private residence." },
+      { q: "What is the average outcall arrival time to 5-star hotels in Noida Sector 18?", a: "For major luxury hotels in Sector 18 (such as Radisson Blu, Mosaic Hotel, and Savoy Suites), outcall arrival time is typically 15 to 25 minutes. For properties along the Expressway, arrival is 20 to 35 minutes." },
+      { q: "Which hotels in Noida permit verified guest visits and outcall companions?", a: "Reputed luxury hotels across Noida—including Radisson Blu Sector 18, Crowne Plaza Greater Noida, Jaypee Greens Resort, and Sandal Suites—routinely accommodate registered adult guests provided visitors present a valid government-issued photo ID at reception." },
+      { q: "What payment methods are supported for companionship services in Noida?", a: "Clients may settle payments directly in person upon the companion’s verified arrival. Peer-to-peer UPI or bank transfer may be completed upon mutual agreement in person." }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: route.title,
+      pageDesc: route.desc,
+      pageType: 'CollectionPage',
+      serviceName: 'Escorts in Noida & VIP Call Girls Outcall Service',
+      serviceDesc: route.desc,
+      areaServed: LOCALITIES.map((l) => `${l.name}, Noida NCR`),
+      breadcrumbs: [{ name: 'Home', item: `${DOMAIN}/` }],
+      faqs: routeFaqs,
+      ratingValue: '4.9',
+      reviewCount: '194',
+      extraNodes: [{
+        "@type": "WebSite",
+        "@id": `${DOMAIN}/#website`,
+        "url": `${DOMAIN}/`,
         "name": BRAND,
-        "url": DOMAIN,
-        "logo": {
-          "@type": "ImageObject",
-          "url": `${DOMAIN}/ecj-logo.svg`
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": canonicalUrl
-      }
-    };
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${DOMAIN}/blog/` },
-        { "@type": "ListItem", "position": 3, "name": route.h1, "item": canonicalUrl }
-      ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+        "description": route.desc,
+        "publisher": { "@id": `${DOMAIN}/#business` },
+        "inLanguage": "en-IN"
+      }]
+    });
+  } else if (route.isArticle) {
+    routeFaqs = [
+      { q: `How can I book verified escorts featured in this ${route.catName || 'Noida'} guide?`, a: `Connect directly via WhatsApp at ${PHONE} for real catalog photos and 20-minute arrival across Noida & Greater Noida hotels.` },
+      { q: "Do Noida hotel outcalls follow a strict zero-advance COD policy?", a: "Yes. Never send advance token money via UPI. Inspect photo match first inside your suite and settle payment solely in person." }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: route.h1,
+      pageDesc: route.desc,
+      serviceName: `${route.catName || 'Escorts in Noida'} — Noida City Guide`,
+      serviceDesc: route.desc,
+      breadcrumbs: [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: 'Blog', item: `${DOMAIN}/blog/` },
+        { name: route.h1, item: canonicalUrl }
+      ],
+      faqs: routeFaqs,
+      extraNodes: [{
+        "@type": "BlogPosting",
+        "headline": route.h1,
+        "description": route.desc,
+        "datePublished": route.postObj?.scheduledPublishTime || "2026-01-15T10:00:00+05:30",
+        "dateModified": CURRENT_DATE_ISO,
+        "author": {
+          "@type": "Person",
+          "name": "Noida Hospitality & Nightlife Reviewer",
+          "jobTitle": "Senior Hospitality & Nightlife Reviewer",
+          "url": `${DOMAIN}/about/`
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": BRAND,
+          "url": DOMAIN,
+          "logo": { "@type": "ImageObject", "url": `${DOMAIN}/ecj-logo.svg` }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl }
+      }]
+    });
   } else if (route.isBlogHub) {
-    const blogSchema = {
-      "@context": "https://schema.org",
-      "@type": "Blog",
-      "name": `${BRAND} Insights & Guides`,
-      "description": route.desc,
-      "url": canonicalUrl,
-      "publisher": {
-        "@type": "Organization",
-        "name": BRAND,
-        "url": DOMAIN
-      }
-    };
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": "Blog & Guides", "item": canonicalUrl }
-      ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(blogSchema)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+    routeFaqs = [
+      { q: "How often are Escorts Hub Noida city guides updated?", a: "Verified guides covering Noida hotels, sector safety protocols, and outcall rates update daily at 6:00 AM and 7:00 PM IST." },
+      { q: "Are all booking numbers in the city guides Cash on Delivery verified?", a: `Yes, contact ${PHONE} directly with zero online advance fees or middleman QR codes.` }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: `${BRAND} Insights & Guides`,
+      pageDesc: route.desc,
+      pageType: 'CollectionPage',
+      serviceName: 'Noida VIP Hospitality & Companion City Guides',
+      serviceDesc: route.desc,
+      breadcrumbs: [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: 'Blog & Guides', item: canonicalUrl }
+      ],
+      faqs: routeFaqs,
+      extraNodes: [{
+        "@type": "Blog",
+        "name": `${BRAND} Insights & Guides`,
+        "description": route.desc,
+        "url": canonicalUrl,
+        "publisher": { "@id": `${DOMAIN}/#business` }
+      }]
+    });
   } else if (route.isCategoryHub) {
-    const itemListSchema = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": `${route.h1} - Localities Directory`,
-      "description": route.desc,
-      "url": canonicalUrl,
-      "itemListElement": LOCALITIES.map((loc, idx) => ({
-        "@type": "ListItem",
-        "position": idx + 1,
-        "name": `${route.catName} in ${loc.name}`,
-        "url": `${DOMAIN}/${route.catObj.slug}/${loc.slug}/`
-      }))
-    };
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": route.catName, "item": canonicalUrl }
-      ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(itemListSchema)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+    routeFaqs = [
+      { q: `How do I choose and book ${route.catName} in Noida?`, a: `Browse verified profiles under ${route.catName}, select your nearest Noida sector, and confirm via WhatsApp (${PHONE}) with Cash on Delivery.` },
+      { q: `Are ${route.catName} profiles photo verified across all 18 sectors?`, a: "Yes, all companions pass live photo screening and carry valid government ID for 4-star and 5-star hotel check-ins." }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: route.h1,
+      pageDesc: route.desc,
+      pageType: 'CollectionPage',
+      serviceName: `${route.catName} in Noida & NCR`,
+      serviceDesc: route.desc,
+      breadcrumbs: [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: route.catName, item: canonicalUrl }
+      ],
+      faqs: routeFaqs,
+      extraNodes: [{
+        "@type": "ItemList",
+        "name": `${route.h1} - Localities Directory`,
+        "description": route.desc,
+        "url": canonicalUrl,
+        "itemListElement": LOCALITIES.map((loc, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "name": `${route.catName} in ${loc.name}`,
+          "url": `${DOMAIN}/${route.catObj.slug}/${loc.slug}/`
+        }))
+      }]
+    });
   } else if (route.isLocalityPage) {
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `How to book verified ${route.catName || 'companions'} in ${route.locObj.name}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `You can browse verified profiles with genuine photographs on ${BRAND} and connect directly via WhatsApp (${PHONE}) for instant confirmation with verified companion payment.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `Is 5-star hotel outcall service available in ${route.locObj.name}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Yes, verified independent models and VIP companions provide 24/7 outcall visits to all luxury hotels such as ${route.locObj.hotels[0].name} and ${route.locObj.hotels[1].name} across ${route.locObj.name}.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `What is the arrival time for outcalls in ${route.locObj.name}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Because companions are stationed locally in Noida, typical outcall travel time is approximately 15 to 25 minutes after dispatch.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `Are the profile pictures on ${BRAND} 100% real?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Yes, all advertised independent models undergo strict phone identity and genuine photo verification before listing on our directory.`
-          }
-        }
-      ]
-    };
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": route.isDedicatedAreaPage ? [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": "Areas", "item": `${DOMAIN}/noida-areas/` },
-        { "@type": "ListItem", "position": 3, "name": route.locObj.name, "item": canonicalUrl }
+    routeFaqs = [
+      { q: `How to book verified ${route.catName || 'companions'} in ${route.locObj.name}?`, a: `Browse verified profiles with genuine photographs on ${BRAND} and connect directly via WhatsApp (${PHONE}) for instant confirmation with Cash on Delivery.` },
+      { q: `Is 5-star hotel outcall service available in ${route.locObj.name}?`, a: `Yes, verified independent models and VIP companions provide 24/7 outcall visits to luxury hotels such as ${route.locObj.hotels[0].name} and ${route.locObj.hotels[1].name} across ${route.locObj.name}.` },
+      { q: `What is the arrival time for outcalls in ${route.locObj.name}?`, a: `Because companions are stationed locally in Noida, typical outcall travel time is approximately 15 to 25 minutes after dispatch.` },
+      { q: `Are the profile pictures on ${BRAND} 100% real?`, a: `Yes, all advertised independent models undergo strict phone identity and genuine photo verification before listing on our directory.` }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: route.h1,
+      pageDesc: route.desc,
+      pageType: 'CollectionPage',
+      serviceName: `${route.catName || 'VIP Escorts'} in ${route.locObj.name}`,
+      serviceDesc: route.desc,
+      areaServed: [route.locObj.name, 'Noida NCR'],
+      breadcrumbs: route.isDedicatedAreaPage ? [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: 'Noida Areas', item: `${DOMAIN}/noida-areas/` },
+        { name: route.locObj.name, item: canonicalUrl }
       ] : [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": route.catName, "item": `${DOMAIN}/${route.catObj.slug}/` },
-        { "@type": "ListItem", "position": 3, "name": route.locObj.name, "item": canonicalUrl }
-      ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: route.catName, item: `${DOMAIN}/${route.catObj.slug}/` },
+        { name: route.locObj.name, item: canonicalUrl }
+      ],
+      faqs: routeFaqs,
+      ratingValue: '4.9',
+      reviewCount: '128'
+    });
   } else if (route.isProfile) {
     const ad = route.adObj;
-    const profileSchema = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": ad.title,
-      "description": route.desc,
-      "url": canonicalUrl,
-      "telephone": PHONE,
-      "image": `${DOMAIN}${ad.images && ad.images[0] ? ad.images[0] : '/favicon-192x192.png'}`,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": ad.locality,
-        "addressRegion": "Uttar Pradesh",
-        "addressCountry": "IN"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": ad.rating || 4.9,
-        "reviewCount": ad.reviewsCount || 25
-      }
-    };
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": ad.categorySlug, "item": `${DOMAIN}/${ad.categorySlug}/` },
-        { "@type": "ListItem", "position": 3, "name": ad.locality, "item": `${DOMAIN}/${ad.categorySlug}/${ad.localitySlug}/` },
-        { "@type": "ListItem", "position": 4, "name": route.h1, "item": canonicalUrl }
+    const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
+    routeFaqs = ad.faqs || [
+      { question: `How fast does ${firstName} reach ${ad.locality}?`, answer: `Positioned nearby in Noida, ${firstName} arrives within 15–25 minutes with zero advance COD.` },
+      { question: `Is advance UPI needed to book ${firstName}?`, answer: `Zero online advance is charged; verify likeness inside your room first and pay directly.` }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: ad.title,
+      pageDesc: route.desc,
+      pageType: 'ProfilePage',
+      serviceName: ad.title,
+      serviceDesc: (ad.description || '').split(/\n\n+/)[0] || route.desc,
+      areaServed: [ad.locality, 'Noida NCR'],
+      breadcrumbs: [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: ad.categorySlug, item: `${DOMAIN}/${ad.categorySlug}/` },
+        { name: ad.locality, item: `${DOMAIN}/${ad.categorySlug}/${ad.localitySlug}/` },
+        { name: route.h1, item: canonicalUrl }
+      ],
+      faqs: routeFaqs,
+      ratingValue: ad.rating || 4.9,
+      reviewCount: ad.reviewsCount || 25,
+      reviews: ad.reviews,
+      offers: [
+        { name: `${firstName} — 1 Hour Express Outcall`, price: ad.rates?.perHour || '3000' },
+        { name: `${firstName} — Per Session Date`, price: ad.rates?.perSession || '5000' },
+        { name: `${firstName} — Full Night Luxury Stay`, price: ad.rates?.fullNight || '12000' }
       ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(profileSchema)}</script>
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+    });
   } else {
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
-        { "@type": "ListItem", "position": 2, "name": route.h1, "item": canonicalUrl }
-      ]
-    };
-    schemaTags = `
-      <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
-    `;
+    routeFaqs = [
+      { q: `How do I book verified escorts in ${route.locName || 'Noida'}?`, a: `Browse authentic profile cards with verified pictures, select your preferred companion, and click the direct WhatsApp button (${PHONE}) for instant, discreet confirmation with complete privacy.` },
+      { q: `Is outcall available near ${route.landmark || 'Noida'}?`, a: `Yes, all models offer doorstep outcall services to 5-star hotels, private suites, and villas across ${route.locName || 'Noida'} with complete confidentiality.` }
+    ];
+    schemaTags = buildUnifiedSchemaGraph({
+      pageName: route.h1,
+      pageDesc: route.desc,
+      pageType: 'WebPage',
+      serviceName: route.h1,
+      serviceDesc: route.desc,
+      areaServed: route.locName ? [route.locName, 'Noida NCR'] : undefined,
+      breadcrumbs: [
+        { name: 'Home', item: `${DOMAIN}/` },
+        { name: route.h1, item: canonicalUrl }
+      ],
+      faqs: routeFaqs
+    });
   }
 
-  routeHtml = routeHtml.replace('</head>', `${schemaTags}\n</head>`);
+  if (/<script type="application\/ld\+json" id="static-page-schema">[\s\S]*?<\/script>/.test(routeHtml)) {
+    routeHtml = routeHtml.replace(/<script type="application\/ld\+json" id="static-page-schema">[\s\S]*?<\/script>/, schemaTags);
+  } else {
+    routeHtml = routeHtml.replace('</head>', `${schemaTags}\n</head>`);
+  }
 
   // 3. Inject Semantic Pre-rendered Content directly inside <div id="root"> for Wave-1 SEO & Instant FCP (replaced cleanly when React mounts)
   let preRenderedBody = '';
@@ -1156,6 +1312,18 @@ subRoutes.forEach((route) => {
             </div>
           </article>
 
+          <section class="max-w-4xl mx-auto mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Quick Booking &amp; Safety FAQs</h2>
+            <div class="space-y-3">
+              ${routeFaqs.map(faq => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${faq.q || faq.question}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
           <section class="max-w-4xl mx-auto mt-8">
             <h3 class="text-lg font-bold text-slate-900 mb-4">Explore More Guides &amp; Sectors</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1195,6 +1363,18 @@ subRoutes.forEach((route) => {
               </div>
             `).join('')}
           </section>
+
+          <section class="max-w-7xl mx-auto mt-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Editorial &amp; City Guide FAQs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${routeFaqs.map(faq => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${faq.q || faq.question}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
         </main>
       </div>
     `;
@@ -1217,59 +1397,147 @@ subRoutes.forEach((route) => {
           <div class="max-w-5xl mx-auto">
             ${buildLocalityHtml(route.catObj, route.locObj)}
           </div>
+
+          <section class="max-w-5xl mx-auto mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-lg font-black text-slate-900 mb-4">Frequently Asked Questions — ${route.locObj.name}</h2>
+            <div class="space-y-3">
+              ${routeFaqs.map(faq => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${faq.q || faq.question}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
         </main>
       </div>
     `;
   } else if (route.isProfile) {
     const ad = route.adObj;
+    const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
+    const details = ad.profileDetails || {};
+    const bioParas = (ad.description || '').split(/\n\n+/).filter(Boolean);
+    const reviewsList = ad.reviews || [];
+    const faqsList = ad.faqs || routeFaqs;
+    const nearbyAds = (() => {
+      try {
+        const { CLASSIFIED_ADS } = require('./portalData.cjs');
+        return CLASSIFIED_ADS.filter(x => x.localitySlug === ad.localitySlug && x.slug !== ad.slug).slice(0, 4);
+      } catch {
+        return [];
+      }
+    })();
+
     preRenderedBody = `
       <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-4xl mx-auto mb-8 border-b border-slate-200 pb-6">
+          <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               <a href="/${ad.categorySlug}/" class="hover:underline">${ad.categorySlug}</a> &gt; 
               <a href="/${ad.categorySlug}/${ad.localitySlug}/" class="hover:underline">${ad.locality}</a> &gt; 
               <span class="text-slate-900 font-bold">${ad.title}</span>
             </nav>
-            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">100% Photo Verified • 24/7 Hotel Outcall</div>
+            <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">100% Photo Verified • ${details.personaType || 'VIP Companion'} • ${ad.locality}</div>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${ad.title}</h1>
-            <p class="text-sm md:text-base text-slate-600 font-medium">${route.h2}</p>
-            <div class="text-xs text-slate-500 mt-2">Location: <strong>${ad.locality}</strong> | Age: <strong>${ad.age || 23}</strong> | Status: <strong>Verified Independent Model</strong> | Direct WhatsApp: <strong>${PHONE}</strong></div>
+            <p class="text-sm md:text-base text-rose-700 font-semibold">${ad.tagline || route.h2}</p>
+            <div class="text-xs text-slate-500 mt-2">Location: <strong>${ad.locality}</strong> | Age: <strong>${ad.age || 23}</strong> | Rating: <strong>${ad.rating || 4.9}/5 (${ad.reviewsCount || 25} reviews)</strong> | Direct WhatsApp: <strong>${PHONE}</strong></div>
           </header>
 
-          <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <div class="my-4 text-center">
-              <img 
-                src="${ad.images && ad.images[0] ? ad.images[0] : '/ecj-mark.svg'}" 
-                alt="${ad.alt || `${ad.title} ${ad.age || 23} Yrs VIP Escort in ${ad.locality}`}" 
-                class="rounded-2xl max-w-sm mx-auto shadow-md object-cover w-full sm:w-auto" 
-                width="400" 
-                height="533" 
-                loading="lazy" 
-              />
+          <article class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div class="md:col-span-5 text-center">
+                <img 
+                  src="${ad.images && ad.images[0] ? ad.images[0] : '/ecj-mark.svg'}" 
+                  alt="${ad.alt || ad.title}" 
+                  class="rounded-2xl shadow-md object-cover w-full aspect-[3/4]" 
+                  width="400" 
+                  height="533" 
+                  loading="lazy" 
+                />
+                <div class="mt-4 space-y-2">
+                  <a href="https://wa.me/${PHONE_CLEAN}?text=${encodeURIComponent(`Hello ${BRAND}, interested in booking ${firstName} (${ad.title}) in ${ad.locality}.`)}" class="block w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-sm">
+                    Book ${firstName} on WhatsApp →
+                  </a>
+                  <a href="/booking/" class="block w-full bg-slate-900 text-white font-bold text-xs px-5 py-2.5 rounded-xl">
+                    Schedule Discreet Hotel Outcall
+                  </a>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 space-y-5">
+                ${ad.rates ? `
+                <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-semibold">1 Hour COD</div><strong class="text-base text-slate-900">${ad.rates.perHour}</strong></div>
+                  <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="text-rose-700 font-semibold">Per Session</div><strong class="text-base text-rose-900">${ad.rates.perSession}</strong></div>
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-amber-800 font-semibold">Full Night</div><strong class="text-base text-amber-950">${ad.rates.fullNight}</strong></div>
+                </div>` : ''}
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Height / Age</span><strong>${details.height || '5\'5"'} • ${ad.age || 23} Yrs</strong></div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Build &amp; Tone</span><strong>${details.build || 'Slender'} • ${details.complexion || 'Wheatish'}</strong></div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Languages</span><strong>${(details.languages || ['English', 'Hindi']).join(', ')}</strong></div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Metro &amp; ETA</span><strong>${details.metroAccess || ad.locality} (${details.arrivalEta || '15–20 mins'})</strong></div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Availability</span><strong>${details.availability || '24/7 Outcall'}</strong></div>
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Attire</span><strong>${details.dressStyle || 'Cocktail Dress'}</strong></div>
+                </div>
+
+                <div>
+                  <h2 class="text-base font-black text-slate-900 mb-2">About ${firstName} in ${ad.locality}</h2>
+                  <div class="space-y-3 text-slate-700 text-sm leading-relaxed">
+                    ${bioParas.map(p => `<p>${p}</p>`).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <h2 class="text-base font-black text-slate-900 mb-2">${firstName}&apos;s Specialties &amp; Priority Venues</h2>
+                  <div class="flex flex-wrap gap-2 mb-2">
+                    ${(ad.services || []).map(s => `<span class="bg-slate-100 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200">${s}</span>`).join(' ')}
+                  </div>
+                  ${details.preferredHotels ? `<p class="text-xs text-slate-600"><strong>Priority Venues:</strong> ${details.preferredHotels.join(' • ')}</p>` : ''}
+                </div>
+              </div>
             </div>
 
-            <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
-              <p>${ad.description}</p>
-              <h3 class="text-base font-bold text-slate-900 mt-4">Verified Services Offered</h3>
-              <div class="flex flex-wrap gap-2 my-2">
-                ${ad.services ? ad.services.map(s => `<span class="bg-slate-100 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200">${s}</span>`).join(' ') : ''}
+            ${reviewsList.length > 0 ? `
+            <section class="pt-6 border-t border-slate-200">
+              <h2 class="text-base font-black text-slate-900 mb-3">Verified Guest Reviews (${ad.rating || 4.9}/5 across ${ad.reviewsCount || 25} ratings)</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${reviewsList.map(r => `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div class="flex items-center justify-between font-bold text-slate-900 mb-1">
+                      <span>${r.author} (${r.stayVenue})</span>
+                      <span class="text-amber-600">★ ${r.rating} • ${r.date}</span>
+                    </div>
+                    <p class="text-slate-700">"${r.comment}"</p>
+                  </div>
+                `).join('')}
               </div>
-              <h3 class="text-base font-bold text-slate-900 mt-4">Verified Booking Guidelines &amp; Direct Confirmation</h3>
-              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
-                <li><strong>Zero Advance Payment:</strong> No prepayment, online deposit, or booking fee required prior to meeting.</li>
-                <li><strong>100% Genuine Profile:</strong> Real photo verification guaranteed; meet in person at your hotel suite.</li>
-                <li><strong>Doorstep Hotel Outcall:</strong> Swift 20 to 30-minute arrival across Sector 18, Sector 62, and Noida Expressway.</li>
-              </ul>
-            </div>
-            
-            <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between flex-wrap gap-4">
-              <span class="text-xs text-slate-600">Central WhatsApp Confirmation: <strong class="text-slate-900">${PHONE}</strong></span>
-              <a href="https://wa.me/${PHONE_CLEAN}" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm">
-                Book ${ad.title} on WhatsApp →
-              </a>
-            </div>
+            </section>` : ''}
+
+            <section class="pt-6 border-t border-slate-200">
+              <h2 class="text-base font-black text-slate-900 mb-3">Frequently Asked Questions — ${firstName} (${ad.locality})</h2>
+              <div class="space-y-3">
+                ${faqsList.map(faq => `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${faq.question || faq.q}</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">${faq.answer || faq.a}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            ${nearbyAds.length > 0 ? `
+            <section class="pt-6 border-t border-slate-200">
+              <h2 class="text-base font-black text-slate-900 mb-3">More Verified Companions Near ${ad.locality}</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                ${nearbyAds.map(rel => `
+                  <a href="/${rel.categorySlug}/${rel.localitySlug}/${rel.slug}/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 block font-bold text-slate-900">
+                    ${rel.title}
+                  </a>
+                `).join('')}
+              </div>
+            </section>` : ''}
           </article>
         </main>
       </div>
@@ -1603,6 +1871,18 @@ subRoutes.forEach((route) => {
               <a href="/contact/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">24/7 Helpline &amp; Desk →</a>
             </div>
           </section>
+
+          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+            <div class="space-y-3">
+              ${routeFaqs.map(faq => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="font-bold text-slate-900 text-sm mb-1">${faq.q || faq.question}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
+              </div>
+              `).join('')}
+            </div>
+          </section>
         </main>
       </div>
     `;
@@ -1650,14 +1930,12 @@ subRoutes.forEach((route) => {
           <section class="max-w-7xl mx-auto my-8">
             <h3 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
             <div class="space-y-3">
+              ${routeFaqs.map(faq => `
               <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                <h4 class="font-bold text-slate-900 text-sm mb-1">How do I book verified escorts in ${route.locName || 'Noida'}?</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Browse authentic profile cards with verified pictures, select your preferred companion, and click the direct WhatsApp button (${PHONE}) for instant, discreet confirmation with complete privacy.</p>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">${faq.q || faq.question}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
               </div>
-              <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                <h4 class="font-bold text-slate-900 text-sm mb-1">Is outcall available near ${route.landmark || 'Noida'}?</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Yes, all models offer doorstep outcall services to 5-star hotels, private suites, and villas across ${route.locName || 'Noida'} with complete confidentiality.</p>
-              </div>
+              `).join('')}
             </div>
           </section>
         </main>

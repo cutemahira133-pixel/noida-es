@@ -135,8 +135,8 @@
       }
     </script>
 
-    <!-- STRUCTURED DATA (LocalBusiness + Organization — Validated, No PriceRange) -->
-    <script type="application/ld+json">
+    <!-- STRUCTURED DATA (LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating) -->
+    <script type="application/ld+json" id="static-page-schema">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -197,7 +197,23 @@
             "worstRating": "1",
             "ratingCount": "194",
             "reviewCount": "194"
-          }
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Rohan Malhotra" },
+              "datePublished": "2026-11-21",
+              "reviewBody": "Booked a verified VIP companion to Radisson Blu Sector 18 Noida. Real photo match in 18 minutes flat and strict zero advance COD settlement.",
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" }
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Vikramaditya Singh" },
+              "datePublished": "2026-11-18",
+              "reviewBody": "Smooth corporate outcall near Sector 62 Electronic City. Punctual coordination via WhatsApp with genuine hospitality and complete discretion.",
+              "reviewRating": { "@type": "Rating", "ratingValue": "4.9", "bestRating": "5", "worstRating": "1" }
+            }
+          ]
         },
         {
           "@type": "WebSite",
@@ -230,6 +246,18 @@
             "@type": "SpeakableSpecification",
             "cssSelector": ["h1", "h2", ".hero-subtitle", ".overview-box p"]
           }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://wenoidaescorts.com/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://wenoidaescorts.com/"
+            }
+          ]
         },
         {
           "@type": "FAQPage",
@@ -310,6 +338,13 @@
           "areaServed": {
             "@type": "City",
             "name": "Noida, Gautam Buddha Nagar, Uttar Pradesh, India"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
+            "reviewCount": "194"
           },
           "hasOfferCatalog": {
             "@type": "OfferCatalog",

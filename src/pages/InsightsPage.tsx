@@ -4,6 +4,18 @@ import { Clock, Search, ArrowRight, BookOpen, Calendar, Sparkles } from 'lucide-
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import { getLiveBlogs, getBacklinkStats } from '@/services/autoPublishEngine';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const BLOG_HUB_FAQS = [
+  {
+    question: 'How often are new Noida escorts safety & hotel guides published?',
+    answer: 'New hyperlocal guides covering Noida sectors, verified hotel check-in rules, and anti-scam advice go live automatically at 6:00 AM and 7:00 PM IST daily.'
+  },
+  {
+    question: 'Do these city guides include Cash on Delivery verification tips?',
+    answer: 'Yes. Every Noida city guide explains how to confirm 100% genuine photos on WhatsApp (+91 8218125815) and avoid fake UPI deposit demands.'
+  }
+];
 
 const InsightsPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -35,6 +47,19 @@ const InsightsPage: React.FC = () => {
       <SEO
         title={`Call Girl Noida & Escorts Service Noida City Guides | ${BRAND.name}`}
         description={`Verified daily guides on call girl noida, escorts service noida, 5-star hotel outcalls, and safe booking protocols across Noida & NCR.`}
+        schema={buildFullPageSchema({
+          pagePath: '/blog/',
+          pageName: `Noida Escorts City Guides & Editorial Blog | ${BRAND.name}`,
+          pageDescription: 'Verified daily guides on call girl noida, escorts service noida, 5-star hotel outcalls, and safe booking protocols across Noida & NCR.',
+          pageType: 'CollectionPage',
+          serviceName: 'Noida VIP Hospitality & Companion City Guides',
+          serviceDescription: 'Editorial safety reviews, luxury hotel outcall etiquettes, and Noida sector guides updated twice daily.',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Blog & City Guides', path: '/blog/' },
+          ],
+          faqs: BLOG_HUB_FAQS,
+        })}
       />
 
       {/* Hero Section */}
@@ -153,6 +178,19 @@ const InsightsPage: React.FC = () => {
             <p className="text-slate-500 text-sm">No articles found matching your criteria.</p>
           </div>
         )}
+
+        {/* Editorial Journal FAQs (Visibly Rendered in HTML) */}
+        <section className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">About Our Noida Editorial City Guides</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {BLOG_HUB_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

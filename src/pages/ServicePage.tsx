@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { SERVICES } from '@/services/pureblissBrain';
+import { SERVICES } from '@/services/noidaHubBrain';
 import SEO from '@/components/common/SEO';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import { ArrowLeft, Clock, Info, Heart, ShieldCheck, MessageCircle } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 
@@ -34,19 +35,28 @@ const ServicePage: React.FC = () => {
         title={`${service.name} in Noida | Verified Companions | ${BRAND.name}`}
         description={`Explore verified ${service.name.toLowerCase()} listings in Noida with ${BRAND.name}. 100% genuine photos, 24/7 hotel outcall visits.`}
         keywords={service.keywords.join(', ')}
-        schema={{
-          '@type': 'Service',
-          'name': service.name,
-          'description': service.description,
-          'provider': {
-            '@type': 'LocalBusiness',
-            'name': BRAND.name
-          },
-        }}
-        breadcrumbs={[
-          { name: 'Home', url: `${BRAND.domain}/` },
-          { name: service.name, url: `${BRAND.domain}/services/${service.slug}` }
-        ]}
+        schema={buildFullPageSchema({
+          pagePath: `/services/${service.slug}/`,
+          pageName: `${service.name} in Noida | ${BRAND.name}`,
+          pageDescription: service.description,
+          pageType: 'WebPage',
+          serviceName: `${service.name} in Noida`,
+          serviceDescription: service.description,
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: service.name, path: `/services/${service.slug}/` },
+          ],
+          faqs: [
+            {
+              question: `How long does ${service.name} outcall transit take in Noida?`,
+              answer: 'Our verified dispatch delivers companions across Sector 18, Sector 62, and Noida Expressway hotels in 15 to 25 minutes.',
+            },
+            {
+              question: `Is advance payment required for ${service.name}?`,
+              answer: 'No advance money is collected online. All Noida sessions strictly follow Cash on Delivery inside your room.',
+            },
+          ],
+        })}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -123,6 +133,18 @@ const ServicePage: React.FC = () => {
                   <h4 className="text-slate-900 font-bold text-sm mb-0.5">Verification Guarantee</h4>
                   <p className="text-xs text-slate-600">100% Genuine photo verified profiles with verified hotel outcall policy.</p>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-slate-100 space-y-3">
+              <h3 className="text-sm font-black text-slate-900">Service FAQs — {service.name}</h3>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h4 className="text-xs font-black text-slate-900 mb-1">How long does {service.name} outcall transit take in Noida?</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">Our verified dispatch delivers companions across Sector 18, Sector 62, and Noida Expressway hotels in 15 to 25 minutes.</p>
+              </div>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h4 className="text-xs font-black text-slate-900 mb-1">Is advance payment required for {service.name}?</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">No advance money is collected online. All Noida sessions strictly follow Cash on Delivery inside your room.</p>
               </div>
             </div>
 

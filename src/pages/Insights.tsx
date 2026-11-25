@@ -5,6 +5,18 @@ import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import { BlogPost } from '@/types';
 import { getLiveBlogs, getBacklinkStats, getPublishingMetrics } from '@/services/autoPublishEngine';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const INSIGHTS_FAQS = [
+  {
+    question: 'What topics do Escorts Hub Noida city guides cover?',
+    answer: 'Every editorial article covers verified Noida sector safety tips, 5-star hotel check-in rules, transparent tariffs, and Cash on Delivery booking standards.'
+  },
+  {
+    question: 'How do I verify an escort photo before booking in Noida?',
+    answer: 'Contact +91 8218125815 on WhatsApp for real-time catalog previews and pay only cash inside your suite after meeting in person.'
+  }
+];
 
 /**
  * Live Blog Posts Sourced Dynamically from the Automated Publishing Engine
@@ -44,6 +56,19 @@ export const Insights: React.FC = () => {
       <SEO
         title="Call Girl Noida & Escorts Service Noida Guides | Escorts Hub"
         description="Daily verified city guides on call girl noida, escorts service noida, 5-star hotel outcalls, safety protocols, and direct cash booking across Noida & NCR."
+        schema={buildFullPageSchema({
+          pagePath: '/blog/',
+          pageName: 'Call Girl Noida & Escorts Service Noida Guides',
+          pageDescription: 'Daily verified city guides on call girl noida, escorts service noida, 5-star hotel outcalls, and direct cash booking across Noida & NCR.',
+          pageType: 'CollectionPage',
+          serviceName: 'Noida VIP Escorts City Guides',
+          serviceDescription: 'Verified Noida hospitality and discreet hotel outcall articles updated twice daily.',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Blog Guides', path: '/blog/' },
+          ],
+          faqs: INSIGHTS_FAQS,
+        })}
       />
 
       {/* Hero Header */}
@@ -164,6 +189,19 @@ export const Insights: React.FC = () => {
             </article>
           ))}
         </div>
+
+        {/* Visibly Rendered FAQs */}
+        <section className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">Quick City Guide FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {INSIGHTS_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -3,6 +3,18 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, MessageSquare, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
+
+const CONTACT_FAQS = [
+  {
+    question: 'What is the fastest way to reach the Noida dispatch desk?',
+    answer: `Message our 24/7 WhatsApp helpline on +91 ${CONTACT.phone} with your Noida sector or hotel name for live photo verification and 20-minute arrival ETA.`
+  },
+  {
+    question: 'Do I need to pay any booking fee when messaging on WhatsApp?',
+    answer: 'Never. All companion bookings confirmed through our contact desk follow strict 100% Cash on Delivery settlement inside your suite.'
+  }
+];
 
 const ServiceContactPage: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -33,55 +45,19 @@ Message: ${formData.message}`;
       <SEO 
         title={`Contact Us | ${BRAND.name}`} 
         description={`Get in touch with ${BRAND.name} for verified companion bookings, inquiries, and hotel outcall coordination.`} 
-        schema={[
-          {
-            '@type': 'ContactPage',
-            '@id': `${BRAND.domain}/contact#webpage`,
-            url: `${BRAND.domain}/contact`,
-            name: `Contact ${BRAND.name}`,
-            description: `Official 24/7 contact directory and concierge helpline for ${BRAND.name} in Noida & NCR.`,
-            mainEntity: {
-              '@type': 'LocalBusiness',
-              '@id': `${BRAND.domain}/#business`,
-              name: BRAND.name,
-              telephone: CONTACT.phoneDisplay,
-              email: CONTACT.email,
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: CONTACT.address,
-                addressLocality: 'Noida',
-                addressRegion: 'Uttar Pradesh',
-                postalCode: '201301',
-                addressCountry: 'IN',
-              },
-              contactPoint: {
-                '@type': 'ContactPoint',
-                telephone: CONTACT.phoneDisplay,
-                contactType: 'customer service',
-                areaServed: 'IN',
-                availableLanguage: ['en', 'hi'],
-              },
-            },
-          },
-          {
-            '@type': 'BreadcrumbList',
-            '@id': `${BRAND.domain}/contact#breadcrumb`,
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Home',
-                item: `${BRAND.domain}/`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'Contact',
-                item: `${BRAND.domain}/contact`,
-              },
-            ],
-          },
-        ]}
+        schema={buildFullPageSchema({
+          pagePath: '/contact/',
+          pageName: `Contact ${BRAND.name}`,
+          pageDescription: `Official 24/7 contact directory and concierge helpline for ${BRAND.name} in Noida & NCR.`,
+          pageType: 'ContactPage',
+          serviceName: `${BRAND.name} 24/7 Concierge Helpline`,
+          serviceDescription: 'Round-the-clock Noida companion coordination, real photo verification, and 5-star hotel outcall dispatch.',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact/' },
+          ],
+          faqs: CONTACT_FAQS,
+        })}
       />
 
       {/* Hero */}
@@ -231,6 +207,19 @@ Message: ${formData.message}`;
             </form>
           </div>
 
+        </div>
+
+        {/* Contact FAQs (Visibly Rendered in HTML) */}
+        <div className="mt-10 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h2 className="text-lg font-black text-slate-900 mb-4">Quick Contact &amp; Booking FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CONTACT_FAQS.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 /**
- * pureblissBrain.ts
+ * Noida Escorts Hub Knowledge Base
  * ═══════════════════════════════════════════════════════════════
  * THE Escorts Hub Noida AI MIND — Complete Knowledge Base
  * ═══════════════════════════════════════════════════════════════
@@ -10,7 +10,7 @@
  * — SEO content decisions
  * — Keyword targeting strategy
  *
- * Think of this as the "40-year experienced spa owner's brain"
+ * Think of this as the experienced Noida VIP concierge directory system
  * encoded into a structured knowledge system.
  */
 
@@ -40,7 +40,7 @@ export const NOIDA_SPA_IDENTITY = {
   ],
 };
 
-export const JAIPUR_SPA_IDENTITY = NOIDA_SPA_IDENTITY;
+export const NOIDA_HUB_IDENTITY = NOIDA_SPA_IDENTITY;
 
 // ── SECTION 2: DISTANCE MATRIX (For "Near Me" SEO) ──────────────────────────
 

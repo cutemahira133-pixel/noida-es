@@ -29,6 +29,7 @@ import {
 } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
+import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import NoidaSearchBar from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
@@ -224,70 +225,31 @@ export const Home: React.FC = () => {
     }
   ];
 
-  // Schema LD+JSON for Homepage: Organization + LocalBusiness + FAQPage
-  const homeSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': ['LocalBusiness', 'EntertainmentBusiness'],
-        '@id': 'https://wenoidaescorts.com/#business',
-        'name': 'Escorts Hub Noida',
-        'alternateName': 'Escorts Hub Noida Directory',
-        'url': 'https://wenoidaescorts.com/',
-        'telephone': '+918218125815',
-        'email': 'contact@wenoidaescorts.com',
-        'image': 'https://wenoidaescorts.com/ecj-og-image.png',
-        'logo': 'https://wenoidaescorts.com/ecj-logo.svg',
-        'address': {
-          '@type': 'PostalAddress',
-          'streetAddress': 'Sector 18, Commercial Belt, Near DLF Mall of India',
-          'addressLocality': 'Noida',
-          'addressRegion': 'Uttar Pradesh',
-          'postalCode': '201301',
-          'addressCountry': 'IN'
-        },
-        'geo': {
-          '@type': 'GeoCoordinates',
-          'latitude': '28.5355',
-          'longitude': '77.3910'
-        },
-        'openingHoursSpecification': {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          'opens': '00:00',
-          'closes': '23:59'
-        },
-        'areaServed': NOIDA_LOCALITIES.map((loc) => ({
-          '@type': 'AdministrativeArea',
-          'name': `${loc.name}, Noida NCR`
-        })),
-        'sameAs': [
-          'https://wa.me/918218125815'
-        ]
-      },
+  // Full Unified Schema JSON-LD for Homepage: LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating
+  const homeSchema = buildFullPageSchema({
+    pagePath: '/',
+    pageName: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+    pageDescription: 'Premier verified directory for independent call girls, VIP models, and 24/7 hotel outcall companions in Noida & NCR.',
+    pageType: 'CollectionPage',
+    serviceName: 'Escorts in Noida & VIP Call Girls Outcall Service',
+    serviceDescription: 'Verified 24/7 independent escorts and 5-star hotel outcall companionship across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
+    areaServed: NOIDA_LOCALITIES.map((loc) => `${loc.name}, Noida NCR`),
+    breadcrumbs: [{ name: 'Home', path: '/' }],
+    faqs: homeFaqs.map((f) => ({ question: f.q, answer: f.a })),
+    ratingValue: '4.9',
+    reviewCount: '194',
+    extraNodes: [
       {
         '@type': 'WebSite',
         '@id': 'https://wenoidaescorts.com/#website',
-        'url': 'https://wenoidaescorts.com/',
-        'name': 'Escorts Hub Noida',
-        'description': 'Premier verified directory for independent call girls, VIP models, and 24/7 hotel outcall companions in Noida & NCR.',
-        'publisher': { '@id': 'https://wenoidaescorts.com/#business' },
-        'inLanguage': 'en-IN'
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': 'https://wenoidaescorts.com/#faq',
-        'mainEntity': homeFaqs.map((faq) => ({
-          '@type': 'Question',
-          'name': faq.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': faq.a
-          }
-        }))
+        url: 'https://wenoidaescorts.com/',
+        name: 'Escorts Hub Noida',
+        description: 'Premier verified directory for independent call girls, VIP models, and 24/7 hotel outcall companions in Noida & NCR.',
+        publisher: { '@id': 'https://wenoidaescorts.com/#business' },
+        inLanguage: 'en-IN'
       }
     ]
-  };
+  });
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a]">
@@ -778,35 +740,19 @@ export const Home: React.FC = () => {
           </div>
 
           <div className="space-y-3.5">
-            {homeFaqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm transition-all"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-amber-700 transition-colors"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-amber-600' : ''}`}
-                    />
-                  </button>
-
-                  <div
-                    className={`px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 ${
-                      isOpen ? 'block' : 'hidden'
-                    }`}
-                  >
-                    {faq.a}
-                  </div>
+            {homeFaqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm"
+              >
+                <h3 className="px-5 py-3.5 font-bold text-sm sm:text-base text-slate-900 bg-slate-50/70">
+                  {faq.q}
+                </h3>
+                <div className="px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 block">
+                  {faq.a}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
