@@ -259,10 +259,10 @@ export const Home: React.FC = () => {
 
       {/* Primary Technical SEO Meta Tags (Capped strictly to <=58 chars) */}
       <SEO
-        title="Escorts in Noida Call Girls | 100% Real Photo COD Outcall"
-        description="⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!"
+        title="Escorts in Noida Call Girls | Real Photo COD Hotel Outcall"
+        description="Verified Escorts in Noida Call Girls with genuine photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!"
         schema={homeSchema}
-        keywords="escorts in noida call girls, call girl in noida, escorts in noida, call girls in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida, hotel outcall escorts noida, 24/7 vip companions noida"
+        keywords="escorts in noida call girls, noida call girl, noida call girls, call girl in noida, escorts in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida"
       />
 
       {/* ── 1. HERO SECTION (Targeting Primary Keyword: "escorts in noida") ── */}

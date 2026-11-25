@@ -97,6 +97,11 @@ export const NewsFooter: React.FC = () => {
               </h4>
               <ul className="space-y-1 text-[11px]">
                 <li>
+                  <Link to="/call-girls" className="text-amber-300 font-bold hover:underline">
+                    Noida Call Girl Directory
+                  </Link>
+                </li>
+                <li>
                   <Link to="/escorts-in-noida" className="text-rose-400 font-bold hover:underline">
                     Escorts in Noida Hub
                   </Link>

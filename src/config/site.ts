@@ -199,9 +199,9 @@ export const NAVIGATION = {
 
 // ── 8. SEO Metadata Defaults ──────────────────────────────────
 export const SEO_DEFAULTS = {
-  title: "Escorts in Noida Call Girls | 100% Real Photo COD Outcall",
-  description: "⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!",
-  keywords: "Escorts in Noida, call girls Noida, Noida Sector 18 escorts, Sector 62 call girls, Greater Noida escorts, Pari Chowk call girls, Noida Extension escorts, Indirapuram escorts, Vaishali call girls, VIP companions Noida, 24 hour hotel outcall Noida",
+  title: "Escorts in Noida Call Girls | Real Photo COD Hotel Outcall",
+  description: "Verified Escorts in Noida Call Girls with genuine photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!",
+  keywords: "Escorts in Noida, Noida Call Girl, Noida call girls, Sector 18 escorts, Sector 62 call girls, Greater Noida escorts, Pari Chowk call girls, Noida Extension escorts, Indirapuram escorts, Vaishali call girls, VIP companions Noida, 24 hour hotel outcall Noida",
 } as const;
 
 export default {

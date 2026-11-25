@@ -45,6 +45,8 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
       ? 'call-girl'
       : location.pathname.includes('escorts-service-in-noida')
       ? 'escorts-service'
+      : location.pathname === '/noida' || location.pathname === '/noida/'
+      ? 'noida-guide'
       : 'default'
   );
 
@@ -52,23 +54,23 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
     if (variant === 'call-girl') {
       return {
         slug: 'call-girl-in-noida',
-        title: 'Call Girl in Noida 🟢 100% Real Photo | Verified VIP COD',
-        desc: '⚡ Verified Call Girl in Noida with real photos. Punctual 20-min hotel outcall in Sector 18, 62 & Expressway. Zero advance COD. WhatsApp 8218125815.',
+        title: 'Call Girl in Noida | Verified Noida Call Girl COD Outcall',
+        desc: 'Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery. Call 8218125815.',
         h1Top: 'Call Girl in Noida',
-        h1Sub: '100% Verified Independent Companions & COD Outcalls',
+        h1Sub: '100% Real-Photo Noida Call Girl & 24/7 COD Hotel Outcalls',
         h2: 'Doorstep 20-30 min hotel room visits across Sector 18, 62, 50, 137 & Greater Noida. Zero advance token COD!',
-        subtitle: 'Explore verified independent call girls in Noida with 100% real photographs and zero advance deposit. Enjoy prompt 20-30 minute doorstep hotel outcalls across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida with complete privacy and Cash on Delivery.',
+        subtitle: 'Explore verified independent Noida call girl and call girls in Noida listings with 100% real photographs and zero advance deposit. Prompt 20 to 30-minute hotel outcalls across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
         breadcrumbName: 'Call Girl in Noida',
-        keywords: 'call girl in noida, call girls noida, independent call girl noida, verified call girl in noida, call girl number noida, hotel outcall call girl',
+        keywords: 'noida call girl, call girl in noida, noida call girls, independent call girl noida, verified call girl in noida, call girl number noida',
         businessName: `${BRAND.name} - Call Girl in Noida & VIP Companions`,
-        businessDesc: 'Verified call girl services in Noida with 100% genuine photos. 20-30 min doorstep hotel outcalls, zero advance token, and cash on delivery across Sector 18, 62, 50, 137 & Greater Noida.'
+        businessDesc: 'Verified Noida call girl directory with 100% genuine photos. 20-30 min doorstep hotel outcalls, zero advance token, and cash on delivery across Sector 18, 62, 50, 137 & Greater Noida.'
       };
     }
     if (variant === 'escorts-service') {
       return {
         slug: 'escorts-service-in-noida',
-        title: 'Escorts Service in Noida 🟢 Top VIP Hotel Outcall Models',
-        desc: '⚡ Verified Escorts Service in Noida with real photos. Fast 20-min arrival to 5-star hotels. Zero advance deposit (COD). WhatsApp +91 8218125815.',
+        title: 'Escorts Service in Noida | VIP 5-Star Hotel Outcall Models',
+        desc: 'Premier escorts service in Noida with verified real photos and 20-min arrival to Radisson Blu, Crowne Plaza & Jaypee Greens suites. Zero advance COD.',
         h1Top: 'Escorts Service in Noida',
         h1Sub: 'Premier 24/7 VIP Outcalls & Verified Models',
         h2: 'Verified 24/7 doorstep hotel outcalls across all 18 Noida sectors. 100% real photo verification and Zero advance token COD.',
@@ -79,16 +81,31 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
         businessDesc: 'Premier verified escorts service in Noida. 20-30 min doorstep hotel outcalls to Radisson Blu, Crowne Plaza, Jaypee Greens, and luxury suites with zero advance.'
       };
     }
+    if (variant === 'noida-guide') {
+      return {
+        slug: 'noida',
+        title: 'Noida Escorts Directory | Verified 24/7 COD Hotel Outcalls',
+        desc: 'Explore verified Noida escorts and independent companions across 18 NCR sectors. Genuine photos, 20-min hotel outcalls, Cash on Delivery. Call +91 8218125815.',
+        h1Top: 'Noida Escorts Hub',
+        h1Sub: 'Verified 24/7 VIP Companions & Sector Outcall Directory',
+        h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
+        subtitle: 'Official Noida portal for verified independent escorts, 5-star hotel hospitality, and rapid 20-minute arrival across Central Noida, Expressway, and Greater Noida.',
+        breadcrumbName: 'Noida Directory',
+        keywords: 'noida escorts, noida escort directory, noida independent models, sector 18 escorts, greater noida outcall',
+        businessName: `${BRAND.name} - Noida Escorts Directory`,
+        businessDesc: 'Verified Noida escorts across 18 prime NCR sectors with genuine real photos and 100% Cash on Delivery.'
+      };
+    }
     return {
       slug: 'escorts-in-noida',
-      title: 'Escorts in Noida Call Girls — All 18 Sectors & VIP Directory',
-      desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall in Sector 18, 62 & Expressway. Cash on Delivery COD. Call +91 8218125815.',
-      h1Top: 'Escorts in Noida Call Girls',
-      h1Sub: 'Verified Call Girls & 24/7 Hotel Outcalls',
+      title: 'Escorts in Noida | 24/7 Verified Models & All 18 Sectors',
+      desc: 'Master directory for Escorts in Noida across 18 NCR sectors. 100% genuine real photos, 20-min 5-star hotel outcall, Cash on Delivery & zero advance.',
+      h1Top: 'Escorts in Noida',
+      h1Sub: 'All 18 Sectors, Independent Models & 24/7 Hotel Outcalls',
       h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
       subtitle: 'Welcome to the official master directory for genuine escort services in Noida. Experience uncompromising discretion, verified real photos, and prompt 20 to 30-minute doorstep arrival to all luxury 4-star and 5-star hotels across Sector 18, Sector 62, Greater Noida, and the Noida-Greater Noida Expressway corridor.',
       breadcrumbName: 'Escorts in Noida',
-      keywords: 'escorts in noida, call girls in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls',
+      keywords: 'escorts in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, greater noida escorts',
       businessName: `${BRAND.name} - Escorts in Noida & VIP Companions`,
       businessDesc: 'Noida premier 100% verified escort service and companion directory. 20-30 min doorstep hotel outcalls, zero advance deposit, real photos, and cash on delivery across Sector 18, 62, 50, 137 & Greater Noida.'
     };

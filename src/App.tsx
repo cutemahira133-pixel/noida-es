@@ -144,7 +144,7 @@ const AppContent: React.FC = () => {
                 <Route path="/call-girl-in-noida" element={<NoidaMasterHubPage pageVariant="call-girl" />} />
                 <Route path="/escorts-service-in-noida" element={<NoidaMasterHubPage pageVariant="escorts-service" />} />
                 <Route path="/noida" element={<NoidaMasterHubPage />} />
-                <Route path="/call-girls-noida" element={<NoidaMasterHubPage />} />
+                <Route path="/call-girls-noida" element={<Navigate to="/call-girls" replace />} />
 
                 {/* Dedicated Master SEO Landing Page (Price & Booking Guide) */}
                 <Route path="/noida-escorts" element={<MasterSeoPillarPage targetSlug="noida-escorts" />} />
