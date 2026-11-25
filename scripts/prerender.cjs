@@ -606,19 +606,40 @@ CATEGORIES.forEach((cat) => {
 CATEGORIES.forEach((cat) => {
   LOCALITIES.forEach((loc) => {
     const isCallGirl = cat.slug === 'call-girls';
+    const shortLoc = loc.name
+      .replace(/\s*\(Gr Noida West\)/i, '')
+      .replace(/\s*\(Sector 37\)/i, '')
+      .trim();
+
     const primaryKw = isCallGirl 
-      ? (loc.slug === 'sector-62' ? `call girls in ${loc.name.toLowerCase()}` : `escorts in ${loc.name.toLowerCase()}`)
-      : `${cat.name.toLowerCase()} in ${loc.name.toLowerCase()}`;
+      ? (loc.slug === 'sector-62' ? `call girls in ${shortLoc.toLowerCase()}` : `escorts in ${shortLoc.toLowerCase()}`)
+      : `${cat.name.toLowerCase()} in ${shortLoc.toLowerCase()}`;
     
     const h1Text = isCallGirl
       ? (loc.slug === 'sector-62' ? `Call Girls in ${loc.name}` : `Escorts in ${loc.name}`)
       : `${cat.name} in ${loc.name}`;
 
-    const pageTitle = isCallGirl
-      ? `${h1Text} 🟢 100% Real Photo 【Zero Advance COD】`
-      : `${cat.name} in ${loc.name} 🟢 Real Photo 【COD】`;
+    const shortH1 = isCallGirl
+      ? (loc.slug === 'sector-62' ? `Call Girls in ${shortLoc}` : `Escorts in ${shortLoc}`)
+      : `${cat.name} in ${shortLoc}`;
 
-    const metaDesc = `⚡ Verified ${primaryKw} with 100% genuine photos. 20-min direct hotel outcall near ${loc.landmarks[0]}, ${loc.name}. Cash on Delivery (COD) - Zero advance! Call 8218125815 now.`.slice(0, 160);
+    let pageTitle = isCallGirl
+      ? `${shortH1} 🟢 100% Real Photo 【Zero Advance COD】`
+      : `${shortH1} 🟢 Real Photo 【COD】`;
+
+    if (pageTitle.length > 63) {
+      pageTitle = isCallGirl
+        ? `${shortH1} 🟢 100% Real Photo COD`
+        : `${shortH1} 🟢 Verified COD`;
+    }
+    if (pageTitle.length > 63) {
+      pageTitle = `${shortH1} | Real Photo COD`.slice(0, 63).trim();
+    }
+
+    const rawDesc = `⚡ Verified ${primaryKw} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery (COD) zero advance. Call 8218125815.`;
+    const metaDesc = rawDesc.length > 158
+      ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '.'
+      : rawDesc;
 
     subRoutes.push({
       path: `${cat.slug}/${loc.slug}`,
@@ -639,10 +660,15 @@ CATEGORIES.forEach((cat) => {
 
 // 2b. Dedicated Hyperlocal Area Hubs (/area/:slug)
 LOCALITIES.forEach((loc) => {
+  const shortLoc = loc.name
+    .replace(/\s*\(Gr Noida West\)/i, '')
+    .replace(/\s*\(Sector 37\)/i, '')
+    .trim();
+  const areaTitle = `${shortLoc} Escorts & Call Girls 🟢 Verified COD`;
   subRoutes.push({
     path: `area/${loc.slug}`,
-    title: `${loc.name} Escorts & Call Girls 🟢 Verified COD Outcall`.slice(0, 65),
-    desc: `⚡ Verified escorts & call girls in ${loc.name}. 15-20 min 5-star hotel outcall, real photos & Cash on Delivery (COD) payment. Call +91 8218125815.`.slice(0, 155),
+    title: areaTitle.length > 63 ? `${shortLoc} Escorts | Verified COD Outcall` : areaTitle,
+    desc: `⚡ Verified escorts & call girls in ${shortLoc}. 15-20 min 5-star hotel outcall, real photos & Cash on Delivery (COD) payment. Call +91 8218125815.`.slice(0, 158),
     h1: `${loc.name} Escorts & Outcall Companion Guide`,
     h2: `100% Verified Profiles, 4-Star & 5-Star Hotel Guide & 20-Min Arrival near ${loc.landmarks[0]}`,
     locName: `${loc.name}, Noida NCR`,
@@ -715,6 +741,13 @@ const INFO_PAGES = [
     h2: '100% Client Confidentiality & Personal Data Protection' 
   },
   { 
+    path: 'gallery', 
+    title: 'VIP Companions Photo Gallery Noida | 100% Real', 
+    desc: 'Explore 100% genuine photo verified VIP models, college girls, and luxury suite companions across all 18 Noida & NCR sectors. Call +91 8218125815.', 
+    h1: 'VIP Companions & Outcall Gallery', 
+    h2: '100% Genuine Photo Verified Profiles in Noida Sector 18, 62 & Expressway' 
+  },
+  { 
     path: 'refund', 
     title: 'Refund & Cancellation Policy | Escorts Hub Noida', 
     desc: 'Read the official refund and cancellation policy of Escorts Hub Noida. Because we operate on direct hotel outcall, you have zero risk.', 
@@ -729,8 +762,8 @@ subRoutes.push(...INFO_PAGES);
 const MASTER_SEO_ROUTES = [
   {
     path: 'escorts-in-noida',
-    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
-    desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
+    title: 'Escorts in Noida Call Girls — All 18 Sectors & VIP Directory',
+    desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall in Sector 18, 62 & Expressway. Cash on Delivery COD. Call +91 8218125815.',
     h1: 'Escorts in Noida Call Girls — 100% Verified Call Girls & VIP Hotel Outcalls',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
@@ -740,12 +773,12 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'noida',
-    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
-    desc: '⚡ Verified Escorts in Noida Call Girls with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery (COD). Call +91 8218125815.',
-    h1: 'Escorts in Noida Call Girls — 100% Verified Call Girls & VIP Hotel Outcalls',
+    title: 'Noida Escorts & Call Girls | Verified 24/7 COD Outcall Guide',
+    desc: '⚡ Verified Noida Escorts & Call Girls across 18 NCR sectors. Genuine photos, 20-min 5-star hotel delivery, Cash on Delivery (COD). Call +91 8218125815.',
+    h1: 'Noida Escorts & Call Girls — Verified 24/7 VIP Outcall Directory',
     h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
     locName: 'Noida',
-    keyword: 'escorts in noida call girls, escorts in noida, call girls in noida, noida escorts, escort service in noida',
+    keyword: 'noida escorts, escorts in noida call girls, call girls in noida, escort service in noida',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
     isMasterNoidaHub: true
   },
@@ -800,12 +833,12 @@ subRoutes.push({
   isBlogHub: true
 });
 
-// Individual Blog Posts (6 required)
+// Individual Blog Posts (Unique Deduplicated Articles)
 BLOG_POSTS.forEach((post) => {
   subRoutes.push({
     path: `blog/${post.slug}`,
-    title: `${post.metaTitle.slice(0, 48)} 🟢 Verified`,
-    desc: post.metaDescription.slice(0, 158),
+    title: (post.metaTitle || post.title).slice(0, 62).trim(),
+    desc: (post.metaDescription || post.excerpt).slice(0, 158).trim(),
     h1: post.title,
     h2: post.excerpt,
     catName: post.category,
@@ -1083,13 +1116,12 @@ subRoutes.forEach((route) => {
 
   routeHtml = routeHtml.replace('</head>', `${schemaTags}\n</head>`);
 
-  // 3. Inject Semantic Pre-rendered Content inside <noscript>
+  // 3. Inject Semantic Pre-rendered Content directly inside <div id="root"> for Wave-1 SEO & Instant FCP (replaced cleanly when React mounts)
   let preRenderedBody = '';
 
   if (route.isArticle) {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-4xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
@@ -1136,12 +1168,11 @@ subRoutes.forEach((route) => {
             </div>
           </section>
         </main>
-      </noscript>
+      </div>
     `;
   } else if (route.isBlogHub) {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
@@ -1165,12 +1196,11 @@ subRoutes.forEach((route) => {
             `).join('')}
           </section>
         </main>
-      </noscript>
+      </div>
     `;
   } else if (route.isLocalityPage) {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
@@ -1188,13 +1218,12 @@ subRoutes.forEach((route) => {
             ${buildLocalityHtml(route.catObj, route.locObj)}
           </div>
         </main>
-      </noscript>
+      </div>
     `;
   } else if (route.isProfile) {
     const ad = route.adObj;
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-4xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
@@ -1243,12 +1272,11 @@ subRoutes.forEach((route) => {
             </div>
           </article>
         </main>
-      </noscript>
+      </div>
     `;
   } else if (route.isHome) {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6 text-center">
@@ -1461,12 +1489,11 @@ subRoutes.forEach((route) => {
             </div>
           </section>
         </main>
-      </noscript>
+      </div>
     `;
   } else if (route.isMasterNoidaHub) {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
@@ -1577,12 +1604,11 @@ subRoutes.forEach((route) => {
             </div>
           </section>
         </main>
-      </noscript>
+      </div>
     `;
   } else {
     preRenderedBody = `
-      <div id="root"></div>
-      <noscript>
+      <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
@@ -1635,7 +1661,7 @@ subRoutes.forEach((route) => {
             </div>
           </section>
         </main>
-      </noscript>
+      </div>
     `;
   }
 

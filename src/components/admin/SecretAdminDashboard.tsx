@@ -78,9 +78,17 @@ interface SecretAdminDashboardProps {
   onClose: () => void;
 }
 
-const ADMIN_AUTH_KEY = 'noida_spa_admin_auth_token';
-const NOTIFICATIONS_KEY = 'noida_spa_admin_notifications_active';
-const DEFAULT_PASSWORD = 'Sadd@1111';
+const ADMIN_AUTH_KEY = 'noida_hub_admin_auth_token';
+const NOTIFICATIONS_KEY = 'noida_hub_admin_notifications_active';
+const ADMIN_PASS_SHA256 = '2da8dd2264140a97403dea8360ebbdd947f1389cfec185ee2afe414c5b30039f';
+
+async function sha256Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const hashBuffer = await window.crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 /** Synthesize a subtle, pleasant audio notification chime using Web Audio API (Zero external assets needed) */
 const playNotificationSound = () => {
@@ -136,7 +144,7 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
   useEffect(() => {
     try {
       const savedAuth = localStorage.getItem(ADMIN_AUTH_KEY) || sessionStorage.getItem(ADMIN_AUTH_KEY);
-      if (savedAuth === DEFAULT_PASSWORD) {
+      if (savedAuth === ADMIN_PASS_SHA256) {
         setIsAuthenticated(true);
       }
       const savedNotif = localStorage.getItem(NOTIFICATIONS_KEY);
@@ -164,19 +172,22 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
     return () => clearInterval(interval);
   }, [isOpen, isAuthenticated, autoRefresh, activeRange, notificationsEnabled]);
 
-  const handleVerifyPassword = (e?: React.FormEvent) => {
+  const handleVerifyPassword = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const clean = passwordInput.trim();
-    if (clean === DEFAULT_PASSWORD) {
-      try {
-        localStorage.setItem(ADMIN_AUTH_KEY, clean);
-      } catch {}
-      setIsAuthenticated(true);
-      setAuthError('');
-      setPasswordInput('');
-    } else {
-      setAuthError('Incorrect Admin Password. Please try again.');
-    }
+    try {
+      const digest = await sha256Hex(clean);
+      if (digest === ADMIN_PASS_SHA256) {
+        try {
+          localStorage.setItem(ADMIN_AUTH_KEY, digest);
+        } catch {}
+        setIsAuthenticated(true);
+        setAuthError('');
+        setPasswordInput('');
+        return;
+      }
+    } catch {}
+    setAuthError('Incorrect Admin Password. Please try again.');
   };
 
   const handleLogout = () => {
@@ -232,8 +243,12 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
   const fetchStats = async (isSilent: boolean = false) => {
     if (!isSilent) setLoading(true);
     try {
-      const savedAuth = localStorage.getItem(ADMIN_AUTH_KEY) || DEFAULT_PASSWORD;
-      let url = `/api/stats.php?pin=${encodeURIComponent(savedAuth)}&range=${activeRange}`;
+      const savedAuth = localStorage.getItem(ADMIN_AUTH_KEY) || sessionStorage.getItem(ADMIN_AUTH_KEY) || '';
+      if (!savedAuth) {
+        generateLocalDevFallback();
+        return;
+      }
+      let url = `/api/stats.php?range=${activeRange}`;
       if (activeRange === 'custom') {
         url += `&startDate=${customStart}&endDate=${customEnd}`;
       }

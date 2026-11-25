@@ -29,9 +29,8 @@ import {
 } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import { NoidaSearchBar } from '@/components/common/NoidaSearchBar';
+import NoidaSearchBar from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
-import AgeVerificationModal from '@/components/common/AgeVerificationModal';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 

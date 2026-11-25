@@ -113,7 +113,7 @@ export const Header: React.FC<HeaderProps> = () => {
             to="/"
             onClick={handleLogoDoubleTap}
             className="flex items-center gap-2.5 z-50 group min-w-0 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-0.5"
-            title="Double-tap for Secret Admin Mode"
+            title="Escorts Hub Noida - Home"
             aria-label="Escorts Hub Noida - Home"
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.55)] transition-all shrink-0 flex items-center justify-center">

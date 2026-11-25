@@ -66,7 +66,7 @@ const SchemaReviewMarkup: React.FC = () => {
             'itemOffered': {
               '@type': 'Service',
               'name': 'Russian & VIP Escorts Noida',
-              'description': 'Verified male escort directory and fitness companion listings in Noida & Greater Noida.',
+              'description': 'Verified Russian, European, and international VIP companion listings in Noida & Greater Noida.',
             },
           },
           {

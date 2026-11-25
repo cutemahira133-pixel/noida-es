@@ -442,7 +442,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Sector 76 & 78 Noida',
     zone: 'Central Noida',
     h1: 'Verified Escorts & Call Girls in Sector 76 & 78 Noida (Silicon City Hub)',
-    metaTitle: 'Escorts in Sector 76 & 78 Noida 🟢 100% Real Photo 【Zero Advance COD】',
+    metaTitle: 'Escorts in Sector 76 & 78 Noida 🟢 Real Photo VIP COD',
     metaDescription: 'Book verified call girls in Sector 76 & 78 Noida near Silicon City & Mahagun Moderne. Real photos, 20-min doorstep arrival, cash on delivery. Call 8218125815.',
     keywords: [
       'escorts in sector 76 noida',
@@ -628,7 +628,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Pari Chowk Greater Noida',
     zone: 'Greater Noida',
     h1: 'Verified Escorts & Call Girls in Pari Chowk Greater Noida (5-Star Hotel Outcall)',
-    metaTitle: 'Escorts in Pari Chowk Greater Noida 🟢 100% Real Photo 【Zero Advance】',
+    metaTitle: 'Escorts in Pari Chowk Greater Noida 🟢 Real Photo COD',
     metaDescription: 'Book verified call girls and escorts in Pari Chowk Greater Noida near Crowne Plaza & Ansal Plaza. 100% real photos, 20-min outcall, cash on delivery. Call 8218125815.',
     keywords: [
       'pari chowk escorts',
@@ -759,7 +759,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Knowledge Park Greater Noida',
     zone: 'Greater Noida',
     h1: 'Executive Escorts & Call Girls in Knowledge Park (India Expo Mart & Expo Hub)',
-    metaTitle: 'Escorts in Knowledge Park Greater Noida 🟢 100% Real Photo 【COD】',
+    metaTitle: 'Escorts in Knowledge Park Greater Noida 🟢 Real Photo COD',
     metaDescription: 'Book verified escorts in Knowledge Park Greater Noida near India Expo Mart & Centre. 100% verified real photos, 20-min hotel outcall, cash on delivery. Call 8218125815.',
     keywords: [
       'knowledge park escorts',
@@ -821,7 +821,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Indirapuram Ghaziabad',
     zone: 'Ghaziabad NCR',
     h1: 'Verified Escorts & Call Girls in Indirapuram Ghaziabad (Shipra Mall Hub)',
-    metaTitle: 'Escorts in Indirapuram Ghaziabad 🟢 100% Real Photo 【Zero Advance】',
+    metaTitle: 'Escorts in Indirapuram Ghaziabad 🟢 Real Photo COD',
     metaDescription: 'Book verified call girls in Indirapuram Ghaziabad near Shipra Mall & Swarna Jayanti Park. 100% real photos, 20-min hotel doorstep outcall, cash on delivery.',
     keywords: [
       'escorts in indirapuram',
@@ -883,7 +883,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Vaishali Ghaziabad',
     zone: 'Ghaziabad NCR',
     h1: 'Verified Call Girls & Escorts in Vaishali Ghaziabad (Metro & Max Hospital)',
-    metaTitle: 'Escorts in Vaishali Ghaziabad 🟢 100% Real Photo 【Zero Advance COD】',
+    metaTitle: 'Escorts in Vaishali Ghaziabad 🟢 Real Photo VIP COD',
     metaDescription: 'Book verified escorts in Vaishali Ghaziabad near Vaishali Metro Station & Max Hospital. 100% real photos, 20-min hotel doorstep outcall, cash on delivery.',
     keywords: [
       'escorts in vaishali ghaziabad',
@@ -945,7 +945,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     name: 'Vasundhara Ghaziabad',
     zone: 'Ghaziabad NCR',
     h1: 'Verified Escorts & Call Girls in Vasundhara Ghaziabad (Golden Tulip Hub)',
-    metaTitle: 'Escorts in Vasundhara Ghaziabad 🟢 100% Real Photo 【Zero Advance】',
+    metaTitle: 'Escorts in Vasundhara Ghaziabad 🟢 Real Photo COD',
     metaDescription: 'Book verified call girls in Vasundhara Ghaziabad near Golden Tulip Hotel & Sector 10. 100% real photos, 20-min hotel outcall, cash on delivery. Call 8218125815.',
     keywords: [
       'escorts in vasundhara',

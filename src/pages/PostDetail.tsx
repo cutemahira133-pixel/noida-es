@@ -23,7 +23,10 @@ const PostDetail: React.FC = () => {
     return <NotFoundPage />;
   }
 
-  const currentUrl = window.location.href;
+  const currentUrl = `${BRAND.domain}/blog/${post.slug}/`;
+  const cleanMetaTitle = (post.metaTitle || post.title).length <= 45
+    ? `${post.metaTitle || post.title} | ${BRAND.name}`
+    : (post.metaTitle || post.title);
 
   const getRelatedPosts = () => {
     const live = getLiveBlogs();
@@ -33,7 +36,7 @@ const PostDetail: React.FC = () => {
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-24">
       <SEO 
-        title={`${post.metaTitle || post.title} | ${BRAND.name}`}
+        title={cleanMetaTitle}
         description={post.metaDescription || post.excerpt}
         url={currentUrl}
         type="article"

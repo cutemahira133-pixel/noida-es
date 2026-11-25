@@ -27,7 +27,15 @@ import {
   generateSpaReviewWithClaude 
 } from '@/services/veoClaudeAI';
 
-const OBFUSCATED_PASS_HASH = 'U2FkZEAxMTEx'; // Base64 of Sadd@1111
+const ADMIN_PASS_SHA256 = '2da8dd2264140a97403dea8360ebbdd947f1389cfec185ee2afe414c5b30039f';
+
+async function sha256Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const hashBuffer = await window.crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 export const AdminNotificationPanel: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -76,10 +84,11 @@ export const AdminNotificationPanel: React.FC = () => {
     }
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      if (btoa(passwordInput) === OBFUSCATED_PASS_HASH) {
+      const digest = await sha256Hex(passwordInput.trim());
+      if (digest === ADMIN_PASS_SHA256) {
         setIsAuthenticated(true);
         sessionStorage.setItem('noida_spa_admin_authed', 'true');
         setAuthError('');

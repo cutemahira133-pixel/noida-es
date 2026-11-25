@@ -181,9 +181,6 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
         url={`${BRAND.domain}/${config.slug}/`}
         schema={schemaData}
         keywords={config.relatedKeywords ? config.relatedKeywords.join(', ') : undefined}
-        breadcrumbs={[
-          { name: config.h1, url: `${BRAND.domain}/${config.slug}/` }
-        ]}
       />
 
       {/* ── BREADCRUMB ────────────────────────────────────────── */}

@@ -84,7 +84,7 @@ export const PORTAL_CATEGORIES: PortalCategory[] = [
     iconName: 'Heart',
     tagline: 'Verified Independent Escorts & VIP Models in Noida & NCR',
     description: 'Browse verified independent female companions, VIP escort models, college models, and corporate hostesses in Noida and surrounding NCR areas (Sector 18, Sector 62, Greater Noida, Indirapuram). 100% genuine photo profiles with direct WhatsApp and phone contact for dinners, hotel meetings, and private travel companionship.',
-    seoTitle: 'Call Girls in Noida | Verified Independent Escort Models Noida & NCR',
+    seoTitle: 'Call Girls in Noida | 100% Real Photo Verified COD',
     seoDescription: 'Verified Noida call girls and independent escort ads. Genuine photos, honest rates, and 24/7 availability in Sector 18, Sector 62, Greater Noida, Expressway & Indirapuram.',
     subcategories: [
       'Independent Girls (W4M)',
@@ -98,28 +98,28 @@ export const PORTAL_CATEGORIES: PortalCategory[] = [
     ],
   },
   {
-    id: 'adult-meetings',
-    name: 'Adult Meetings & Casual Dating',
-    slug: 'adult-meetings',
-    iconName: 'Flame',
-    tagline: 'Casual Dating & Local Singles in Noida',
-    description: 'Connect with verified local singles in Noida for casual dating, dinner dates, and late-night private conversations.',
-    seoTitle: 'Adult Meetings in Noida | Casual Dating & Singles',
-    seoDescription: 'Casual adult dating in Noida. Connect with verified local singles for dinner dates and discreet meetings.',
+    id: 'vip-escorts',
+    name: 'VIP Escorts',
+    slug: 'vip-escorts',
+    iconName: 'UserCheck',
+    tagline: 'Elite Runway Models, Celebrity Companions & Air Hostesses',
+    description: 'Connect with verified high-profile VIP escorts, corporate travel companions, and cabin crew models in Noida for 5-star hotel outcall meetings and luxury events.',
+    seoTitle: 'VIP Escorts in Noida | Elite Models & Companions',
+    seoDescription: 'Verified VIP escorts and luxury models in Noida. Doorstep 24/7 hotel outcall, 100% real photo verification, direct cash on delivery. Call 8218125815 now.',
     subcategories: [
-      'Casual Dating',
-      'Dinner Dates',
-      'Late-Night Conversations',
-      'VIP Hotel Encounters',
+      'Air Hostess Models',
+      'Corporate VIP Companions',
+      'Celebrity Lookalikes',
+      '5-Star Suite Outcall',
     ],
   },
   {
     id: 'russian-escorts',
-    name: 'Russian & VIP Escorts',
+    name: 'Russian Escorts',
     slug: 'russian-escorts',
     iconName: 'Sparkles',
-    tagline: 'Elite Russian, Foreign & High-Class VIP Models in Noida & NCR',
-    description: 'Connect with elite Russian escorts, international hostesses, and high-class VIP models in Noida. 100% genuine photo profiles with direct hotel outcall booking.',
+    tagline: 'Elite Russian, Foreign & International Models in Noida & NCR',
+    description: 'Connect with elite Russian escorts, international hostesses, and high-class foreign VIP models in Noida. 100% genuine photo profiles with direct hotel outcall booking.',
     seoTitle: 'Russian Escorts in Noida | VIP Foreign Models & Companions',
     seoDescription: 'Verified Russian and foreign escort services in Noida & NCR. Elite international companions with 24/7 hotel outcall visits across all sectors.',
     subcategories: [
@@ -127,6 +127,38 @@ export const PORTAL_CATEGORIES: PortalCategory[] = [
       'International Hostesses',
       'VIP Luxury Companions',
       '5-Star Hotel Outcall',
+    ],
+  },
+  {
+    id: 'transsexual',
+    name: 'Transsexual',
+    slug: 'transsexual',
+    iconName: 'Users',
+    tagline: 'Verified TS Models & Ladyboy Companions in Noida & NCR',
+    description: 'Explore verified transsexual companions, TS models, and independent escorts in Noida & NCR with 100% real photos and discreet 24/7 hotel outcall.',
+    seoTitle: 'Transsexual Escorts in Noida | Verified TS Models',
+    seoDescription: 'Verified transsexual escorts and TS models in Noida. Doorstep 24/7 hotel outcall, 100% real photo verification, zero advance COD. Call 8218125815 now.',
+    subcategories: [
+      'TS Models Noida',
+      'Hotel Outcall Visits',
+      'Private Suite Encounters',
+      'VIP Companionship',
+    ],
+  },
+  {
+    id: 'adult-meetings',
+    name: 'Adult Meetings',
+    slug: 'adult-meetings',
+    iconName: 'Flame',
+    tagline: 'Casual Dating & Local Singles in Noida',
+    description: 'Connect with verified local singles in Noida for casual dating, dinner dates, and late-night private conversations.',
+    seoTitle: 'Adult Meetings in Noida | Casual Dating & Singles',
+    seoDescription: 'Casual adult dating in Noida. Connect with verified local singles for dinner dates and discreet meetings with zero advance deposit.',
+    subcategories: [
+      'Casual Dating',
+      'Dinner Dates',
+      'Late-Night Conversations',
+      'VIP Hotel Encounters',
     ],
   },
 ];
@@ -143,7 +175,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/riya-vip-escorts-sector-18-noida.webp"
@@ -179,7 +211,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ananya-vip-escorts-sector-18-noida.webp"
@@ -215,7 +247,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/pooja-vip-escorts-sector-18-noida.webp"
@@ -251,7 +283,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/kavya-vip-escorts-sector-18-noida.webp"
@@ -287,7 +319,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/simran-vip-escorts-sector-18-noida.webp"
@@ -323,7 +355,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/tanya-vip-escorts-sector-18-noida.webp"
@@ -359,7 +391,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/priya-vip-escorts-sector-62-noida.webp"
@@ -395,7 +427,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/muskan-vip-escorts-sector-62-noida.webp"
@@ -431,7 +463,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/neha-vip-escorts-sector-62-noida.webp"
@@ -467,7 +499,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/meera-vip-escorts-sector-62-noida.webp"
@@ -503,7 +535,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/shreya-vip-escorts-sector-62-noida.webp"
@@ -539,7 +571,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-62",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/sneha-vip-escorts-sector-62-noida.webp"
@@ -575,7 +607,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/aarohi-vip-escorts-sector-50-noida.webp"
@@ -611,7 +643,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/natasha-vip-escorts-sector-50-noida.webp"
@@ -647,7 +679,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/divya-vip-escorts-sector-50-noida.webp"
@@ -683,7 +715,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/payal-vip-escorts-sector-50-noida.webp"
@@ -719,7 +751,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ishita-vip-escorts-sector-50-noida.webp"
@@ -755,7 +787,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-50",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/zara-vip-escorts-sector-50-noida.webp"
@@ -791,7 +823,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/alisha-vip-escorts-sector-137-noida.webp"
@@ -827,7 +859,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/komal-vip-escorts-sector-137-noida.webp"
@@ -863,7 +895,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/sonali-vip-escorts-sector-137-noida.webp"
@@ -899,7 +931,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/tanvi-vip-escorts-sector-137-noida.webp"
@@ -935,7 +967,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/akanksha-vip-escorts-sector-137-noida.webp"
@@ -971,7 +1003,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-137",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/bhavna-vip-escorts-sector-137-noida.webp"
@@ -1007,7 +1039,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/chhavi-vip-escorts-sector-18-film-city-noida.webp"
@@ -1043,7 +1075,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/deepika-vip-escorts-sector-18-film-city-noida.webp"
@@ -1079,7 +1111,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/esha-vip-escorts-sector-18-film-city-noida.webp"
@@ -1115,7 +1147,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/garima-vip-escorts-sector-18-film-city-noida.webp"
@@ -1151,7 +1183,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/harshita-vip-escorts-sector-18-film-city-noida.webp"
@@ -1187,7 +1219,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-18-film-city",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/isha-vip-escorts-sector-18-film-city-noida.webp"
@@ -1223,7 +1255,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/jhanvi-vip-escorts-sector-76-78-noida.webp"
@@ -1259,7 +1291,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/khushi-vip-escorts-sector-76-78-noida.webp"
@@ -1295,7 +1327,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/lavanya-vip-escorts-sector-76-78-noida.webp"
@@ -1331,7 +1363,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/mahima-vip-escorts-sector-76-78-noida.webp"
@@ -1367,7 +1399,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/nidhi-vip-escorts-sector-76-78-noida.webp"
@@ -1403,7 +1435,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-76-78",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ojasvi-vip-escorts-sector-76-78-noida.webp"
@@ -1439,7 +1471,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/prachi-vip-escorts-sector-128-noida.webp"
@@ -1475,7 +1507,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/radhika-vip-escorts-sector-128-noida.webp"
@@ -1511,7 +1543,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/sakshi-vip-escorts-sector-128-noida.webp"
@@ -1547,7 +1579,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/trisha-vip-escorts-sector-128-noida.webp"
@@ -1583,7 +1615,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/urvi-vip-escorts-sector-128-noida.webp"
@@ -1619,7 +1651,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-128",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/vaishnavi-vip-escorts-sector-128-noida.webp"
@@ -1655,7 +1687,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/yamini-vip-escorts-sector-142-noida.webp"
@@ -1691,7 +1723,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/zoya-vip-escorts-sector-142-noida.webp"
@@ -1727,7 +1759,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/avani-vip-escorts-sector-142-noida.webp"
@@ -1763,7 +1795,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/barkha-vip-escorts-sector-142-noida.webp"
@@ -1799,7 +1831,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/charu-vip-escorts-sector-142-noida.webp"
@@ -1835,7 +1867,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "sector-142",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/disha-vip-escorts-sector-142-noida.webp"
@@ -1871,7 +1903,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ekta-vip-escorts-pari-chowk-noida.webp"
@@ -1907,7 +1939,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/falguni-vip-escorts-pari-chowk-noida.webp"
@@ -1943,7 +1975,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/gauri-vip-escorts-pari-chowk-noida.webp"
@@ -1979,7 +2011,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/hina-vip-escorts-pari-chowk-noida.webp"
@@ -2015,7 +2047,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/inaya-vip-escorts-pari-chowk-noida.webp"
@@ -2051,7 +2083,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "pari-chowk",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/juhi-vip-escorts-pari-chowk-noida.webp"
@@ -2087,7 +2119,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/kritika-vip-escorts-noida-extension-noida.webp"
@@ -2123,7 +2155,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/lipika-vip-escorts-noida-extension-noida.webp"
@@ -2159,7 +2191,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/mansi-vip-escorts-noida-extension-noida.webp"
@@ -2195,7 +2227,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/navya-vip-escorts-noida-extension-noida.webp"
@@ -2231,7 +2263,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/palak-vip-escorts-noida-extension-noida.webp"
@@ -2267,7 +2299,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "noida-extension",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/rachna-vip-escorts-noida-extension-noida.webp"
@@ -2303,7 +2335,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "knowledge-park",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/sanya-vip-escorts-knowledge-park-noida.webp"
@@ -2339,7 +2371,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "knowledge-park",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/tara-vip-escorts-knowledge-park-noida.webp"
@@ -2375,7 +2407,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "knowledge-park",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/urvashi-vip-escorts-knowledge-park-noida.webp"
@@ -2411,7 +2443,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "knowledge-park",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/vidhi-vip-escorts-knowledge-park-noida.webp"
@@ -2447,7 +2479,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "knowledge-park",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/yukti-vip-escorts-knowledge-park-noida.webp"
@@ -2483,7 +2515,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "indirapuram",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/aashi-vip-escorts-indirapuram-noida.webp"
@@ -2519,7 +2551,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "indirapuram",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/binita-vip-escorts-indirapuram-noida.webp"
@@ -2555,7 +2587,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "indirapuram",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/chetna-vip-escorts-indirapuram-noida.webp"
@@ -2591,7 +2623,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "indirapuram",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/damini-vip-escorts-indirapuram-noida.webp"
@@ -2627,7 +2659,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "indirapuram",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/eva-vip-escorts-indirapuram-noida.webp"
@@ -2663,7 +2695,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vaishali",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/geet-vip-escorts-vaishali-noida.webp"
@@ -2699,7 +2731,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vaishali",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/heena-vip-escorts-vaishali-noida.webp"
@@ -2735,7 +2767,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vaishali",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/indu-vip-escorts-vaishali-noida.webp"
@@ -2771,7 +2803,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vaishali",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/jyoti-vip-escorts-vaishali-noida.webp"
@@ -2807,7 +2839,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vaishali",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/kanika-vip-escorts-vaishali-noida.webp"
@@ -2843,7 +2875,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vasundhara",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/lata-vip-escorts-vasundhara-noida.webp"
@@ -2879,7 +2911,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vasundhara",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/monika-vip-escorts-vasundhara-noida.webp"
@@ -2915,7 +2947,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vasundhara",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/nandini-vip-escorts-vasundhara-noida.webp"
@@ -2951,7 +2983,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vasundhara",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/parul-vip-escorts-vasundhara-noida.webp"
@@ -2987,7 +3019,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "vasundhara",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ritu-vip-escorts-vasundhara-noida.webp"
@@ -3023,7 +3055,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "crossings-republik",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/swati-vip-escorts-crossings-republik-noida.webp"
@@ -3059,7 +3091,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "crossings-republik",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/tanisha-vip-escorts-crossings-republik-noida.webp"
@@ -3095,7 +3127,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "crossings-republik",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/upasana-vip-escorts-crossings-republik-noida.webp"
@@ -3131,7 +3163,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "crossings-republik",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/vandana-vip-escorts-crossings-republik-noida.webp"
@@ -3167,7 +3199,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "crossings-republik",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/yashika-vip-escorts-crossings-republik-noida.webp"
@@ -3203,7 +3235,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "kaushambi",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/aastha-vip-escorts-kaushambi-noida.webp"
@@ -3239,7 +3271,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "kaushambi",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/bani-vip-escorts-kaushambi-noida.webp"
@@ -3275,7 +3307,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "kaushambi",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/chahat-vip-escorts-kaushambi-noida.webp"
@@ -3311,7 +3343,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "kaushambi",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/devika-vip-escorts-kaushambi-noida.webp"
@@ -3347,7 +3379,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "kaushambi",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/farah-vip-escorts-kaushambi-noida.webp"
@@ -3383,7 +3415,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "mayur-vihar",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/gargi-vip-escorts-mayur-vihar-noida.webp"
@@ -3419,7 +3451,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "mayur-vihar",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/honey-vip-escorts-mayur-vihar-noida.webp"
@@ -3455,7 +3487,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "mayur-vihar",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/ira-vip-escorts-mayur-vihar-noida.webp"
@@ -3491,7 +3523,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "mayur-vihar",
     "city": "Noida",
     "age": 22,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/jaya-vip-escorts-mayur-vihar-noida.webp"
@@ -3527,7 +3559,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "mayur-vihar",
     "city": "Noida",
     "age": 25,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/kashish-vip-escorts-mayur-vihar-noida.webp"
@@ -3563,7 +3595,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "botanical-garden",
     "city": "Noida",
     "age": 21,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/leena-adult-escorts-botanical-garden-noida.webp"
@@ -3599,7 +3631,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "botanical-garden",
     "city": "Noida",
     "age": 24,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/maya-adult-escorts-botanical-garden-noida.webp"
@@ -3635,7 +3667,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "botanical-garden",
     "city": "Noida",
     "age": 20,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/nikita-adult-escorts-botanical-garden-noida.webp"
@@ -3671,7 +3703,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "botanical-garden",
     "city": "Noida",
     "age": 23,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/poonam-adult-escorts-botanical-garden-noida.webp"
@@ -3707,7 +3739,7 @@ export const INITIAL_CLASSIFIED_ADS: ClassifiedAd[] = [
     "localitySlug": "botanical-garden",
     "city": "Noida",
     "age": 26,
-    "phone": "9999999999",
+    "phone": "8218125815",
     "whatsapp": "918218125815",
     "images": [
       "/images/roshni-adult-escorts-botanical-garden-noida.webp"

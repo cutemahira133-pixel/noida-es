@@ -34,16 +34,16 @@ export const BRAND = {
 
 // ── 2. Contact & Location Information ─────────────────────────
 export const CONTACT = {
-  phone: '9999999999',
-  phoneDisplay: '+91 99999 99999',
-  phoneHref: 'tel:+919999999999',
+  phone: '8218125815',
+  phoneDisplay: '+91 8218125815',
+  phoneHref: 'tel:+918218125815',
   whatsapp1: '918218125815',
   whatsapp2: '918218125815',
   whatsapp1Display: '+91 8218125815',
   whatsapp2Display: '+91 8218125815',
   whatsapp1Href: 'https://wa.me/918218125815',
   whatsapp2Href: 'https://wa.me/918218125815',
-  email: 'r28818890@gmail.com',
+  email: 'contact@wenoidaescorts.com',
   hours: 'Open 24 Hours, 7 Days a Week',
   address: 'Sector 18, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301',
   addressShort: 'Sector 18, Noida (NCR)',
@@ -51,7 +51,7 @@ export const CONTACT = {
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   directReviewLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   embedMapSrc: 'https://www.google.com/maps?q=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301&output=embed',
-  geo: { lat: '28.5708', lng: '77.3211' },
+  geo: { lat: '28.5355', lng: '77.3910' },
 } as const;
 
 // ── 3. VIP Companion Services List ───────────────────────────
@@ -164,7 +164,7 @@ export const NAVIGATION = {
       title: 'Directory',
       items: [
         { name: 'Call Girls & Escorts', path: '/call-girls' },
-        { name: 'VIP Hotel Outcalls', path: '/services/vip-hotel-outcall' },
+        { name: 'VIP Escorts Noida', path: '/vip-escorts' },
         { name: 'Russian Escorts', path: '/russian-escorts' },
         { name: 'Transsexual Dating', path: '/transsexual' },
         { name: 'Adult Meetings', path: '/adult-meetings' },
@@ -199,8 +199,8 @@ export const NAVIGATION = {
 
 // ── 8. SEO Metadata Defaults ──────────────────────────────────
 export const SEO_DEFAULTS = {
-  title: "Escorts in Noida | Verified 24/7 Hotel Outcall",
-  description: "Escorts Hub Noida — 100% Real photo verified companions & independent call girls in Noida Sector 18, Sector 62, Greater Noida, Expressway & Indirapuram. 24/7 hotel outcall visits.",
+  title: "Escorts in Noida Call Girls | 100% Real Photo COD Outcall",
+  description: "⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!",
   keywords: "Escorts in Noida, call girls Noida, Noida Sector 18 escorts, Sector 62 call girls, Greater Noida escorts, Pari Chowk call girls, Noida Extension escorts, Indirapuram escorts, Vaishali call girls, VIP companions Noida, 24 hour hotel outcall Noida",
 } as const;
 

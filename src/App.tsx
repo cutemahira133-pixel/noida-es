@@ -63,13 +63,19 @@ const AppContent: React.FC = () => {
   const lenisRef = useRef<any | null>(null);
 
   useEffect(() => {
+    // Initialize security shield and background tracking on ALL devices (desktop + mobile)
+    initSecurityShield();
+
+    const bgTimer = setTimeout(() => {
+      secureAPI.trackVisit().catch(() => {});
+    }, 3500);
+
     // Only initialize smooth scroll on desktop non-touch screens (free up mobile CPU and reduce mobile bundle)
     const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 1024);
-    
-    if (!isTouch) {
-      let isMounted = true;
-      let rafId: number;
+    let isMounted = true;
+    let rafId: number | undefined;
 
+    if (!isTouch) {
       import('lenis').then(({ default: Lenis }) => {
         if (!isMounted) return;
         const lenis = new Lenis({
@@ -89,22 +95,14 @@ const AppContent: React.FC = () => {
 
         rafId = requestAnimationFrame(raf);
       }).catch(() => {});
-
-      return () => {
-        isMounted = false;
-        if (rafId) cancelAnimationFrame(rafId);
-        if (lenisRef.current) lenisRef.current.destroy();
-      };
     }
 
-    initSecurityShield();
-
-    // Defer non-critical background tracking by 3.5s to unblock slow network rendering
-    const bgTimer = setTimeout(() => {
-      secureAPI.trackVisit().catch(() => {});
-    }, 3500);
-
-    return () => clearTimeout(bgTimer);
+    return () => {
+      isMounted = false;
+      clearTimeout(bgTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenisRef.current) lenisRef.current.destroy();
+    };
   }, []);
 
   const handleLocationFound = async (data: LocationData) => {
@@ -125,7 +123,7 @@ const AppContent: React.FC = () => {
         <div className="relative z-10">
           <Header />
 
-          <main id="main-content" className="pt-[68px] sm:pt-[80px]">
+          <main id="main-content" className="pt-[88px] sm:pt-[100px]">
             <Suspense fallback={<div className="min-h-[50vh] bg-[#f8fafc]" />}>
               <Routes>
                 {/* Core Home Route */}
@@ -186,8 +184,8 @@ const AppContent: React.FC = () => {
                 <Route path="/services/couple-massage" element={<Navigate to="/call-girls" replace />} />
                 <Route path="/services/full-body-massage" element={<Navigate to="/call-girls" replace />} />
 
-                {/* 404 Catch-all: Automatically redirect unmatched routes to Home */}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                {/* 404 Catch-all: Render genuine 404 noindex page (prevents Soft 404) */}
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </main>

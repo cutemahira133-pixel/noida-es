@@ -75,24 +75,50 @@ export const CategoryListingPage: React.FC = () => {
   useEffect(() => {
     let result = [...allAds];
 
-    // Filter by category
     if (currentCategory && currentCategory.slug !== 'all') {
-      result = result.filter((ad) => ad.categorySlug === currentCategory.slug);
+      if (currentCategory.slug === 'vip-escorts') {
+        result = result.filter((ad) => ad.isVip || ad.categorySlug === 'vip-escorts');
+      } else if (currentCategory.slug === 'russian-escorts') {
+        const russianMatches = result.filter((ad) =>
+          ad.categorySlug === 'russian-escorts' ||
+          /russian|foreign|international|caucasian/i.test(`${ad.title} ${ad.description} ${(ad.services || []).join(' ')}`)
+        );
+        result = russianMatches.length > 0 ? russianMatches : result.filter((ad) => ad.isVip);
+      } else {
+        result = result.filter((ad) => ad.categorySlug === currentCategory.slug);
+      }
     }
 
-    // Filter by locality
     if (currentLocality) {
-      result = result.filter((ad) => ad.localitySlug === currentLocality.slug);
+      const localMatches = result.filter((ad) => ad.localitySlug === currentLocality.slug);
+      result = localMatches.length > 0
+        ? localMatches
+        : allAds.filter((ad) => ad.localitySlug === currentLocality.slug);
+    }
+
+    // Fallback to featured verified listings if specialized category has zero local rows
+    if (result.length === 0) {
+      result = allAds.filter((ad) => ad.isVip).slice(0, 12);
     }
 
     setFilteredAds(result);
-  }, [category, locality, allAds]);
+  }, [category, locality, currentCategory, currentLocality, allAds]);
 
   const handleFilterChange = (cat: string, loc: string, query: string, activeChips: string[] = []) => {
     let result = [...allAds];
 
     if (cat && cat !== 'all') {
-      result = result.filter((ad) => ad.categorySlug === cat);
+      if (cat === 'vip-escorts') {
+        result = result.filter((ad) => ad.isVip || ad.categorySlug === 'vip-escorts');
+      } else if (cat === 'russian-escorts') {
+        result = result.filter((ad) =>
+          ad.categorySlug === 'russian-escorts' ||
+          ad.isVip ||
+          /russian|foreign|international|caucasian/i.test(`${ad.title} ${ad.description}`)
+        );
+      } else {
+        result = result.filter((ad) => ad.categorySlug === cat);
+      }
     }
     if (loc && loc !== 'all') {
       result = result.filter((ad) => ad.localitySlug === loc);

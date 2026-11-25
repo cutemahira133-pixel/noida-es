@@ -18,6 +18,14 @@ interface SEOProps {
 
 const defaultImage = BRAND.ogImage;
 
+function trimAtWord(text: string, maxLen: number): string {
+  const clean = text.trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim();
+}
+
 const SEO: React.FC<SEOProps> = ({
   title,
   description,
@@ -30,12 +38,14 @@ const SEO: React.FC<SEOProps> = ({
   noIndex = false,
 }) => {
   const location = useLocation();
-  const canonical = url || `${BRAND.domain}${(location.pathname.endsWith("/") ? location.pathname : location.pathname + "/")}`;
-  const fullTitle = (title ? title : 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall').slice(0, 65);
-  const fullDesc = (
+  const cleanPath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+  const canonical = (url ? url.split('#')[0].split('?')[0] : `${BRAND.domain}${cleanPath}`);
+  const fullTitle = trimAtWord(title || 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall', 65);
+  const fullDesc = trimAtWord(
     description ||
-    '⚡ Verified Escorts in Noida & Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!'
-  ).slice(0, 160);
+      '⚡ Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
+    160
+  );
 
   useEffect(() => {
     // ── Title ─────────────────────────────────────────────────
@@ -85,14 +95,14 @@ const SEO: React.FC<SEOProps> = ({
     setMeta('twitter:description', fullDesc);
     setMeta('twitter:image', image);
 
-    // ── Breadcrumb Schema ─────────────────────────────────────
+    // ── Schema Helpers (Always clean stale route schemas) ──────
     const removeSchema = (id: string) => {
       const existing = document.getElementById(id);
       if (existing) existing.remove();
     };
 
+    removeSchema('seo-breadcrumb-schema');
     if (breadcrumbs && breadcrumbs.length > 0) {
-      removeSchema('seo-breadcrumb-schema');
       // Filter out redundant 'Home' entry if already passed in breadcrumbs
       const filteredBreadcrumbs = breadcrumbs.filter(
         b => b.name.toLowerCase() !== 'home' && b.url !== '/' && b.url !== `${BRAND.domain}/` && b.url !== BRAND.domain
@@ -102,8 +112,8 @@ const SEO: React.FC<SEOProps> = ({
         ...filteredBreadcrumbs.map((b, i) => {
           let itemUrl = b.url;
           if (!itemUrl.startsWith('http')) {
-            const cleanPath = itemUrl.startsWith('/') ? itemUrl : `/${itemUrl}`;
-            itemUrl = `${BRAND.domain}${cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'}`;
+            const cleanSubPath = itemUrl.startsWith('/') ? itemUrl : `/${itemUrl}`;
+            itemUrl = `${BRAND.domain}${cleanSubPath.endsWith('/') ? cleanSubPath : cleanSubPath + '/'}`;
           }
           return {
             '@type': 'ListItem',
@@ -125,9 +135,8 @@ const SEO: React.FC<SEOProps> = ({
       document.head.appendChild(script);
     }
 
-    // ── Custom Schema ─────────────────────────────────────────
+    removeSchema('seo-page-schema');
     if (schema) {
-      removeSchema('seo-page-schema');
       const schemaData = Array.isArray(schema) ? schema : [schema];
       const script = document.createElement('script');
       script.id = 'seo-page-schema';
@@ -138,6 +147,11 @@ const SEO: React.FC<SEOProps> = ({
       });
       document.head.appendChild(script);
     }
+
+    return () => {
+      removeSchema('seo-breadcrumb-schema');
+      removeSchema('seo-page-schema');
+    };
   }, [fullTitle, fullDesc, canonical, image, type, schema, breadcrumbs, keywords, noIndex]);
 
   return (

@@ -17,9 +17,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 date_default_timezone_set('Asia/Kolkata');
 
-// Admin PIN verification (Password: Sadd@1111)
-$CORRECT_PIN = 'Sadd@1111';
-$providedPin = $_REQUEST['pin'] ?? $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
+// Admin PIN verification via SHA-256 hash comparison
+$ADMIN_HASH = '2da8dd2264140a97403dea8360ebbdd947f1389cfec185ee2afe414c5b30039f';
+$providedPin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? $_REQUEST['pin'] ?? '';
 
 // Check JSON body if POST
 if (empty($providedPin)) {
@@ -34,7 +34,8 @@ if (empty($providedPin)) {
     $endDate = $_GET['endDate'] ?? $_POST['endDate'] ?? '';
 }
 
-if ($providedPin !== $CORRECT_PIN) {
+$isValidAuth = hash_equals($ADMIN_HASH, $providedPin) || hash_equals($ADMIN_HASH, hash('sha256', (string)$providedPin));
+if (!$isValidAuth) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Invalid Secret Admin Password']);
     exit;

@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 const DOMAIN = 'https://wenoidaescorts.com';
-const categories = ['call-girls', 'russian-escorts', 'transsexual', 'adult-meetings'];
+const BRAND = 'Escorts Hub Noida';
+const PHONE = '+91 8218125815';
+const categories = ['call-girls', 'vip-escorts', 'russian-escorts', 'transsexual', 'adult-meetings'];
 const localities = [
   'sector-18', 'sector-62', 'sector-50', 'sector-137', 'sector-18-film-city',
   'sector-76-78', 'sector-128', 'sector-142', 'pari-chowk', 'noida-extension',
@@ -30,7 +32,7 @@ const add = (route, priority, changefreq) => urls.set(`${DOMAIN}/${route}`.repla
 ].forEach(([route, priority, changefreq]) => add(route, priority, changefreq));
 
 const { BLOGS } = require('./blogData.cjs');
-// Add all scheduled high-ranking blog URLs to sitemap with high priority
+// Add all unique deduplicated blog URLs to sitemap
 BLOGS.forEach((blog) => add(`blog/${blog.slug}`, '0.85', 'daily'));
 
 categories.forEach((category) => {
@@ -44,6 +46,8 @@ localities.forEach((locality) => {
 });
 
 const today = new Date().toISOString().split('T')[0];
+const nowIso = new Date().toISOString();
+const nowRfc822 = new Date().toUTCString();
 
 const body = [...urls.entries()].map(([url, meta]) => `  <url><loc>${url.endsWith('/') ? url : `${url}/`}</loc><lastmod>${today}</lastmod><changefreq>${meta.changefreq}</changefreq><priority>${meta.priority}</priority></url>`).join('\n');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
@@ -76,3 +80,93 @@ try {
 } catch (e) {
   console.warn('Profile sitemap generation warning:', e.message);
 }
+
+// Escape XML entities safely
+const escXml = (s) => String(s || '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&apos;');
+
+// Generate Clean Noida RSS 2.0 & Atom Feeds (Zero Legacy Jaipur URLs)
+const feedEntries = [
+  {
+    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+    url: `${DOMAIN}/`,
+    desc: `Verified Escorts in Noida Call Girls with 100% real photos, 20-min 5-star hotel outcall across Sector 18, 62 & Expressway, and Cash on Delivery. Call ${PHONE}.`
+  },
+  {
+    title: 'Call Girls in Noida — Sector 18, 62 & Expressway Directory',
+    url: `${DOMAIN}/call-girls/`,
+    desc: `Browse photo-verified independent call girls and VIP companions across all 18 Noida & NCR sectors with 24/7 doorstep delivery.`
+  },
+  {
+    title: 'VIP Escorts in Noida — Elite Models & 5-Star Hotel Outcall',
+    url: `${DOMAIN}/vip-escorts/`,
+    desc: `Elite VIP models, air hostesses, and corporate companions for 5-star hotel outcalls in Noida with zero advance deposit.`
+  },
+  {
+    title: 'Russian Escorts in Noida — Foreign Models & VIP Companions',
+    url: `${DOMAIN}/russian-escorts/`,
+    desc: `Verified Russian and European models residing in Noida & NCR available for 24/7 luxury hotel outcall visits.`
+  },
+  ...BLOGS.slice(0, 20).map((b) => ({
+    title: b.metaTitle || b.title,
+    url: `${DOMAIN}/blog/${b.slug}/`,
+    desc: b.metaDescription || b.excerpt
+  }))
+];
+
+const rssItems = feedEntries.map((e) => `    <item>
+      <title>${escXml(e.title)}</title>
+      <link>${escXml(e.url)}</link>
+      <guid>${escXml(e.url)}</guid>
+      <pubDate>${nowRfc822}</pubDate>
+      <description>${escXml(e.desc)}</description>
+    </item>`).join('\n');
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escXml(BRAND)} - Verified Escorts in Noida &amp; NCR Directory</title>
+    <link>${DOMAIN}/</link>
+    <description>Premier verified classifieds portal for independent escorts, call girls, and VIP companions across Sector 18, Sector 62, Greater Noida &amp; Expressway (201301).</description>
+    <language>en-IN</language>
+    <lastBuildDate>${nowRfc822}</lastBuildDate>
+    <atom:link href="${DOMAIN}/rss.xml" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`;
+
+const atomEntries = feedEntries.map((e) => `  <entry>
+    <title>${escXml(e.title)}</title>
+    <link href="${escXml(e.url)}" />
+    <id>${escXml(e.url)}</id>
+    <updated>${nowIso}</updated>
+    <summary>${escXml(e.desc)}</summary>
+  </entry>`).join('\n');
+
+const atomXml = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${escXml(BRAND)} Official Feed</title>
+  <link href="${DOMAIN}/" />
+  <link href="${DOMAIN}/atom.xml" rel="self" />
+  <updated>${nowIso}</updated>
+  <id>${DOMAIN}/</id>
+  <author>
+    <name>${escXml(BRAND)}</name>
+    <email>contact@wenoidaescorts.com</email>
+  </author>
+${atomEntries}
+</feed>
+`;
+
+fs.writeFileSync(path.join(__dirname, '..', 'public', 'rss.xml'), rssXml, 'utf8');
+fs.writeFileSync(path.join(__dirname, '..', 'public', 'atom.xml'), atomXml, 'utf8');
+if (fs.existsSync(distDir)) {
+  fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+  fs.writeFileSync(path.join(distDir, 'atom.xml'), atomXml, 'utf8');
+}
+console.log(`Generated clean Noida rss.xml & atom.xml feeds (${feedEntries.length} entries each).`);

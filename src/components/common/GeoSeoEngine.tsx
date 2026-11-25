@@ -16,10 +16,10 @@ const GeoSeoEngine: React.FC = () => {
       el.setAttribute('content', content);
     };
 
-    setMeta('geo.region', 'IN-RJ');
-    setMeta('geo.placename', 'Pink City, Noida, Rajasthan, India');
-    setMeta('geo.position', '26.9239;75.8016');
-    setMeta('ICBM', '26.9239, 75.8016');
+    setMeta('geo.region', 'IN-UP');
+    setMeta('geo.placename', 'Noida, Gautam Buddha Nagar, Uttar Pradesh, India');
+    setMeta('geo.position', '28.5355;77.3910');
+    setMeta('ICBM', '28.5355, 77.3910');
   }, []);
 
   return null;
