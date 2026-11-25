@@ -389,6 +389,95 @@ const LOCALITIES = [
   }
 ];
 
+const HOME_FEATURED_GIRLS = [
+  {
+    name: 'Riya',
+    age: 23,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/riya-verified-vip-model-sector-18/',
+    image: '/images/riya-vip-escorts-sector-18-noida.webp',
+    alt: 'Riya (23) Editorial Model in Sector 18 Noida',
+    perHour: '₹3,000'
+  },
+  {
+    name: 'Ananya',
+    age: 26,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/ananya-verified-vip-model-sector-18/',
+    image: '/images/ananya-vip-escorts-sector-18-noida.webp',
+    alt: 'Ananya (26) Air Hostess VIP in Sector 18 Noida',
+    perHour: '₹3,500'
+  },
+  {
+    name: 'Pooja',
+    age: 22,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/pooja-verified-vip-model-sector-18/',
+    image: '/images/pooja-vip-escorts-sector-18-noida.webp',
+    alt: 'Pooja (22) Nightlife VIP in Sector 18 Noida',
+    perHour: '₹4,000'
+  },
+  {
+    name: 'Kavya',
+    age: 25,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/kavya-verified-vip-model-sector-18/',
+    image: '/images/kavya-vip-escorts-sector-18-noida.webp',
+    alt: 'Kavya (25) Air Hostess VIP in Sector 18 Noida',
+    perHour: '₹2,500'
+  },
+  {
+    name: 'Simran',
+    age: 21,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/simran-verified-vip-model-sector-18/',
+    image: '/images/simran-vip-escorts-sector-18-noida.webp',
+    alt: 'Simran (21) Nightlife VIP in Sector 18 Noida',
+    perHour: '₹3,000'
+  },
+  {
+    name: 'Tanya',
+    age: 24,
+    locality: 'Sector 18 Noida',
+    href: '/call-girls/sector-18/tanya-verified-vip-model-sector-18/',
+    image: '/images/tanya-vip-escorts-sector-18-noida.webp',
+    alt: 'Tanya (24) Runway VIP in Sector 18 Noida',
+    perHour: '₹3,500'
+  }
+];
+
+function buildFeaturedHomeGirlsStripHtml() {
+  return `
+          <section class="max-w-7xl mx-auto px-3 sm:px-6 my-8" style="content-visibility:auto;contain-intrinsic-size:0 420px;">
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="inline-block text-[10px] font-black uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-1.5">Verified Noida Home Gallery</span>
+                  <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Featured Noida Call Girl Profiles (100% Real Photos)</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="/" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors">All 100+ Profiles →</a>
+                  <a href="tel:+91${PHONE}" class="px-3.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition-colors">Call ${PHONE}</a>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                ${HOME_FEATURED_GIRLS.map((girl) => `
+                <a href="${girl.href}" title="${girl.name} (${girl.age} Yrs) - ${girl.locality}" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col">
+                  <div class="relative aspect-[3/4] bg-slate-200 overflow-hidden">
+                    <img src="${girl.image}" alt="${girl.alt}" width="300" height="400" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover object-top" />
+                    <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">Verified</span>
+                    <span class="absolute bottom-2 right-2 bg-slate-900/85 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded">${girl.perHour}/hr</span>
+                  </div>
+                  <div class="p-2.5 flex-1 flex flex-col justify-between">
+                    <p class="text-xs font-extrabold text-slate-900 truncate">${girl.name} (${girl.age} Yrs)</p>
+                    <p class="text-[11px] font-medium text-slate-500 truncate mt-0.5">${girl.locality}</p>
+                  </div>
+                </a>`).join('')}
+              </div>
+            </div>
+          </section>`;
+}
+
 // Helper to construct unique, rich 850-1,100 word content for locality pages
 function buildLocalityHtml(cat, loc) {
   const isCallGirl = cat.slug === 'call-girls';
@@ -1780,32 +1869,7 @@ subRoutes.forEach((route) => {
           </header>
 
           <!-- Featured Verified Companions (WebP Images + Exact Locality Alt Tags) -->
-          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-2">Featured Verified Companions in Noida (100% Real Photos)</h2>
-            <p class="text-xs text-slate-500 mb-6">Zero advance deposit • 20-min 5-star hotel outcall • Pay on arrival (Cash on Delivery)</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden p-2 text-center">
-                <img src="/images/riya-vip-escorts-sector-18-noida.webp" alt="Riya 23 Yrs VIP Russian Escort in Sector 18 Noida" width="300" height="400" loading="lazy" class="w-full h-44 object-cover rounded-lg mb-2" />
-                <h4 class="font-bold text-xs text-slate-900">Riya (23 Yrs) - Sector 18</h4>
-                <p class="text-[10px] text-slate-500">VIP Russian Model • 15 min outcall</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden p-2 text-center">
-                <img src="/images/riya-vip-escorts-sector-18-noida.webp" alt="Aanya 22 Yrs Independent College Call Girl in Sector 62 Noida" width="300" height="400" loading="lazy" class="w-full h-44 object-cover rounded-lg mb-2" />
-                <h4 class="font-bold text-xs text-slate-900">Aanya (22 Yrs) - Sector 62</h4>
-                <p class="text-[10px] text-slate-500">Independent College • 20 min outcall</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden p-2 text-center">
-                <img src="/images/riya-vip-escorts-sector-18-noida.webp" alt="Simran 24 Yrs High Profile Corporate Escort in Noida Expressway Sector 137" width="300" height="400" loading="lazy" class="w-full h-44 object-cover rounded-lg mb-2" />
-                <h4 class="font-bold text-xs text-slate-900">Simran (24 Yrs) - Sector 137</h4>
-                <p class="text-[10px] text-slate-500">Corporate Hostess • 20 min outcall</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden p-2 text-center">
-                <img src="/images/riya-vip-escorts-sector-18-noida.webp" alt="Natasha 25 Yrs Elite Foreign Companion in Sector 50 Noida" width="300" height="400" loading="lazy" class="w-full h-44 object-cover rounded-lg mb-2" />
-                <h4 class="font-bold text-xs text-slate-900">Natasha (25 Yrs) - Sector 50</h4>
-                <p class="text-[10px] text-slate-500">Elite Model • 15 min outcall</p>
-              </div>
-            </div>
-          </section>
+          ${buildFeaturedHomeGirlsStripHtml()}
 
           <!-- Complete Noida Sectors Index (All 18 Localities Linked) -->
           <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -1946,6 +2010,10 @@ subRoutes.forEach((route) => {
         </main>
       </div>
     `;
+  }
+
+  if (!route.isMasterNoidaHub) {
+    preRenderedBody = preRenderedBody.replace('</main>', `${buildFeaturedHomeGirlsStripHtml()}\n        </main>`);
   }
 
   routeHtml = routeHtml.replace(/<div id="root">[\s\S]*?<\/body>/, `${preRenderedBody.trim()}\n  </body>`);

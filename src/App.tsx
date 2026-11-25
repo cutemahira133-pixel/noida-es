@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import FeaturedHomeCompanions from './components/common/FeaturedHomeCompanions';
 
 import Header from '@/components/layout/Header';
 import NewsFooter from '@/components/layout/NewsFooter';
@@ -61,6 +62,7 @@ const ScrollToTop = ({ lenis }: { lenis: any | null }) => {
 
 const AppContent: React.FC = () => {
   const lenisRef = useRef<any | null>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     // Initialize security shield and background tracking on ALL devices (desktop + mobile)
@@ -188,6 +190,7 @@ const AppContent: React.FC = () => {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
+            {pathname !== '/' && !pathname.startsWith('/admin') && <FeaturedHomeCompanions />}
           </main>
 
           <NewsFooter />
