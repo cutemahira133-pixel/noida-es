@@ -29,8 +29,11 @@ const add = (route, priority, changefreq) => urls.set(`${DOMAIN}/${route}`.repla
   ['blog', '0.85', 'daily']
 ].forEach(([route, priority, changefreq]) => add(route, priority, changefreq));
 
-const { BLOGS } = require('./blogData.cjs');
-// Add all unique deduplicated blog URLs to sitemap
+const { BLOGS: ALL_BLOGS } = require('./blogData.cjs');
+const { getReleasedBlogs } = require('./blogFilter.cjs');
+const includeScheduled = process.argv.includes('--include-scheduled') || process.env.INCLUDE_SCHEDULED_BLOGS === 'true';
+const BLOGS = getReleasedBlogs(ALL_BLOGS, new Date(), includeScheduled);
+// Add only currently released blog URLs to sitemap (future scheduled drip articles unlock automatically on cron builds)
 BLOGS.forEach((blog) => add(`blog/${blog.slug}`, '0.85', 'daily'));
 
 categories.forEach((category) => {

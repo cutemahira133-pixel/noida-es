@@ -67,19 +67,23 @@ export const Header: React.FC<HeaderProps> = () => {
 
   return (
     <>
-      {/* ── Top Announcement Bar: FOR RENT ────────────────── */}
-      <div className="fixed top-0 left-0 right-0 z-[60] bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white h-7 sm:h-8 flex items-center justify-between px-2 sm:px-4 md:px-6 border-b border-amber-400/40 shadow-xs tracking-tight">
+      {/* ── Top Announcement Bar: Partner & Listing Desk (Non-snippet) ── */}
+      <div
+        data-nosnippet="true"
+        className="fixed top-0 left-0 right-0 z-[60] bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-amber-50 h-7 sm:h-8 flex items-center justify-between px-2 sm:px-4 md:px-6 border-b border-amber-500/35 shadow-xs tracking-tight"
+      >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="bg-white text-red-700 text-[8px] sm:text-[9px] font-black uppercase px-1.5 py-0.2 rounded shadow-xs tracking-wider shrink-0 leading-tight">
-              <span className="sm:hidden">RENT</span>
-              <span className="hidden sm:inline">RENT NOTICE</span>
+            <span className="bg-amber-500 text-slate-950 text-[8px] sm:text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-xs tracking-wider shrink-0 leading-tight">
+              <span className="sm:hidden">PARTNER</span>
+              <span className="hidden sm:inline">PARTNER DESK</span>
             </span>
-            <span className="text-[11px] sm:text-[13px] font-extrabold text-white tracking-tight truncate flex items-center gap-1">
-              <span>FOR RENT &gt;</span>
+            <span className="text-[11px] sm:text-[13px] font-bold text-slate-100 tracking-tight truncate flex items-center gap-1">
+              <span className="hidden xs:inline sm:inline text-amber-300">Ad &amp; Listing Desk:</span>
               <a
-                href="mailto:r28818890@gmail.com?subject=Website%20Rental%20Inquiry%20-%20wenoidaescorts.com"
-                className="text-white hover:text-amber-200 underline underline-offset-2 transition-colors font-extrabold"
+                href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
+                rel="nofollow"
+                className="text-white hover:text-amber-300 underline underline-offset-2 transition-colors font-extrabold"
               >
                 r28818890@gmail.com
               </a>
@@ -88,11 +92,12 @@ export const Header: React.FC<HeaderProps> = () => {
 
           <div className="flex items-center shrink-0">
             <a
-              href="mailto:r28818890@gmail.com?subject=Website%20Rental%20Inquiry%20-%20wenoidaescorts.com"
-              className="bg-slate-950/80 hover:bg-slate-950 text-amber-300 hover:text-white px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold transition-all border border-amber-400/40 shrink-0 whitespace-nowrap shadow-xs"
+              href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
+              rel="nofollow"
+              className="bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold transition-all border border-amber-400/50 shrink-0 whitespace-nowrap shadow-xs"
             >
-              <span className="sm:hidden">✉ Mail</span>
-              <span className="hidden sm:inline">Contact Owner ✉</span>
+              <span className="sm:hidden">✉ Inquire</span>
+              <span className="hidden sm:inline">Partner Inquiry ✉</span>
             </a>
           </div>
         </div>

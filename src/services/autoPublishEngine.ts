@@ -19,14 +19,20 @@ export const getLiveBlogs = (referenceTime: Date = new Date()): BlogPost[] => {
 
   return SCHEDULED_BLOGS
     .filter((blog) => {
-      if (!blog.scheduledPublishTime) return true;
+      // Legacy core blogs remain live to stay aligned with sitemap.xml; newly drip-scheduled posts unlock at scheduledPublishTime
+      if (!blog.releaseGated || !blog.scheduledPublishTime) return true;
       const pubMs = new Date(blog.scheduledPublishTime).getTime();
-      return pubMs <= refMs;
+      return Number.isNaN(pubMs) ? true : pubMs <= refMs;
     })
     .sort((a, b) => {
-      const timeA = a.scheduledPublishTime ? new Date(a.scheduledPublishTime).getTime() : 0;
-      const timeB = b.scheduledPublishTime ? new Date(b.scheduledPublishTime).getTime() : 0;
-      return timeB - timeA; // Latest published blog is strictly first (#1)
+      const rawA = a.scheduledPublishTime ? new Date(a.scheduledPublishTime).getTime() : 0;
+      const rawB = b.scheduledPublishTime ? new Date(b.scheduledPublishTime).getTime() : 0;
+      const timeA = Number.isNaN(rawA) ? 0 : rawA;
+      const timeB = Number.isNaN(rawB) ? 0 : rawB;
+      const dueA = timeA <= refMs;
+      const dueB = timeB <= refMs;
+      if (dueA !== dueB) return dueA ? -1 : 1;
+      return dueA ? timeB - timeA : timeA - timeB;
     });
 };
 

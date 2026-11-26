@@ -245,8 +245,8 @@ function buildCategoryLocalityPackage({ cat, loc, isDedicatedArea, allCategories
           </a>
         `).join('')}
         <a href="/area/${loc.slug}/" class="px-2.5 py-2 rounded-xl border ${isDedicatedArea ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-rose-700 border-rose-200 hover:border-rose-400'} font-bold flex items-center gap-1.5">
-          <img src="${getSectorThumb(loc.slug)}" alt="${loc.name} guide" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top shrink-0" />
-          <span class="truncate">${loc.name} Complete Manual →</span>
+          <img src="${getSectorThumb(loc.slug)}" alt="${loc.name} Escorts Guide" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top shrink-0" />
+          <span class="truncate">${loc.name} Escorts Guide →</span>
         </a>
       </div>
     </section>`;
@@ -258,7 +258,7 @@ function buildCategoryLocalityPackage({ cat, loc, isDedicatedArea, allCategories
         ${loc.adjacent.map((adj) => `
           <a href="/${targetSlugPrefix}/${adj.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 flex items-center gap-2.5 text-xs font-bold text-slate-900 hover:text-amber-700">
             <img src="${getSectorThumb(adj.slug)}" alt="${adj.name} girls" width="36" height="44" loading="lazy" decoding="async" class="w-9 h-11 rounded-lg object-cover object-top shrink-0" />
-            <span class="truncate">${isDedicatedArea ? adj.name : `${cat.name} in ${adj.name}`} →</span>
+            <span class="truncate">${isDedicatedArea ? `${adj.name} Escorts Guide` : `${cat.name} in ${adj.name}`} →</span>
           </a>
         `).join('')}
       </div>
@@ -581,7 +581,7 @@ function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs })
               </a>
               <div class="min-w-0">
                 <h3 class="font-bold text-slate-900 text-sm mb-0.5 truncate">
-                  <a href="/area/${loc.slug}/" class="hover:text-rose-600 text-rose-700">Escorts in ${loc.name} →</a>
+                  <a href="/area/${loc.slug}/" class="hover:text-rose-600 text-rose-700">${loc.name} Escorts Guide →</a>
                 </h3>
                 <p class="text-[11px] text-slate-500 truncate">${loc.metro} • ${loc.driveTime}</p>
               </div>
@@ -808,7 +808,7 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
                     <img src="${getSectorThumb(l.slug)}" alt="${l.name}" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-xl object-cover object-top border border-amber-200" />
                   </a>
                   <div class="min-w-0">
-                    <h3 class="font-black text-sm text-slate-900 mb-0.5 truncate"><a href="/area/${l.slug}/" class="hover:text-rose-700">${l.name} Guide →</a></h3>
+                    <h3 class="font-black text-sm text-slate-900 mb-0.5 truncate"><a href="/area/${l.slug}/" class="hover:text-rose-700">${l.name} Escorts Guide →</a></h3>
                     <p class="text-[11px] text-slate-600 truncate">${l.metro} • ${l.driveTime}</p>
                   </div>
                 </div>

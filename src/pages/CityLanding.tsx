@@ -41,13 +41,27 @@ export const CityLanding: React.FC = () => {
   // Filter verified classified ads for this locality
   const localAds = INITIAL_CLASSIFIED_ADS.filter(ad => ad.localitySlug === area.slug);
 
+  const shortAreaName = area.name
+    .replace(/\s*\(Gr Noida West\)/i, '')
+    .replace(/\s*\(Sector 37\)/i, '')
+    .trim();
+  const rawAreaTitle = `${shortAreaName} Escorts Guide | Hotels & COD Manual`;
+  const areaMetaTitle = rawAreaTitle.length > 63
+    ? `${shortAreaName} Escorts Guide | Hotels & COD`
+    : rawAreaTitle;
+  const areaH1 = `${area.name} Escorts Guide`;
+  const rawAreaDesc = `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, nearest metro (${area.metro.split('(')[0].trim()}), local tariffs & 20-min COD outcall. Call 8218125815.`;
+  const areaMetaDescription = rawAreaDesc.length > 158
+    ? `${rawAreaDesc.slice(0, 155).replace(/\s+\S*$/, '')}.`
+    : rawAreaDesc;
+
   const schema = buildFullPageSchema({
     pagePath: `/area/${area.slug}/`,
-    pageName: area.metaTitle,
-    pageDescription: area.metaDescription,
+    pageName: areaMetaTitle,
+    pageDescription: areaMetaDescription,
     pageType: 'CollectionPage',
-    serviceName: `Verified Escorts & Call Girls in ${area.name}`,
-    serviceDescription: area.metaDescription,
+    serviceName: areaH1,
+    serviceDescription: areaMetaDescription,
     areaServed: [area.name, 'Noida NCR'],
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -62,8 +76,8 @@ export const CityLanding: React.FC = () => {
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] font-sans pb-20">
       <SEO
-        title={area.metaTitle}
-        description={area.metaDescription}
+        title={areaMetaTitle}
+        description={areaMetaDescription}
         schema={schema}
         keywords={getAllAreaKeywords(area).join(', ')}
       />
@@ -98,7 +112,7 @@ export const CityLanding: React.FC = () => {
           </div>
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-2 sm:mb-4 leading-tight tracking-tight">
-            {area.h1}
+            {areaH1}
           </h1>
 
           <p className="text-xs sm:text-base text-slate-600 max-w-3xl mb-3 sm:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
@@ -352,7 +366,7 @@ export const CityLanding: React.FC = () => {
         <section className="p-4 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
           <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <MapPin size={16} className="text-rose-600 shrink-0" />
-            Explore Verified Escorts in Neighboring Noida &amp; NCR Sectors:
+            Explore Neighboring Noida &amp; NCR Escorts Guides:
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
             {area.adjacentSectors.map((adj, idx) => {

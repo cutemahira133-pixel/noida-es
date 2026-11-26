@@ -196,7 +196,7 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
         itemListElement: NOIDA_LOCALITIES.map((loc, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: `Escorts in ${loc.name}`,
+          name: `${loc.name} Escorts Guide`,
           url: `${BRAND.domain}/area/${loc.slug}/`,
         })),
       },
@@ -532,7 +532,7 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
                         </div>
                         <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-rose-600 transition-colors leading-snug">
                           <Link to={`/area/${loc.slug}/`} className="hover:underline">
-                            Escorts in {loc.name}
+                            {loc.name} Escorts Guide
                           </Link>
                         </h3>
                       </div>
@@ -559,15 +559,15 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
                       to={`/area/${loc.slug}/`}
                       className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1.5 min-h-[36px]"
                     >
-                      <img src={sectorVisual.image} alt={`${loc.name} models`} width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
-                      <span>{loc.name} Hub →</span>
+                      <img src={sectorVisual.image} alt={`${loc.name} Escorts Guide`} width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
+                      <span>Escorts Guide →</span>
                     </Link>
                     <Link
                       to={`/call-girls/${loc.slug}/`}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-xs font-semibold text-slate-700 hover:text-rose-700 min-h-[36px]"
                     >
-                      <img src={sectorVisual.image} alt={`${loc.name} profiles`} width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
-                      <span>Profiles →</span>
+                      <img src={sectorVisual.image} alt={`Call Girls in ${loc.name}`} width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+                      <span>Call Girls →</span>
                     </Link>
                   </div>
                 </div>

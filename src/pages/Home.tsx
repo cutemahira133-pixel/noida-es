@@ -508,16 +508,22 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
             {NOIDA_LOCALITIES.map((loc) => {
               const secVis = getSectorVisual(loc.slug);
+              const shortLoc = loc.name
+                .replace(/\s*\(Gr Noida West\)/i, '')
+                .replace(/\s*\(Sector 37\)/i, '')
+                .trim();
               return (
-              <Link
+              <div
                 key={loc.id}
-                to={`/call-girls/${loc.slug}/`}
-                className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all text-center group flex flex-col justify-between active:scale-95 active:bg-amber-100/50 cursor-pointer select-none"
+                className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all text-center flex flex-col justify-between"
               >
-                <div>
+                <Link
+                  to={`/call-girls/${loc.slug}/`}
+                  className="group block cursor-pointer select-none active:scale-95 transition-transform"
+                >
                   <img
                     src={secVis.image}
-                    alt={secVis.alt}
+                    alt={`Call Girls in ${loc.name} - ${secVis.alt}`}
                     width={80}
                     height={104}
                     loading="lazy"
@@ -527,14 +533,32 @@ export const Home: React.FC = () => {
                   <span className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-amber-700 transition-colors block truncate">
                     {loc.name}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-rose-700 block mt-0.5 truncate">
+                    Call Girls in {shortLoc} →
+                  </span>
+                  <span className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
                     {loc.landmark}
                   </span>
+                </Link>
+                <div className="mt-2 pt-2 border-t border-slate-200/80">
+                  <Link
+                    to={`/area/${loc.slug}/`}
+                    className="w-full py-1.5 px-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-200/90 hover:border-amber-400 text-[10px] sm:text-[11px] font-bold text-amber-800 transition-colors flex items-center justify-center gap-1.5 min-h-[34px] active:scale-95"
+                    title={`${shortLoc} Escorts Guide`}
+                  >
+                    <img
+                      src={secVis.image}
+                      alt={`${shortLoc} Escorts Guide`}
+                      width={16}
+                      height={16}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-4 h-4 rounded-full object-cover object-top shrink-0"
+                    />
+                    <span className="truncate">{shortLoc} Escorts Guide</span>
+                  </Link>
                 </div>
-                <span className="text-[10px] font-bold text-amber-700 mt-2 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full inline-block self-center">
-                  {loc.zone}
-                </span>
-              </Link>
+              </div>
               );
             })}
           </div>

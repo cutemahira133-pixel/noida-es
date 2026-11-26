@@ -730,20 +730,20 @@ CATEGORIES.forEach((cat) => {
       .replace(/\s*\(Sector 37\)/i, '')
       .trim();
 
-    const primaryKw = isCallGirl 
-      ? (loc.slug === 'sector-62' ? `call girls in ${shortLoc.toLowerCase()}` : `escorts in ${shortLoc.toLowerCase()}`)
+    const primaryKw = isCallGirl
+      ? `call girls in ${shortLoc.toLowerCase()}`
       : `${cat.name.toLowerCase()} in ${shortLoc.toLowerCase()}`;
-    
+
     const h1Text = isCallGirl
-      ? (loc.slug === 'sector-62' ? `Call Girls in ${loc.name}` : `Escorts in ${loc.name}`)
+      ? `Call Girls in ${loc.name}`
       : `${cat.name} in ${loc.name}`;
 
     const shortH1 = isCallGirl
-      ? (loc.slug === 'sector-62' ? `Call Girls in ${shortLoc}` : `Escorts in ${shortLoc}`)
+      ? `Call Girls in ${shortLoc}`
       : `${cat.name} in ${shortLoc}`;
 
     let pageTitle = isCallGirl
-      ? `${shortH1} | 100% Real Photo Zero Advance COD`
+      ? `${shortH1} | 100% Real Photo COD`
       : `${shortH1} | Real Photo VIP COD`;
 
     if (pageTitle.length > 63) {
@@ -755,7 +755,9 @@ CATEGORIES.forEach((cat) => {
       pageTitle = `${shortH1} | Real Photo COD`.slice(0, 63).trim();
     }
 
-    const rawDesc = `Verified ${primaryKw} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery zero advance. Call 8218125815.`;
+    const rawDesc = isCallGirl
+      ? `Book verified call girls in ${shortLoc} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery zero advance. Call 8218125815.`
+      : `Verified ${primaryKw} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery zero advance. Call 8218125815.`;
     const metaDesc = rawDesc.length > 158
       ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '.'
       : rawDesc;
@@ -765,7 +767,9 @@ CATEGORIES.forEach((cat) => {
       title: pageTitle,
       desc: metaDesc,
       h1: h1Text,
-      h2: `100% Real Photo Verified Profiles & 20-Min Outcall near ${loc.landmarks[0]}`,
+      h2: isCallGirl
+        ? `100% Real Photo Verified Call Girls & 20-Min Outcall near ${loc.landmarks[0]}`
+        : `100% Real Photo Verified Profiles & 20-Min Outcall near ${loc.landmarks[0]}`,
       locName: `${loc.name}, Noida NCR`,
       catName: cat.name,
       keyword: cat.keyword,
@@ -783,16 +787,20 @@ LOCALITIES.forEach((loc) => {
     .replace(/\s*\(Gr Noida West\)/i, '')
     .replace(/\s*\(Sector 37\)/i, '')
     .trim();
-  const areaTitle = `${shortLoc} Escorts & Call Girls | Verified COD`;
+  const areaTitle = `${shortLoc} Escorts Guide | Hotels & COD Manual`;
+  const rawAreaDesc = `Complete ${shortLoc} escorts guide covering ${loc.hotels[0].name}, metro (${loc.metro.split('(')[0].trim()}), local tariffs & 20-min COD outcall. Call 8218125815.`;
+  const areaDesc = rawAreaDesc.length > 158
+    ? rawAreaDesc.slice(0, 155).replace(/\s+\S*$/, '') + '.'
+    : rawAreaDesc;
   subRoutes.push({
     path: `area/${loc.slug}`,
-    title: areaTitle.length > 63 ? `${shortLoc} Escorts | Verified COD Outcall` : areaTitle,
-    desc: `Verified escorts & call girls in ${shortLoc}. 15-20 min 5-star hotel outcall, real photos & Cash on Delivery payment. Call +91 8218125815.`.slice(0, 158),
-    h1: `${loc.name} Escorts & Outcall Companion Guide`,
-    h2: `100% Verified Profiles, 4-Star & 5-Star Hotel Guide & 20-Min Arrival near ${loc.landmarks[0]}`,
+    title: areaTitle.length > 63 ? `${shortLoc} Escorts Guide | Hotels & COD` : areaTitle,
+    desc: areaDesc,
+    h1: `${loc.name} Escorts Guide`,
+    h2: `Complete Hotel Check-In Guide, Nearest Metro & 20-Min Arrival near ${loc.landmarks[0]}`,
     locName: `${loc.name}, Noida NCR`,
-    catName: 'Area Guide',
-    keyword: `escorts in ${loc.name.toLowerCase()}`,
+    catName: 'Escorts Guide',
+    keyword: `${shortLoc.toLowerCase()} escorts guide`,
     landmark: loc.landmarks.join(', '),
     locObj: loc,
     catObj: { slug: 'call-girls', name: 'Call Girls', keyword: 'call girls' },
@@ -942,8 +950,11 @@ const MASTER_SEO_ROUTES = [
 
 subRoutes.push(...MASTER_SEO_ROUTES);
 
-// 4. Blog Posts from blogData.cjs
-const { BLOG_POSTS } = require('./blogData.cjs');
+// 4. Blog Posts from blogData.cjs (time-gated for newly scheduled drip plan articles)
+const { BLOG_POSTS: ALL_BLOG_POSTS } = require('./blogData.cjs');
+const { getReleasedBlogs } = require('./blogFilter.cjs');
+const includeScheduled = process.argv.includes('--include-scheduled') || process.env.INCLUDE_SCHEDULED_BLOGS === 'true';
+const BLOG_POSTS = getReleasedBlogs(ALL_BLOG_POSTS, new Date(), includeScheduled);
 
 // Blog Hub
 subRoutes.push({
@@ -1347,7 +1358,9 @@ subRoutes.forEach((route) => {
       pageName: route.h1,
       pageDesc: route.desc,
       pageType: 'CollectionPage',
-      serviceName: `${route.catName || 'VIP Escorts'} in ${route.locObj.name}`,
+      serviceName: route.isDedicatedAreaPage
+        ? `${route.locObj.name} Escorts Guide`
+        : `${route.catName || 'VIP Escorts'} in ${route.locObj.name}`,
       serviceDesc: route.desc,
       areaServed: [route.locObj.name, 'Noida NCR'],
       breadcrumbs: route.isDedicatedAreaPage ? [
@@ -1750,7 +1763,6 @@ subRoutes.forEach((route) => {
   } else if (route.isHome) {
     preRenderedBody = `
       <div id="root">
-        <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-5xl mx-auto mb-5 border-b border-slate-200 pb-4 text-center">
             <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Escorts Hub Noida • Verified 24/7 Dispatch</div>
@@ -1891,12 +1903,24 @@ subRoutes.forEach((route) => {
           <section class="max-w-5xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
             <h3 class="text-lg font-black text-slate-900 mb-4">Browse All 18 Prime Noida &amp; NCR Sectors</h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs text-center font-bold">
-              ${LOCALITIES.map(l => `
-                <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-slate-900 hover:text-amber-700 flex flex-col items-center gap-1.5">
-                  <img src="${getSectorThumb(l.slug)}" alt="${l.name} call girls" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-14 rounded-lg object-cover object-top" />
-                  <span class="truncate w-full">${l.name}</span>
-                </a>
-              `).join('')}
+              ${LOCALITIES.map(l => {
+                const shortLocName = l.name
+                  .replace(/\s*\(Gr Noida West\)/i, '')
+                  .replace(/\s*\(Sector 37\)/i, '')
+                  .trim();
+                return `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 flex flex-col justify-between gap-2">
+                  <a href="/call-girls/${l.slug}/" class="text-slate-900 hover:text-amber-700 flex flex-col items-center gap-1.5">
+                    <img src="${getSectorThumb(l.slug)}" alt="Call Girls in ${l.name}" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-14 rounded-lg object-cover object-top" />
+                    <span class="truncate w-full">${l.name}</span>
+                    <span class="text-[10px] text-rose-700 font-bold truncate w-full">Call Girls in ${shortLocName} →</span>
+                  </a>
+                  <a href="/area/${l.slug}/" class="w-full py-1 px-2 rounded-lg bg-white border border-amber-200 text-amber-800 hover:bg-amber-50 text-[10px] font-bold flex items-center justify-center gap-1">
+                    <img src="${getSectorThumb(l.slug)}" alt="${shortLocName} Escorts Guide" width="16" height="16" loading="lazy" decoding="async" class="w-4 h-4 rounded-full object-cover object-top shrink-0" />
+                    <span class="truncate">${shortLocName} Escorts Guide</span>
+                  </a>
+                </div>`;
+              }).join('')}
             </div>
 
             <!-- Contextual Authority Callout to Master Noida Pages & 3000+ Word Deep Guides -->
@@ -1990,7 +2014,6 @@ subRoutes.forEach((route) => {
   } else if (route.isMasterNoidaHub) {
     preRenderedBody = `
       <div id="root">
-        <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
           <header class="max-w-7xl mx-auto mb-5 border-b border-slate-200 pb-4">
             <nav class="text-xs text-rose-700 mb-2.5 font-semibold">

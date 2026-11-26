@@ -141,6 +141,7 @@ export interface BlogPost {
   relatedPosts: string[];
   keywords: string[];
   scheduledPublishTime?: string;
+  releaseGated?: boolean;
   author?: string;
   primaryKeyword?: string;
 }

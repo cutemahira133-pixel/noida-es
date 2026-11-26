@@ -67,31 +67,26 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
   let landmarkHighlights = '';
 
   if (category.slug === 'call-girls') {
-    if (areaData) {
-      h1 = areaData.h1;
-      metaTitle = capMeta(areaData.metaTitle, 64);
-      metaDescription = capMeta(areaData.metaDescription, 158);
-      introText = areaData.overview[0];
-      landmarkHighlights = `Stationed near ${areaData.metro} and ${areaData.landmarks.join(', ')}. Doorstep outcalls arrive in ${areaData.eta} to ${areaData.hotels.map(h => h.name).join(', ')}.`;
+    if (locality) {
+      const candidateTitle = `Call Girls in ${shortLocName} | 100% Real Photo COD`;
+      const leadLandmark = areaData?.landmarks[0] || landmark;
+      h1 = `Call Girls in ${locName}`;
+      metaTitle = candidateTitle.length <= 63
+        ? candidateTitle
+        : `Call Girls in ${shortLocName} | Real Photo COD`;
+      metaDescription = `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. Cash on Delivery zero advance. Call 8218125815.`;
+      introText = areaData
+        ? areaData.overview[0]
+        : `Welcome to the official directory for verified independent call girls in ${locName}. Browse genuine profile photos with 20-minute doorstep outcall delivery and 100% Cash on Delivery settlement.`;
+      landmarkHighlights = areaData
+        ? `Stationed near ${areaData.metro} and ${areaData.landmarks.join(', ')}. Doorstep outcalls arrive in ${areaData.eta} to ${areaData.hotels.map(h => h.name).join(', ')}.`
+        : `Verified independent call girls in ${locName} provide swift 15 to 25-minute outcall service across major landmarks including ${landmark}, as well as private sanitized suites.`;
     } else {
-      h1 = locality
-        ? `Noida Call Girl & Call Girls in ${locName} - 24/7 COD Outcall`
-        : `Noida Call Girl | Independent Call Girls in Noida (24/7 COD)`;
-
-      metaTitle = locality
-        ? `Call Girls in ${shortLocName} | Real Photo Zero Advance COD`
-        : `Noida Call Girl & Call Girls in Noida | Real Photo COD`;
-      if (metaTitle.length > 64) {
-        metaTitle = `Call Girls in ${shortLocName} | Real Photo COD`;
-      }
-
-      metaDescription = locality
-        ? `Verified Noida call girl options in ${shortLocName} near ${landmark}. 100% real photos, 20-min hotel outcall, Cash on Delivery COD. Call +91 8218125815.`
-        : `Looking for a verified Noida call girl? Browse independent call girls in Noida with 100% real photos, 20-min 5-star hotel outcall, and zero advance COD.`;
-
-      introText = `Welcome to the official directory for finding a verified Noida call girl, independent call girls in Noida, and trusted outcall companions in ${locName}. Whether you are a business traveler staying at luxury hotels or a local resident looking for authentic companionship, our verified Noida call girl profiles offer discreet 24/7 hospitality with direct Cash on Delivery confirmation.`;
-
-      landmarkHighlights = `Verified Noida call girl and independent models in ${locName} provide swift 15 to 25-minute outcall service across major landmarks including ${landmark}, as well as private sanitized in-call suites.`;
+      h1 = `Noida Call Girl & Call Girls in Noida`;
+      metaTitle = `Noida Call Girl | Independent Call Girls in Noida COD`;
+      metaDescription = `Looking for a verified Noida call girl? Browse independent call girls in Noida with 100% real photos, 20-min 5-star hotel outcall & zero advance COD.`;
+      introText = `Welcome to the official directory for finding a verified Noida call girl, independent call girls in Noida, and trusted outcall companions across Central Noida, Expressway, and Greater Noida. Every verified listing operates on strict photo authenticity and Cash on Delivery terms.`;
+      landmarkHighlights = `Verified Noida call girl and independent models across all 18 NCR sectors provide swift 15 to 25-minute outcall service near Sector 18, Sector 62, Botanical Garden, and Noida Expressway.`;
     }
   } else if (category.slug === 'vip-escorts') {
     h1 = locality

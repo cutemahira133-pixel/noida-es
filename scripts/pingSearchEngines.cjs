@@ -46,7 +46,13 @@ const priorityUrls = [
   'https://wenoidaescorts.com/area/botanical-garden/',
   'https://wenoidaescorts.com/call-girls/sector-18/',
   'https://wenoidaescorts.com/call-girls/sector-62/',
-  'https://wenoidaescorts.com/call-girls/sector-50/'
+  'https://wenoidaescorts.com/call-girls/sector-50/',
+  'https://wenoidaescorts.com/call-girls/sector-137/',
+  'https://wenoidaescorts.com/call-girls/indirapuram/',
+  'https://wenoidaescorts.com/call-girls/vaishali/',
+  'https://wenoidaescorts.com/call-girls/vasundhara/',
+  'https://wenoidaescorts.com/call-girls/botanical-garden/',
+  'https://wenoidaescorts.com/russian-escorts/indirapuram/'
 ];
 
 const indexNowPayload = JSON.stringify({

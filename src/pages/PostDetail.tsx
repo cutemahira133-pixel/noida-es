@@ -71,8 +71,8 @@ const PostDetail: React.FC = () => {
               headline: post.title,
               description: post.metaDescription || post.excerpt,
               image: post.image || BRAND.ogImage,
-              datePublished: post.date,
-              dateModified: '2026-11-25T10:00:00+05:30',
+              datePublished: post.scheduledPublishTime || post.date,
+              dateModified: post.scheduledPublishTime || '2026-11-26T10:00:00+05:30',
               author: {
                 '@type': 'Person',
                 name: 'Noida Hospitality & Nightlife Reviewer',
@@ -199,7 +199,7 @@ const PostDetail: React.FC = () => {
                   Specialist in Gautam Buddha Nagar luxury hotel standards, visitor policies across Sector 18 and Greater Noida Expressway, discreet hospitality protocols, and verified adult companionship safety.
                 </p>
                 <div className="pt-1 text-[11px] text-slate-500 flex items-center justify-center sm:justify-start gap-3">
-                  <span>Last verified &amp; updated: November 25, 2026</span>
+                  <span>Last verified &amp; updated: {post.date}</span>
                   <span>•</span>
                   <Link to="/safety-guide/#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
                 </div>
