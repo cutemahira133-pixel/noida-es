@@ -73,7 +73,7 @@ export const CityLanding: React.FC = () => {
           <nav className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link to="/" className="hover:text-rose-600 transition-colors">Home</Link>
             <ChevronRight size={12} />
-            <Link to="/noida-areas" className="hover:text-rose-600 transition-colors">Noida Areas</Link>
+            <Link to="/noida-areas/" className="hover:text-rose-600 transition-colors">Noida Areas</Link>
             <ChevronRight size={12} />
             <span className="text-rose-600 font-bold">{area.name}</span>
           </nav>
@@ -357,7 +357,7 @@ export const CityLanding: React.FC = () => {
             {area.adjacentSectors.map((adj, idx) => (
               <Link
                 key={idx}
-                to={`/area/${adj.slug}`}
+                to={`/area/${adj.slug}/`}
                 className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between font-medium"
               >
                 <span className="flex items-center gap-1.5 truncate">

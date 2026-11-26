@@ -168,7 +168,7 @@ export const Insights: React.FC = () => {
                 </div>
 
                 <h2 className="text-base sm:text-lg font-black text-slate-900 mb-2 group-hover:text-amber-700 transition-colors line-clamp-2">
-                  <Link to={`/blog/${post.slug}`}>
+                  <Link to={`/blog/${post.slug}/`}>
                     {post.title}
                   </Link>
                 </h2>
@@ -182,7 +182,7 @@ export const Insights: React.FC = () => {
                 <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1">
                   <Calendar size={12} className="text-slate-400" /> {post.date}
                 </span>
-                <Link to={`/blog/${post.slug}`} className="flex items-center gap-1 hover:translate-x-1 transition-transform">
+                <Link to={`/blog/${post.slug}/`} className="flex items-center gap-1 hover:translate-x-1 transition-transform">
                   Read Article <ArrowRight size={13} />
                 </Link>
               </div>

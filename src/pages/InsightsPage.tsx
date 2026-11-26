@@ -131,7 +131,7 @@ const InsightsPage: React.FC = () => {
             {filteredPosts.map((post, index) => (
               <Link
                 key={post.id}
-                to={`/blog/${post.slug}`}
+                to={`/blog/${post.slug}/`}
                 className="group flex flex-col bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:border-rose-400 transition-all duration-200 shadow-sm hover:shadow-md"
               >
                 <div className="p-6 flex flex-col h-full relative z-10">

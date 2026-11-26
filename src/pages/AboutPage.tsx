@@ -99,7 +99,7 @@ const AboutPage: React.FC = () => {
               {NOIDA_LOCALITIES.slice(0, 8).map((loc) => (
                 <Link
                   key={loc.id}
-                  to={`/call-girls/${loc.slug}`}
+                  to={`/call-girls/${loc.slug}/`}
                   className="p-2.5 rounded-lg bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-900 border border-slate-200 font-semibold truncate flex items-center gap-1.5 transition-colors"
                 >
                   <MapPin size={12} className="text-amber-600 shrink-0" />
@@ -108,7 +108,7 @@ const AboutPage: React.FC = () => {
               ))}
             </div>
             <div className="pt-2">
-              <Link to="/noida-areas" className="text-xs font-bold text-amber-700 hover:underline">
+              <Link to="/noida-areas/" className="text-xs font-bold text-amber-700 hover:underline">
                 View All 18 Noida & NCR Sectors →
               </Link>
             </div>

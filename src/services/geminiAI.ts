@@ -211,13 +211,13 @@ export const generateAndSaveBlogWithGemini = async (
     // Regex matches the service name, ignoring case, but ensuring it's not already inside an <a> tag
     // We use a simple replacement for the first occurrence.
     const regex = new RegExp(`(?<!<a[^>]*>)(${service.name})(?![^<]*</a>)`, 'i');
-    linkedContent = linkedContent.replace(regex, `<a href="/services/${service.slug}" class="text-rose-600 hover:underline font-semibold">$1</a>`);
+    linkedContent = linkedContent.replace(regex, `<a href="/services/${service.slug}/" class="text-rose-600 hover:underline font-semibold">$1</a>`);
     
     // Also try without "Massage" or "Therapy" for natural variations (e.g. "Thai Massage" -> "Thai")
     const shortName = service.name.replace(/ Massage| Therapy/ig, '');
     if (shortName.length > 4 && shortName !== service.name) {
        const shortRegex = new RegExp(`(?<!<a[^>]*>)(${shortName})(?![^<]*</a>)`, 'i');
-       linkedContent = linkedContent.replace(shortRegex, `<a href="/services/${service.slug}" class="text-rose-600 hover:underline font-semibold">$1</a>`);
+       linkedContent = linkedContent.replace(shortRegex, `<a href="/services/${service.slug}/" class="text-rose-600 hover:underline font-semibold">$1</a>`);
     }
   });
 

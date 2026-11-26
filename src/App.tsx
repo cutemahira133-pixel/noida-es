@@ -145,8 +145,8 @@ const AppContent: React.FC = () => {
                 <Route path="/escorts-in-noida" element={<NoidaMasterHubPage />} />
                 <Route path="/call-girl-in-noida" element={<NoidaMasterHubPage pageVariant="call-girl" />} />
                 <Route path="/escorts-service-in-noida" element={<NoidaMasterHubPage pageVariant="escorts-service" />} />
-                <Route path="/noida" element={<NoidaMasterHubPage />} />
-                <Route path="/call-girls-noida" element={<Navigate to="/call-girls" replace />} />
+                <Route path="/noida" element={<Navigate to="/escorts-in-noida/" replace />} />
+                <Route path="/call-girls-noida" element={<Navigate to="/call-girls/" replace />} />
 
                 {/* Dedicated Master SEO Landing Page (Price & Booking Guide) */}
                 <Route path="/noida-escorts" element={<MasterSeoPillarPage targetSlug="noida-escorts" />} />
@@ -171,20 +171,20 @@ const AppContent: React.FC = () => {
                 <Route path="/admin" element={<AdminNotificationPanel />} />
 
                 {/* Cannibalized Pillar Redirects to Consolidated Canonical Targets */}
-                <Route path="/noida-callgirl" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/callgirl-noida" element={<Navigate to="/call-girls" replace />} />
+                <Route path="/noida-callgirl" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/callgirl-noida" element={<Navigate to="/call-girls/" replace />} />
                 <Route path="/escorts-noida" element={<Navigate to="/" replace />} />
 
                 {/* Legacy Massage Redirects to Call Girls */}
-                <Route path="/massages" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/massage" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/massages" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/thai-massage" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/swedish-massage" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/deep-tissue" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/balinese-massage" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/couple-massage" element={<Navigate to="/call-girls" replace />} />
-                <Route path="/services/full-body-massage" element={<Navigate to="/call-girls" replace />} />
+                <Route path="/massages" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/massage" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/massages" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/thai-massage" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/swedish-massage" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/deep-tissue" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/balinese-massage" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/couple-massage" element={<Navigate to="/call-girls/" replace />} />
+                <Route path="/services/full-body-massage" element={<Navigate to="/call-girls/" replace />} />
 
                 {/* 404 Catch-all: Render genuine 404 noindex page (prevents Soft 404) */}
                 <Route path="*" element={<NotFoundPage />} />

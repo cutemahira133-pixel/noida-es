@@ -95,7 +95,7 @@ export const NoidaAreasPage: React.FC = () => {
                 {PORTAL_CATEGORIES.map((cat) => (
                   <Link
                     key={cat.id}
-                    to={`/${cat.slug}/${loc.slug}`}
+                    to={`/${cat.slug}/${loc.slug}/`}
                     className="text-xs bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-900 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors flex items-center gap-1 font-medium"
                   >
                     {getCategoryIcon(cat.iconName)}
@@ -106,7 +106,7 @@ export const NoidaAreasPage: React.FC = () => {
 
               <div className="pt-2">
                 <Link
-                  to={`/area/${loc.slug}`}
+                  to={`/area/${loc.slug}/`}
                   className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 group"
                 >
                   <span>Explore {loc.name} Area Guide &amp; Hotels</span>

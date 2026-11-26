@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = () => {
                   {PORTAL_CATEGORIES.map((c) => (
                     <Link
                       key={c.id}
-                      to={`/${c.slug}`}
+                      to={`/${c.slug}/`}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition-colors"
                       onClick={() => setCategoriesOpen(false)}
                     >
@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = () => {
                     {NOIDA_LOCALITIES.map((loc) => (
                       <Link
                         key={loc.id}
-                        to={`/call-girls/${loc.slug}`}
+                        to={`/call-girls/${loc.slug}/`}
                         className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition-colors"
                         onClick={() => setLocalitiesOpen(false)}
                       >
@@ -217,16 +217,16 @@ export const Header: React.FC<HeaderProps> = () => {
               )}
             </div>
 
-            <Link to="/call-girls" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+            <Link to="/call-girls/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
               Call Girls
             </Link>
-            <Link to="/russian-escorts" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+            <Link to="/russian-escorts/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
               Russian Escorts
             </Link>
-            <Link to="/escorts-in-noida" className="text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
+            <Link to="/escorts-in-noida/" className="text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
               Escorts in Noida
             </Link>
-            <Link to="/booking" className="text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
+            <Link to="/booking/" className="text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
               Book Now
             </Link>
           </nav>
@@ -286,7 +286,7 @@ export const Header: React.FC<HeaderProps> = () => {
               {/* Booking Quick CTA */}
               <div className="grid grid-cols-2 gap-2 mb-2">
                 <Link
-                  to="/booking"
+                  to="/booking/"
                   onClick={() => setMobileMenuOpen(false)}
                   className="py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm text-center"
                 >
@@ -305,7 +305,7 @@ export const Header: React.FC<HeaderProps> = () => {
 
               {/* Master Noida Authority Hub Link */}
               <Link
-                to="/escorts-in-noida"
+                to="/escorts-in-noida/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-2.5 px-3 mb-4 rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 text-rose-800 hover:bg-rose-100 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 text-center transition-colors shadow-xs"
               >
@@ -321,7 +321,7 @@ export const Header: React.FC<HeaderProps> = () => {
                 {PORTAL_CATEGORIES.map((c) => (
                   <Link
                     key={c.id}
-                    to={`/${c.slug}`}
+                    to={`/${c.slug}/`}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl text-slate-800 font-bold text-xs hover:bg-amber-50 hover:text-amber-800 transition-colors"
                   >
@@ -342,7 +342,7 @@ export const Header: React.FC<HeaderProps> = () => {
                   {NOIDA_LOCALITIES.slice(0, 10).map((loc) => (
                     <Link
                       key={loc.id}
-                      to={`/call-girls/${loc.slug}`}
+                      to={`/call-girls/${loc.slug}/`}
                       onClick={() => setMobileMenuOpen(false)}
                       className="p-2 rounded-lg bg-slate-50 text-[11px] font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200/80 text-center flex items-center justify-center gap-1 truncate"
                     >
@@ -363,7 +363,7 @@ export const Header: React.FC<HeaderProps> = () => {
                 <Phone size={13} className="text-emerald-400" /> Call
               </a>
               <Link
-                to="/safety-guide"
+                to="/safety-guide/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-200"
               >

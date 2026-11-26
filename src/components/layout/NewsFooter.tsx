@@ -59,7 +59,7 @@ export const NewsFooter: React.FC = () => {
               <ul className="space-y-1 text-[11px]">
                 {PORTAL_CATEGORIES.map((c) => (
                   <li key={c.id}>
-                    <Link to={`/${c.slug}`} className="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1">
+                    <Link to={`/${c.slug}/`} className="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1">
                       {getCategoryIcon(c.iconName)}
                       <span>{c.name}</span>
                     </Link>
@@ -76,14 +76,14 @@ export const NewsFooter: React.FC = () => {
               <ul className="space-y-1 text-[11px]">
                 {NOIDA_LOCALITIES.slice(0, 6).map((loc) => (
                   <li key={loc.id}>
-                    <Link to={`/call-girls/${loc.slug}`} className="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1">
+                    <Link to={`/call-girls/${loc.slug}/`} className="text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1">
                       <MapPin size={10} className="text-amber-500 shrink-0" />
                       <span>{loc.name}</span>
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link to="/noida-areas" className="text-amber-400 font-bold hover:underline">
+                  <Link to="/noida-areas/" className="text-amber-400 font-bold hover:underline">
                     View All 18 NCR Areas →
                   </Link>
                 </li>
@@ -97,53 +97,58 @@ export const NewsFooter: React.FC = () => {
               </h4>
               <ul className="space-y-1 text-[11px]">
                 <li>
-                  <Link to="/call-girls" className="text-amber-300 font-bold hover:underline">
+                  <Link to="/call-girls/" className="text-amber-300 font-bold hover:underline">
                     Noida Call Girl Directory
                   </Link>
                 </li>
                 <li>
-                  <Link to="/escorts-in-noida" className="text-rose-400 font-bold hover:underline">
+                  <Link to="/escorts-in-noida/" className="text-rose-400 font-bold hover:underline">
                     Escorts in Noida Hub
                   </Link>
                 </li>
                 <li>
-                  <Link to="/call-girl-in-noida" className="text-rose-300 font-medium hover:underline">
+                  <Link to="/call-girl-in-noida/" className="text-rose-300 font-medium hover:underline">
                     Call Girl in Noida
                   </Link>
                 </li>
                 <li>
-                  <Link to="/escorts-service-in-noida" className="text-rose-300 font-medium hover:underline">
+                  <Link to="/escorts-service-in-noida/" className="text-rose-300 font-medium hover:underline">
                     Escorts Service in Noida
                   </Link>
                 </li>
                 <li>
-                  <Link to="/booking" className="text-amber-400 font-bold hover:underline">
+                  <Link to="/booking/" className="text-amber-400 font-bold hover:underline">
                     Fast 24/7 Booking
                   </Link>
                 </li>
                 <li>
-                  <Link to="/safety-guide" className="text-slate-300 hover:text-amber-400 transition-colors">
+                  <Link to="/safety-guide/" className="text-slate-300 hover:text-amber-400 transition-colors">
                     Safety &amp; Scam Prevention
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="text-slate-300 hover:text-amber-400 transition-colors">
+                  <Link to="/about/" className="text-slate-300 hover:text-amber-400 transition-colors">
                     About Portal
                   </Link>
                 </li>
                 <li>
-                  <Link to="/faq" className="text-slate-300 hover:text-amber-400 transition-colors">
+                  <Link to="/faq/" className="text-slate-300 hover:text-amber-400 transition-colors">
                     FAQ &amp; Help
                   </Link>
                 </li>
                 <li>
-                  <Link to="/privacy" className="text-slate-300 hover:text-amber-400 transition-colors">
+                  <Link to="/privacy/" className="text-slate-300 hover:text-amber-400 transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/terms" className="text-slate-300 hover:text-amber-400 transition-colors">
+                  <Link to="/terms/" className="text-slate-300 hover:text-amber-400 transition-colors">
                     Terms &amp; Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/refund/" className="text-slate-300 hover:text-amber-400 transition-colors">
+                    Refund Policy
                   </Link>
                 </li>
               </ul>

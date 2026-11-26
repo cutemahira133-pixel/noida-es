@@ -3,12 +3,16 @@ import http from 'http';
 const routesToTest = [
   '/',
   '/call-girls/',
-  '/call-girls/sector-18-noida/',
+  '/call-girls/sector-18/',
   '/vip-escorts/',
   '/russian-escorts/',
-  '/college-call-girls/',
-  '/independent-escorts/',
-  '/hotel-outcall/',
+  '/transsexual/',
+  '/adult-meetings/',
+  '/escorts-in-noida/',
+  '/call-girl-in-noida/',
+  '/escorts-service-in-noida/',
+  '/noida-escorts/',
+  '/area/sector-18/',
   '/safety-guide/',
   '/noida-areas/',
   '/about/',
@@ -16,11 +20,7 @@ const routesToTest = [
   '/gallery/',
   '/faq/',
   '/blog/',
-  '/privacy/',
-  '/terms/',
-  '/refund/',
-  '/escorts-in-noida/',
-  '/location/sector-18-noida/'
+  '/booking/'
 ];
 
 async function fetchRoute(path) {

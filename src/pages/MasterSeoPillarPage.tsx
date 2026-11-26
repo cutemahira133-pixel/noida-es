@@ -696,19 +696,19 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
           
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs mb-8">
             <Link 
-              to="/noida-escorts" 
+              to="/noida-escorts/" 
               className={`p-3 rounded-xl border transition-all ${config.slug === 'noida-escorts' ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'}`}
             >
               Rates & Booking Guide →
             </Link>
             <Link 
-              to="/call-girls" 
+              to="/call-girls/" 
               className="p-3 rounded-xl border transition-all bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
             >
               Call Girls in Noida →
             </Link>
             <Link 
-              to="/vip-escorts" 
+              to="/vip-escorts/" 
               className="p-3 rounded-xl border transition-all bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
             >
               VIP Escorts Noida →

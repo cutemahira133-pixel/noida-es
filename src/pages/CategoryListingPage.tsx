@@ -177,7 +177,7 @@ export const CategoryListingPage: React.FC = () => {
         <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 flex-wrap font-medium">
           <Link to="/" className="hover:text-amber-600 transition-colors">Home</Link>
           <ChevronRight size={13} />
-          <Link to={`/${currentCategory.slug}`} className="hover:text-amber-600 transition-colors">
+          <Link to={`/${currentCategory.slug}/`} className="hover:text-amber-600 transition-colors">
             {currentCategory.name}
           </Link>
           {currentLocality && (
@@ -252,7 +252,7 @@ export const CategoryListingPage: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             <Link
-              to={`/${currentCategory.slug}`}
+              to={`/${currentCategory.slug}/`}
               className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 !currentLocality
                   ? 'bg-amber-600 text-white shadow-md'
@@ -264,7 +264,7 @@ export const CategoryListingPage: React.FC = () => {
             {NOIDA_LOCALITIES.map((loc) => (
               <Link
                 key={loc.id}
-                to={`/${currentCategory.slug}/${loc.slug}`}
+                to={`/${currentCategory.slug}/${loc.slug}/`}
                 className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                   currentLocality?.slug === loc.slug
                     ? 'bg-amber-600 text-white shadow-md'
@@ -468,7 +468,7 @@ export const CategoryListingPage: React.FC = () => {
             {seoData.nearbyLocalities.map((near, idx) => (
               <Link
                 key={idx}
-                to={`/${currentCategory.slug}/${near.slug}`}
+                to={`/${currentCategory.slug}/${near.slug}/`}
                 className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between font-medium"
               >
                 <span className="flex items-center gap-1">

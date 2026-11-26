@@ -20,14 +20,12 @@ const add = (route, priority, changefreq) => urls.set(`${DOMAIN}/${route}`.repla
   ['escorts-in-noida', '1.0', 'daily'],
   ['call-girl-in-noida', '1.0', 'daily'],
   ['escorts-service-in-noida', '1.0', 'daily'],
-  ['noida', '0.9', 'daily'],
   ['noida-escorts', '1.0', 'daily'],
   ['gallery', '0.85', 'daily'],
   ['about', '0.7', 'monthly'], ['contact', '0.8', 'monthly'],
   ['booking', '0.9', 'daily'],
   ['faq', '0.8', 'weekly'], ['safety-guide', '0.8', 'weekly'],
   ['noida-areas', '0.85', 'weekly'],
-  ['privacy', '0.4', 'monthly'], ['terms', '0.4', 'monthly'], ['refund', '0.4', 'monthly'],
   ['blog', '0.85', 'daily']
 ].forEach(([route, priority, changefreq]) => add(route, priority, changefreq));
 

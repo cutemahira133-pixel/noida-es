@@ -37,6 +37,7 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
       <SEO
         title={`${data.title} | ${BRAND.name}`}
         description={`${data.subtitle} Official policies and terms of service for ${BRAND.name}.`}
+        noIndex={true}
         schema={buildFullPageSchema({
           pagePath: slugPath,
           pageName: `${data.title} | ${BRAND.name}`,

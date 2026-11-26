@@ -1,5 +1,20 @@
 const fs = require('fs');
 const path = require('path');
+const {
+  getDeterministicReviewSet,
+  buildCategoryLocalityPackage,
+  buildMasterHubHtml,
+  buildCategoryHubHtml,
+  buildRichInfoOrGuideHtml,
+  buildStaticFooterHtml
+} = require('./prerenderTemplates.cjs');
+
+let CLASSIFIED_ADS = [];
+try {
+  CLASSIFIED_ADS = require('./portalData.cjs').CLASSIFIED_ADS || [];
+} catch (e) {
+  console.warn('Could not load portalData.cjs:', e.message);
+}
 
 const distDir = path.join(__dirname, '..', 'dist');
 const indexPath = path.join(distDir, 'index.html');
@@ -659,7 +674,9 @@ function buildLocalityHtml(cat, loc) {
   `;
 }
 
-const CURRENT_DATE_ISO = new Date().toISOString();
+const NOW_DATE = new Date();
+const CURRENT_DATE_ISO = NOW_DATE.toISOString();
+const CURRENT_DATE_DISPLAY = NOW_DATE.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 // ── Build Routes Collection ───────────────────────────────────
 const subRoutes = [];
@@ -825,14 +842,16 @@ const INFO_PAGES = [
     title: 'Terms and Conditions (18+) | Escorts Hub Noida', 
     desc: 'Terms of Service, age verification (18+), and advertising guidelines for Escorts Hub Noida. Read our user policies and safety standards.', 
     h1: 'Terms and Conditions', 
-    h2: 'Strict 18+ Age Compliance & Terms of Use for Escorts Hub Noida' 
+    h2: 'Strict 18+ Age Compliance & Terms of Use for Escorts Hub Noida',
+    noIndex: true
   },
   { 
     path: 'privacy', 
     title: 'Privacy Policy & Data Security | Escorts Hub Noida', 
     desc: 'Privacy Notice and data protection guidelines ensuring 100% confidentiality, zero tracking, and safe browsing for Escorts Hub Noida users.', 
     h1: 'Privacy Policy', 
-    h2: '100% Client Confidentiality & Personal Data Protection' 
+    h2: '100% Client Confidentiality & Personal Data Protection',
+    noIndex: true
   },
   { 
     path: 'gallery', 
@@ -846,7 +865,8 @@ const INFO_PAGES = [
     title: 'Refund & Cancellation Policy | Escorts Hub Noida', 
     desc: 'Read the official refund and cancellation policy of Escorts Hub Noida. Because we operate on direct hotel outcall, you have zero risk.', 
     h1: 'Refund & Cancellation Policy', 
-    h2: 'Transparent Right of Refusal at the Door with Full Discretion Guarantee' 
+    h2: 'Transparent Right of Refusal at the Door with Full Discretion Guarantee',
+    noIndex: true
   },
 ];
 
@@ -867,14 +887,16 @@ const MASTER_SEO_ROUTES = [
   },
   {
     path: 'noida',
-    title: 'Noida Escorts Directory | Verified 24/7 COD Hotel Outcalls',
-    desc: 'Explore verified Noida escorts across 18 NCR sectors. Genuine photos, 20-min 5-star hotel delivery, Cash on Delivery payment. Call +91 8218125815.',
-    h1: 'Noida Escorts Directory — Verified 24/7 VIP Outcall Guide',
-    h2: 'Doorstep 24/7 Verified Companion Service Across All 18 Noida Sectors & Expressways',
+    title: 'Redirecting to Escorts in Noida Hub | Escorts Hub Noida',
+    desc: 'Consolidated Noida Escorts Directory covering all 18 NCR sectors, 24/7 luxury hotel outcalls, real portraits, and zero advance COD terms.',
+    h1: 'Consolidated Noida Escorts Directory',
+    h2: 'Redirecting to Primary Escorts in Noida Hub',
     locName: 'Noida',
-    keyword: 'noida escorts, noida escort directory, sector 18 escorts, greater noida outcall',
+    keyword: 'noida escorts, noida escort directory',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
-    isMasterNoidaHub: true
+    isRedirectAlias: true,
+    noIndex: true,
+    canonicalTarget: `${DOMAIN}/escorts-in-noida/`
   },
   {
     path: 'call-girl-in-noida',
@@ -928,7 +950,7 @@ subRoutes.push({
 });
 
 // Individual Blog Posts (Unique Deduplicated Articles)
-BLOG_POSTS.forEach((post) => {
+BLOG_POSTS.forEach((post, postIdx) => {
   subRoutes.push({
     path: `blog/${post.slug}`,
     title: (post.metaTitle || post.title).slice(0, 62).trim(),
@@ -940,6 +962,8 @@ BLOG_POSTS.forEach((post) => {
     isArticle: true,
     articleContent: post.content,
     datePublished: post.date,
+    postObj: post,
+    postIdx,
     keywords: post.keywords ? post.keywords.join(', ') : 'escorts in noida, hotel outcall'
   });
 });
@@ -977,13 +1001,21 @@ subRoutes.forEach((route) => {
   let routeHtml = baseHtml;
 
   // 1. Meta Updates (HTML-attribute escaped)
-  const canonicalUrl = `${DOMAIN}/${route.path ? (route.path.endsWith('/') ? route.path : `${route.path}/`) : ''}`;
+  const canonicalUrl = route.canonicalTarget || `${DOMAIN}/${route.path ? (route.path.endsWith('/') ? route.path : `${route.path}/`) : ''}`;
   const escAttr = (str) => String(str || '').replace(/"/g, '&quot;');
   const safeTitle = escAttr(route.title);
   const safeDesc = escAttr(route.desc);
   routeHtml = routeHtml.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
   routeHtml = routeHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDesc}" />`);
   routeHtml = routeHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+  if (route.noIndex) {
+    routeHtml = routeHtml
+      .replace(/<meta name="robots" content=".*?" \/>/, '<meta name="robots" content="noindex, follow" />')
+      .replace(/<meta name="googlebot" content=".*?" \/>/, '<meta name="googlebot" content="noindex, follow" />');
+    if (route.isRedirectAlias) {
+      routeHtml = routeHtml.replace('</head>', `  <meta http-equiv="refresh" content="0;url=${canonicalUrl}" />\n</head>`);
+    }
+  }
 
   // High-CTR Social Card updates
   routeHtml = routeHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${safeTitle}" />`);
@@ -1021,26 +1053,16 @@ subRoutes.forEach((route) => {
     areaServed,
     breadcrumbs,
     faqs,
-    ratingValue = '4.9',
-    reviewCount = '194',
+    ratingValue,
+    reviewCount,
     reviews,
     offers,
     extraNodes = []
   }) => {
-    const reviewItems = (reviews && reviews.length > 0 ? reviews : [
-      {
-        author: 'Rohan Malhotra',
-        date: '2026-11-21',
-        rating: 5,
-        comment: 'Booked a verified VIP companion to Radisson Blu Sector 18 Noida. Real photo match in 18 minutes flat and strict zero advance COD settlement.'
-      },
-      {
-        author: 'Vikramaditya Singh',
-        date: '2026-11-18',
-        rating: 4.9,
-        comment: 'Smooth corporate outcall near Sector 62 Electronic City. Punctual coordination via WhatsApp with genuine hospitality and complete discretion.'
-      }
-    ]).map((rev) => ({
+    const defaultRevSet = getDeterministicReviewSet(route.path);
+    const effectiveRatingValue = ratingValue || defaultRevSet.ratingValue;
+    const effectiveReviewCount = reviewCount || defaultRevSet.reviewCount;
+    const reviewItems = (reviews && reviews.length > 0 ? reviews : defaultRevSet.reviews).map((rev) => ({
       "@type": "Review",
       "author": { "@type": "Person", "name": rev.author },
       "datePublished": /^\d{4}-\d{2}-\d{2}/.test(rev.date || '') ? rev.date.slice(0, 10) : (!isNaN(Date.parse(rev.date)) ? new Date(rev.date).toISOString().slice(0, 10) : '2026-11-20'),
@@ -1076,6 +1098,22 @@ subRoutes.forEach((route) => {
         "email": "contact@wenoidaescorts.com",
         "currenciesAccepted": "INR",
         "paymentAccepted": "Cash, UPI",
+        "foundingDate": "2023-06-15",
+        "publishingPrinciples": `${DOMAIN}/safety-guide/#editorial-policy`,
+        "correctionsPolicy": `${DOMAIN}/safety-guide/`,
+        "knowsAbout": [
+          "Noida VIP Companion Verification",
+          "5-Star Hotel Outcall Etiquette Noida",
+          "Anti-Scam Cash on Delivery Guidelines",
+          "Sector 18 Noida Hospitality Logistics"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": `+91${PHONE_CLEAN.replace(/^91/, '')}`,
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        },
         "description": "Verified 24/7 independent escorts, VIP models, and discreet 5-star hotel outcall companion directory in Noida & NCR with Cash on Delivery.",
         "address": {
           "@type": "PostalAddress",
@@ -1095,8 +1133,8 @@ subRoutes.forEach((route) => {
         },
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": String(ratingValue),
-          "reviewCount": String(reviewCount),
+          "ratingValue": String(effectiveRatingValue),
+          "reviewCount": String(effectiveReviewCount),
           "bestRating": "5",
           "worstRating": "1"
         },
@@ -1113,8 +1151,8 @@ subRoutes.forEach((route) => {
         "areaServed": areaList.map((name) => ({ "@type": "Place", "name": name })),
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": String(ratingValue),
-          "reviewCount": String(reviewCount),
+          "ratingValue": String(effectiveRatingValue),
+          "reviewCount": String(effectiveReviewCount),
           "bestRating": "5",
           "worstRating": "1"
         },
@@ -1164,6 +1202,16 @@ subRoutes.forEach((route) => {
 
   let routeFaqs = [];
   let schemaTags = '';
+  const locPkg = route.isLocalityPage
+    ? buildCategoryLocalityPackage({
+        cat: route.catObj,
+        loc: route.locObj,
+        isDedicatedArea: !!route.isDedicatedAreaPage,
+        allCategories: CATEGORIES,
+        localAds: CLASSIFIED_ADS.filter((a) => a.localitySlug === route.locObj.slug),
+        fallbackAds: CLASSIFIED_ADS
+      })
+    : null;
 
   if (route.isHome) {
     routeFaqs = [
@@ -1217,8 +1265,10 @@ subRoutes.forEach((route) => {
         "dateModified": CURRENT_DATE_ISO,
         "author": {
           "@type": "Person",
+          "@id": `${DOMAIN}/about/#editorial-reviewer`,
           "name": "Noida Hospitality & Nightlife Reviewer",
           "jobTitle": "Senior Hospitality & Nightlife Reviewer",
+          "worksFor": { "@id": `${DOMAIN}/#business` },
           "url": `${DOMAIN}/about/`
         },
         "publisher": {
@@ -1284,12 +1334,7 @@ subRoutes.forEach((route) => {
       }]
     });
   } else if (route.isLocalityPage) {
-    routeFaqs = [
-      { q: `How to book verified ${route.catName || 'companions'} in ${route.locObj.name}?`, a: `Browse verified profiles with genuine photographs on ${BRAND} and connect directly via WhatsApp (${PHONE}) for instant confirmation with Cash on Delivery.` },
-      { q: `Is 5-star hotel outcall service available in ${route.locObj.name}?`, a: `Yes, verified independent models and VIP companions provide 24/7 outcall visits to luxury hotels such as ${route.locObj.hotels[0].name} and ${route.locObj.hotels[1].name} across ${route.locObj.name}.` },
-      { q: `What is the arrival time for outcalls in ${route.locObj.name}?`, a: `Because companions are stationed locally in Noida, typical outcall travel time is approximately 15 to 25 minutes after dispatch.` },
-      { q: `Are the profile pictures on ${BRAND} 100% real?`, a: `Yes, all advertised independent models undergo strict phone identity and genuine photo verification before listing on our directory.` }
-    ];
+    routeFaqs = locPkg.faqs;
     schemaTags = buildUnifiedSchemaGraph({
       pageName: route.h1,
       pageDesc: route.desc,
@@ -1306,9 +1351,7 @@ subRoutes.forEach((route) => {
         { name: route.catName, item: `${DOMAIN}/${route.catObj.slug}/` },
         { name: route.locObj.name, item: canonicalUrl }
       ],
-      faqs: routeFaqs,
-      ratingValue: '4.9',
-      reviewCount: '128'
+      faqs: routeFaqs
     });
   } else if (route.isProfile) {
     const ad = route.adObj;
@@ -1341,7 +1384,12 @@ subRoutes.forEach((route) => {
       ]
     });
   } else {
-    routeFaqs = [
+    routeFaqs = route.path === 'faq' ? [
+      { q: 'How do I confirm a real-photo verified outcall without paying advance?', a: `Browse verified profiles on ${BRAND}, confirm hotel details via WhatsApp (${PHONE}), greet your companion at the door first, and pay cash inside your suite.` },
+      { q: 'Which luxury Noida hotels routinely permit adult guest entry?', a: 'Radisson Blu Sector 18, Crowne Plaza Greater Noida, Jaypee Greens Wish Town, Park Ascent Sector 62, and Sandal Suites Expressway smoothly allow registered adult visitors carrying Govt ID.' },
+      { q: 'What are standard hourly and full-night COD rates in Noida?', a: 'Independent and college models begin around ₹3,000–₹6,000 hourly; air hostess VIPs range ₹7,000–₹9,000 hourly; international models run ₹10,000–₹14,000 hourly.' },
+      { q: 'How quickly can companions arrive across Sector 18, 62 & Expressway?', a: 'Locally positioned bases ensure 15–20 minute dispatch in Sector 18 and 20–30 minutes along Sector 62, Expressway Sector 137, and Greater Noida.' }
+    ] : [
       { q: `How do I book verified escorts in ${route.locName || 'Noida'}?`, a: `Browse authentic profile cards with verified pictures, select your preferred companion, and click the direct WhatsApp button (${PHONE}) for instant, discreet confirmation with complete privacy.` },
       { q: `Is outcall available near ${route.landmark || 'Noida'}?`, a: `Yes, all models offer doorstep outcall services to 5-star hotels, private suites, and villas across ${route.locName || 'Noida'} with complete confidentiality.` }
     ];
@@ -1370,6 +1418,18 @@ subRoutes.forEach((route) => {
   let preRenderedBody = '';
 
   if (route.isArticle) {
+    const relatedSlugs = route.postObj?.relatedPosts || [];
+    const relCards = relatedSlugs
+      .map((s) => BLOG_POSTS.find((p) => p.slug === s))
+      .filter(Boolean);
+    let offset = 1;
+    while (relCards.length < 3 && offset < BLOG_POSTS.length) {
+      const candidate = BLOG_POSTS[(route.postIdx + offset) % BLOG_POSTS.length];
+      if (candidate && candidate.slug !== route.postObj?.slug && !relCards.some((r) => r.slug === candidate.slug)) {
+        relCards.push(candidate);
+      }
+      offset++;
+    }
     preRenderedBody = `
       <div id="root">
         <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
@@ -1382,7 +1442,7 @@ subRoutes.forEach((route) => {
             <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">${route.catName}</div>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">${route.h1}</h1>
             <p class="text-sm md:text-base text-slate-600 font-medium italic mb-2">${route.h2}</p>
-            <div class="text-xs text-slate-500">Published by <strong>${BRAND}</strong> | Last Updated: <strong>November 15, 2026</strong> | 24/7 Helpline: <strong>${PHONE}</strong></div>
+            <div class="text-xs text-slate-500">Published by <strong>${BRAND}</strong> | Last Updated: <strong>${route.datePublished || CURRENT_DATE_DISPLAY}</strong> | 24/7 Helpline: <strong>${PHONE}</strong></div>
           </header>
 
           <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -1419,12 +1479,19 @@ subRoutes.forEach((route) => {
           </section>
 
           <section class="max-w-4xl mx-auto mt-8">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Explore More Guides &amp; Sectors</h3>
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Related Noida Guides &amp; Verified Directories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              ${relCards.map((rel) => `
+              <a href="/blog/${rel.slug}/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block">
+                <span class="text-[10px] font-bold uppercase text-rose-700">${rel.category}</span>
+                <h3 class="text-xs font-bold text-slate-900 mt-1 line-clamp-2">${rel.title}</h3>
+              </a>`).join('')}
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <a href="/blog/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block text-xs font-semibold text-amber-800">
                 ← View All Noida Editorial Guides &amp; Scam Advisories
               </a>
-              <a href="/call-girls" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block text-xs font-semibold text-amber-800">
+              <a href="/call-girls/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block text-xs font-semibold text-amber-800">
                 Browse Verified Call Girls in Noida →
               </a>
             </div>
@@ -1445,14 +1512,13 @@ subRoutes.forEach((route) => {
             <h2 class="text-base md:text-lg text-slate-600 font-medium">${route.h2}</h2>
           </header>
 
-          <section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             ${BLOG_POSTS.map(b => `
-              <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
-                <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider">${b.category}</span>
-                <h3 class="font-bold text-slate-900 text-base mt-2 mb-2 leading-snug">
+              <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">${b.category}</span>
+                <h3 class="font-bold text-slate-900 text-sm mt-1.5 mb-2 leading-snug">
                   <a href="/blog/${b.slug}/" class="hover:text-amber-700">${b.title}</a>
                 </h3>
-                <p class="text-xs text-slate-600 line-clamp-3 mb-4">${b.excerpt}</p>
                 <a href="/blog/${b.slug}/" class="text-xs font-bold text-amber-700 hover:underline">Read Guide →</a>
               </div>
             `).join('')}
@@ -1472,6 +1538,13 @@ subRoutes.forEach((route) => {
         </main>
       </div>
     `;
+  } else if (route.isCategoryHub) {
+    preRenderedBody = buildCategoryHubHtml({
+      route,
+      localities: LOCALITIES,
+      ads: CLASSIFIED_ADS,
+      routeFaqs
+    });
   } else if (route.isLocalityPage) {
     preRenderedBody = `
       <div id="root">
@@ -1479,17 +1552,17 @@ subRoutes.forEach((route) => {
           <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6">
             <nav class="text-xs text-amber-700 mb-4 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
-              ${route.isDedicatedAreaPage ? `<a href="/noida-areas" class="hover:underline">Areas</a>` : `<a href="/${route.catObj.slug}" class="hover:underline">${route.catName}</a>`} &gt; 
+              ${route.isDedicatedAreaPage ? `<a href="/noida-areas/" class="hover:underline">Areas</a>` : `<a href="/${route.catObj.slug}/" class="hover:underline">${route.catName}</a>`} &gt; 
               <span class="text-slate-900 font-bold">${route.locObj.name}</span>
             </nav>
             <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Verified 24/7 Hotel Outcall</div>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
             <p class="text-sm md:text-base text-slate-600 font-medium">${route.h2}</p>
-            <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>November 15, 2026</strong> | Central Dispatch: <strong>${PHONE}</strong> | Verified 24/7 Dispatch</div>
+            <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>${CURRENT_DATE_DISPLAY}</strong> | Central Dispatch: <strong>${PHONE}</strong> | Verified 24/7 Dispatch</div>
           </header>
 
           <div class="max-w-5xl mx-auto">
-            ${buildLocalityHtml(route.catObj, route.locObj)}
+            ${locPkg.bodyHtml}
           </div>
 
           <section class="max-w-5xl mx-auto mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
@@ -1779,7 +1852,7 @@ subRoutes.forEach((route) => {
             <h3 class="text-lg font-black text-slate-900 mb-4">Browse All 18 Prime Noida &amp; NCR Sectors</h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs text-center font-bold">
               ${LOCALITIES.map(l => `
-                <a href="/call-girls/${l.slug}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-slate-900 hover:text-amber-700 block truncate">
+                <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-slate-900 hover:text-amber-700 block truncate">
                   ${l.name}
                 </a>
               `).join('')}
@@ -1871,149 +1944,23 @@ subRoutes.forEach((route) => {
           <!-- Featured Verified Companions (WebP Images + Exact Locality Alt Tags) -->
           ${buildFeaturedHomeGirlsStripHtml()}
 
-          <!-- Complete Noida Sectors Index (All 18 Localities Linked) -->
-          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">All 18 Noida Sectors &amp; Hyperlocal Outcall Hubs</h2>
-            <p class="text-sm text-slate-600 mb-6">Direct access to every dedicated sector guide, luxury hotel outcall hub, and verified companion directory in Noida:</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              ${LOCALITIES.map(loc => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300">
-                  <h3 class="font-bold text-slate-900 text-sm mb-1">
-                    <a href="/area/${loc.slug}/" class="hover:text-rose-600 text-rose-700">Escorts in ${loc.name} →</a>
-                  </h3>
-                  <p class="text-xs text-slate-500 mb-2">Stationed near ${loc.landmarks.join(', ')} • 15-20 min arrival</p>
-                  <div class="flex gap-2 text-[11px] text-slate-600">
-                    <a href="/call-girls/${loc.slug}/" class="hover:underline">Call Girls</a> | 
-                    <a href="/russian-escorts/${loc.slug}/" class="hover:underline">Russian</a> | 
-                    <a href="/area/${loc.slug}/" class="hover:underline">Hotel Guide</a>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- Companion Categories Hub -->
-          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">Companion Service Categories in Noida</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-              ${CATEGORIES.map(cat => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <h3 class="font-bold text-slate-900 text-sm mb-1">
-                    <a href="/${cat.slug}/" class="hover:text-rose-600 text-rose-700">${cat.name} in Noida →</a>
-                  </h3>
-                  <p class="text-xs text-slate-600">${cat.desc.slice(0, 80)}...</p>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- Category x Sector Matrix Links -->
-          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">Hyperlocal Category &times; Sector Semantic Directory</h2>
-            <div class="space-y-6">
-              ${CATEGORIES.slice(0, 3).map(cat => `
-                <div>
-                  <h3 class="font-bold text-xs uppercase tracking-wider text-rose-700 mb-2">${cat.name} Across All Sectors</h3>
-                  <div class="flex flex-wrap gap-2 text-xs">
-                    ${LOCALITIES.map(loc => `
-                      <a href="/${cat.slug}/${loc.slug}/" class="px-2.5 py-1 bg-slate-100 rounded-md hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200">
-                        ${cat.name} ${loc.name.replace(' Noida', '')}
-                      </a>
-                    `).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- Institutional Guides & Safety Links -->
-          <section class="max-w-7xl mx-auto my-8 bg-slate-900 text-white rounded-2xl p-6 md:p-8">
-            <h2 class="text-xl font-black mb-4">Essential Noida Guides, Safety Protocols &amp; Pricing</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold">
-              <a href="/noida-escorts/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">Noida Rate List (2026) →</a>
-              <a href="/safety-guide/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">Safety &amp; Anti-Scam Guide →</a>
-              <a href="/noida-areas/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">All 18 Localities Index →</a>
-              <a href="/booking/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">24/7 Outcall Booking →</a>
-              <a href="/gallery/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">Verified Photo Gallery →</a>
-              <a href="/faq/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">Frequently Asked Questions →</a>
-              <a href="/about/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">About Escorts Hub →</a>
-              <a href="/contact/" class="p-3 bg-slate-800 rounded-xl hover:bg-rose-600 block">24/7 Helpline &amp; Desk →</a>
-            </div>
-          </section>
-
-          <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
-            <div class="space-y-3">
-              ${routeFaqs.map(faq => `
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                <h3 class="font-bold text-slate-900 text-sm mb-1">${faq.q || faq.question}</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
-              </div>
-              `).join('')}
-            </div>
-          </section>
+          ${buildMasterHubHtml({ variant: route.path, categories: CATEGORIES, localities: LOCALITIES, ads: CLASSIFIED_ADS, routeFaqs })}
         </main>
       </div>
     `;
   } else {
-    preRenderedBody = `
-      <div id="root">
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-amber-700 mb-4 font-semibold">
-              <a href="/" class="hover:underline">Home</a> &gt; 
-              <span class="text-slate-900 font-bold">${route.h1}</span>
-            </nav>
-            <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
-            <h2 class="text-base md:text-lg text-slate-600 font-medium">${route.h2}</h2>
-            <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>November 15, 2026</strong> | Dispatch Helpline: <strong>${PHONE}</strong></div>
-          </header>
-
-          <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h3 class="text-lg font-bold text-slate-900 mb-3">${route.h1}</h3>
-            <p class="text-slate-700 leading-relaxed mb-4">
-              Welcome to <strong>${BRAND}</strong>, Noida &amp; NCR's premier verified classified directory. If you are searching for high-class, independent, and verified <em>${route.keyword || 'companion services'}</em> in <strong>${route.locName || 'Noida'}</strong> (near ${route.landmark || 'central Noida landmarks'}), you have arrived at the authentic source.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6 text-sm">
-              <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                <div class="text-emerald-700 font-bold text-sm mb-1">✓ 100% Genuine Photos</div>
-                <p class="text-slate-600 text-xs">Strict authentication ensuring no fake models or duplicate placeholders.</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                <div class="text-amber-700 font-bold text-sm mb-1">✓ 24/7 Hotel Outcall</div>
-                <p class="text-slate-600 text-xs">Discreet companion visits to Radisson Blu, Crowne Plaza, Jaypee Greens, and luxury hotels.</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                <div class="text-emerald-700 font-bold text-sm mb-1">✓ 100% Discretion & Privacy</div>
-                <p class="text-slate-600 text-xs">Enjoy direct doorstep companion visits with full privacy and professional discretion.</p>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between flex-wrap gap-4">
-              <span class="text-xs text-slate-600">Direct WhatsApp Booking: <strong class="text-slate-900">${PHONE}</strong></span>
-              <a href="https://wa.me/${PHONE_CLEAN}" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm">
-                Book on WhatsApp →
-              </a>
-            </div>
-          </section>
-
-          <section class="max-w-7xl mx-auto my-8">
-            <h3 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
-            <div class="space-y-3">
-              ${routeFaqs.map(faq => `
-              <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                <h4 class="font-bold text-slate-900 text-sm mb-1">${faq.q || faq.question}</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">${faq.a || faq.answer}</p>
-              </div>
-              `).join('')}
-            </div>
-          </section>
-        </main>
-      </div>
-    `;
+    preRenderedBody = buildRichInfoOrGuideHtml({
+      route,
+      localities: LOCALITIES,
+      ads: CLASSIFIED_ADS,
+      routeFaqs,
+      currentDateDisplay: CURRENT_DATE_DISPLAY
+    });
   }
 
-  if (!route.isMasterNoidaHub) {
-    preRenderedBody = preRenderedBody.replace('</main>', `${buildFeaturedHomeGirlsStripHtml()}\n        </main>`);
+  if (!route.isRedirectAlias) {
+    const featuredBlock = route.isMasterNoidaHub ? '' : `${buildFeaturedHomeGirlsStripHtml()}\n`;
+    preRenderedBody = preRenderedBody.replace('</main>', `${featuredBlock}${buildStaticFooterHtml()}\n        </main>`);
   }
 
   routeHtml = routeHtml.replace(/<div id="root">[\s\S]*?<\/body>/, `${preRenderedBody.trim()}\n  </body>`);

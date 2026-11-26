@@ -449,7 +449,7 @@ export const Home: React.FC = () => {
             {PORTAL_CATEGORIES.map((cat) => (
               <Link
                 key={cat.id}
-                to={`/${cat.slug}`}
+                to={`/${cat.slug}/`}
                 className="group p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-500 hover:bg-amber-50/20 hover:shadow-md transition-all duration-200 flex flex-col justify-between active:scale-95"
               >
                 <div>
@@ -494,7 +494,7 @@ export const Home: React.FC = () => {
             {NOIDA_LOCALITIES.map((loc) => (
               <Link
                 key={loc.id}
-                to={`/call-girls/${loc.slug}`}
+                to={`/call-girls/${loc.slug}/`}
                 className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all text-center group flex flex-col justify-between active:scale-95 active:bg-amber-100/50 cursor-pointer select-none"
               >
                 <div>
@@ -525,7 +525,7 @@ export const Home: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/escorts-in-noida"
+              to="/escorts-in-noida/"
               className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:scale-105 active:scale-95"
             >
               <span>Explore Noida Hub</span>
@@ -535,7 +535,7 @@ export const Home: React.FC = () => {
 
           <div className="text-center mt-6">
             <Link
-              to="/noida-areas"
+              to="/noida-areas/"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 underline underline-offset-4"
             >
               <Navigation size={13} /> View Comprehensive Noida & NCR Sector Index with Metro Stations
@@ -608,7 +608,7 @@ export const Home: React.FC = () => {
                 Noida, one of India's fastest-growing planned industrial and commercial hubs in the National Capital Region (NCR), is home to world-class corporate parks, multinational tech headquarters, and premier luxury hospitality destinations. Whether you are an executive visiting the multinational IT corridors of Sector 62 and Advant Navis on the Expressway, attending an international symposium at the India Expo Mart in Greater Noida, or enjoying a leisurely stay near DLF Mall of India and Sector 18, Escorts Hub Noida offers the most discreet, reliable, and verified adult companionship directory in the region.
               </p>
               <p>
-                Our directory features strictly verified independent escorts, high-profile college companions, air hostess models, and elite corporate call girls available for 24/7 doorstep hotel outcall appointments. Operating with a verified-photo standard, we prioritize client security, personal confidentiality, and transparent real-photo authenticity above all else. For step-by-step reservation procedures and VIP companion booking protocols, review our official <Link to="/escorts-in-noida" className="text-amber-700 font-bold hover:underline">Escorts in Noida Master Authority Hub</Link> and <Link to="/noida-escorts" className="text-amber-700 font-bold hover:underline">Price List &amp; Booking Guide</Link>.
+                Our directory features strictly verified independent escorts, high-profile college companions, air hostess models, and elite corporate call girls available for 24/7 doorstep hotel outcall appointments. Operating with a verified-photo standard, we prioritize client security, personal confidentiality, and transparent real-photo authenticity above all else. For step-by-step reservation procedures and VIP companion booking protocols, review our official <Link to="/escorts-in-noida/" className="text-amber-700 font-bold hover:underline">Escorts in Noida Master Authority Hub</Link> and <Link to="/noida-escorts/" className="text-amber-700 font-bold hover:underline">Price List &amp; Booking Guide</Link>.
               </p>
             </div>
 

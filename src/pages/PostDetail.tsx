@@ -191,9 +191,9 @@ const PostDetail: React.FC = () => {
                   Specialist in Gautam Buddha Nagar luxury hotel standards, visitor policies across Sector 18 and Greater Noida Expressway, discreet hospitality protocols, and verified adult companionship safety.
                 </p>
                 <div className="pt-1 text-[11px] text-slate-500 flex items-center justify-center sm:justify-start gap-3">
-                  <span>Last verified &amp; updated: November 14, 2026</span>
+                  <span>Last verified &amp; updated: November 25, 2026</span>
                   <span>•</span>
-                  <Link to="/safety-guide#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
+                  <Link to="/safety-guide/#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
                 </div>
               </div>
             </div>
@@ -237,7 +237,7 @@ const PostDetail: React.FC = () => {
               {getRelatedPosts().map(related => (
                 <Link 
                   key={related.id} 
-                  to={`/blog/${related.slug}`}
+                  to={`/blog/${related.slug}/`}
                   className="group block bg-white border border-slate-200 rounded-2xl p-5 hover:border-rose-400 transition-all shadow-sm"
                 >
                   <span className="text-[10px] font-black tracking-widest text-rose-900 bg-rose-50 border border-rose-300 px-2 py-0.5 rounded-full uppercase mb-2 inline-block">
