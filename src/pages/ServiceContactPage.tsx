@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, MessageSquare, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
+import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const CONTACT_FAQS = [
@@ -61,28 +62,34 @@ Message: ${formData.message}`;
       />
 
       {/* Hero */}
-      <div className="pt-6 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
+      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
         <div className="max-w-4xl mx-auto">
-          <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
+          <nav className="flex items-center gap-2 text-xs text-slate-500 mb-3 font-medium">
             <Link to="/" className="hover:text-amber-600 transition-colors">Home</Link>
             <ChevronRight size={13} />
             <span className="text-amber-600 font-bold">Contact</span>
           </nav>
           <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
-              <Sparkles size={14} className="text-rose-600" /> 24/7 VIP Support
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2 shadow-sm">
+              <Sparkles size={13} className="text-rose-600" /> 24/7 VIP Support
             </span>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
               Contact <span className="text-rose-600">{BRAND.name}</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              We are here to assist with verified profile bookings, hotel outcalls, and companion coordination 24 hours a day, 7 days a week.
+              24/7 verified companion bookings, hotel outcalls, and live real-photo confirmation in Noida &amp; NCR.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 py-12 max-w-6xl">
+      <FeaturedHomeCompanions
+        placement="top"
+        title="Active Verified Girls Ready for Instant Booking"
+        subtitle="Choose a companion below or send your inquiry through our 24/7 concierge desk."
+      />
+
+      <div className="container mx-auto px-3 sm:px-6 py-6 sm:py-10 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           
           {/* Contact Info */}

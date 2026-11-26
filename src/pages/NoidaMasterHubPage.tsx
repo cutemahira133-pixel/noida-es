@@ -24,6 +24,7 @@ import SEO from '@/components/common/SEO';
 import { AdCard } from '@/components/common/AdCard';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
+import { getCategoryVisual, getRouteVisual, getSectorVisual } from '@/config/routeVisuals';
 import { 
   NOIDA_LOCALITIES, 
   PORTAL_CATEGORIES, 
@@ -247,91 +248,91 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
         keywords={pageConfig.keywords}
       />
 
-      {/* ── 1. Hero Section: High-Converting Authority Header ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-800">
+      {/* ── 1. Hero Section: Mobile-First Compact Authority Header ── */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-4 pb-6 md:pt-12 md:pb-14 border-b border-slate-800">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-rose-900/25 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
           
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-400">
+          <nav aria-label="Breadcrumb" className="mb-3 sm:mb-5 flex items-center gap-2 text-xs text-slate-400">
             <Link to="/" className="hover:text-rose-400 transition-colors">Home</Link>
             <ChevronRight size={12} className="text-slate-600" />
             <span className="text-rose-400 font-medium">{pageConfig.breadcrumbName}</span>
           </nav>
 
           {/* Badges Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
-              <Sparkles size={13} className="text-rose-400" />
-              #1 Verified Noida Companion Network
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 mb-3 sm:mb-5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              <Sparkles size={12} className="text-rose-400" />
+              #1 Verified Noida Network
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              <CheckCircle2 size={13} className="text-emerald-400" />
-              100% Real Photo Verified
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <CheckCircle2 size={12} className="text-emerald-400" />
+              100% Real Photos
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <ShieldCheck size={13} className="text-amber-400" />
-              Zero Advance • Cash on Delivery (COD)
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <ShieldCheck size={12} className="text-amber-400" />
+              ₹0 Advance • COD
             </span>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
             <div className="lg:col-span-8">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12] mb-6">
-                {pageConfig.h1Top} <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-300 to-amber-200">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-3 sm:mb-4">
+                {pageConfig.h1Top}{' '}
+                <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-rose-300 to-amber-200">
                   {pageConfig.h1Sub}
                 </span>
               </h1>
 
-              <p className="hero-subtitle text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-8">
+              <p className="hero-subtitle text-xs sm:text-base text-slate-300 leading-relaxed max-w-3xl mb-4 sm:mb-6">
                 {pageConfig.subtitle}
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-8">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6">
                 <a
                   href={whatsappBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/30 transition-all transform hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-600/30 transition-all"
                 >
-                  <MessageCircle size={18} />
-                  Book on WhatsApp (Instant Response)
+                  <MessageCircle size={16} />
+                  <span>WhatsApp VIP</span>
                 </a>
 
                 <a
                   href={CONTACT.phoneHref}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-600/30 transition-all transform hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-rose-600/30 transition-all"
                 >
-                  <Phone size={18} />
-                  Call Helpline: {CONTACT.phoneDisplay}
+                  <Phone size={16} />
+                  <span>Call Now</span>
                 </a>
               </div>
 
               {/* Quick Trust Highlights */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-800/80 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Clock size={16} className="text-rose-400 shrink-0" />
-                  <span><strong>20-30 Mins</strong> Hotel Arrival</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-3.5 sm:pt-5 border-t border-slate-800/80 text-[11px] sm:text-xs text-slate-300">
+                <div className="flex items-center gap-1.5">
+                  <Clock size={14} className="text-rose-400 shrink-0" />
+                  <span><strong>20-30 Min</strong> Outcall</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
-                  <span><strong>₹0 Advance</strong> Pay on Meeting</span>
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+                  <span><strong>₹0 Advance</strong> COD</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Star size={16} className="text-amber-400 shrink-0" />
-                  <span><strong>4.9/5 Rating</strong> (218+ Reviews)</span>
+                <div className="flex items-center gap-1.5">
+                  <Star size={14} className="text-amber-400 shrink-0" />
+                  <span><strong>4.9/5</strong> Verified</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <MapPin size={16} className="text-indigo-400 shrink-0" />
-                  <span><strong>18 Sectors</strong> Full Coverage</span>
+                <div className="flex items-center gap-1.5">
+                  <MapPin size={14} className="text-indigo-400 shrink-0" />
+                  <span><strong>18 Sectors</strong> NCR</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Outcall Request Box */}
-            <div className="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+            <div className="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-sm">
               <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
                 <div>
                   <h3 className="font-bold text-white text-base">Instant Outcall Dispatch</h3>
@@ -382,8 +383,39 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
         </div>
       </section>
 
+      {/* ── 1B. Starting Verified Girls Photo Gallery (Visible Above Fold on Mobile) ── */}
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-4 sm:py-8">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-3.5 sm:p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full mb-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Verified Profiles Today
+              </span>
+              <h2 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
+                Real-Photo {pageConfig.h1Top} Ready for Outcall
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('profiles')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-bold text-xs transition-colors cursor-pointer"
+            >
+              <span>See All 100 Profiles</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+            {INITIAL_CLASSIFIED_ADS.slice(0, 6).map((ad, idx) => (
+              <AdCard key={ad.id} ad={ad} featured={idx < 2} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── 2. Master Link Navigation Hub (The Core Requirement) ── */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 md:py-12">
         
         {/* Navigation Tabs */}
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -466,36 +498,51 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
 
         {/* ── TAB CONTENT 1: All 18 Noida Sectors Links ── */}
         {activeTab === 'sectors' && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {filteredLocalities.map((loc) => {
               const areaDetail = NOIDA_AREAS_DATA[loc.slug];
               const hotelCount = areaDetail?.hotels.length || 2;
+              const sectorVisual = getSectorVisual(loc.slug);
               return (
                 <div 
                   key={loc.slug}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-rose-300 transition-all flex flex-col justify-between group"
+                  className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-rose-300 transition-all flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
-                        {areaDetail?.zone || 'Noida NCR'}
-                      </span>
-                      <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                        <Clock size={12} /> {areaDetail?.eta || '15-20 mins'}
-                      </span>
+                    <div className="flex items-start gap-3 mb-3">
+                      <Link to={`/area/${loc.slug}/`} className="shrink-0">
+                        <img
+                          src={sectorVisual.image}
+                          alt={sectorVisual.alt}
+                          width={64}
+                          height={84}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-14 h-18 rounded-xl object-cover object-top border border-rose-200 shadow-2xs"
+                        />
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1 mb-1.5 flex-wrap">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
+                            {areaDetail?.zone || 'Noida NCR'}
+                          </span>
+                          <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+                            <Clock size={11} /> {areaDetail?.eta || '15-20 mins'}
+                          </span>
+                        </div>
+                        <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-rose-600 transition-colors leading-snug">
+                          <Link to={`/area/${loc.slug}/`} className="hover:underline">
+                            Escorts in {loc.name}
+                          </Link>
+                        </h3>
+                      </div>
                     </div>
 
-                    <h3 className="text-lg font-black text-slate-900 group-hover:text-rose-600 transition-colors mb-2">
-                      <Link to={`/area/${loc.slug}/`} className="hover:underline">
-                        Escorts in {loc.name}
-                      </Link>
-                    </h3>
-
-                    <p className="text-xs text-slate-500 mb-4 line-clamp-2">
+                    <p className="text-xs text-slate-500 mb-3 line-clamp-2 leading-relaxed">
                       {areaDetail?.overview[0] || `Verified escort services, 5-star hotel outcalls, and independent call girls near ${loc.landmark}.`}
                     </p>
 
-                    <div className="space-y-1.5 text-xs text-slate-600 mb-4 pb-4 border-b border-slate-100">
+                    <div className="space-y-1 text-xs text-slate-600 mb-3 pb-3 border-b border-slate-100">
                       <div className="flex items-center gap-2">
                         <MapPin size={13} className="text-rose-500 shrink-0" />
                         <span className="truncate">Near {loc.landmark}</span>
@@ -507,18 +554,20 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
                     </div>
                   </div>
 
-                  <div className="pt-2 flex items-center justify-between">
+                  <div className="pt-1 flex items-center justify-between gap-2">
                     <Link
                       to={`/area/${loc.slug}/`}
-                      className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                      className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1.5 min-h-[36px]"
                     >
-                      View {loc.name} Hub <ArrowRight size={13} />
+                      <img src={sectorVisual.image} alt={`${loc.name} models`} width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
+                      <span>{loc.name} Hub →</span>
                     </Link>
                     <Link
                       to={`/call-girls/${loc.slug}/`}
-                      className="text-xs font-medium text-slate-400 hover:text-slate-600"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-50 text-xs font-semibold text-slate-700 hover:text-rose-700 min-h-[36px]"
                     >
-                      Profiles →
+                      <img src={sectorVisual.image} alt={`${loc.name} profiles`} width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+                      <span>Profiles →</span>
                     </Link>
                   </div>
                 </div>
@@ -529,56 +578,81 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
 
         {/* ── TAB CONTENT 2: All Companion Categories Links ── */}
         {activeTab === 'categories' && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PORTAL_CATEGORIES.map((cat) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {PORTAL_CATEGORIES.map((cat) => {
+              const catVisual = getCategoryVisual(cat.slug);
+              return (
               <div 
                 key={cat.id}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-rose-300 transition-all flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs hover:shadow-md hover:border-rose-300 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-                    <Sparkles size={24} />
-                  </div>
-                  <h3 className="text-xl font-black text-slate-900 mb-2">
-                    <Link to={`/${cat.slug}/`} className="hover:text-rose-600 transition-colors">
-                      {cat.name} in Noida
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <Link to={`/${cat.slug}/`} className="shrink-0">
+                      <img
+                        src={catVisual.image}
+                        alt={catVisual.alt}
+                        width={64}
+                        height={80}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-14 h-18 rounded-xl object-cover object-top border border-rose-200 shadow-2xs"
+                      />
                     </Link>
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full mb-1">
+                        <Sparkles size={10} /> Verified Silo
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-black text-slate-900">
+                        <Link to={`/${cat.slug}/`} className="hover:text-rose-600 transition-colors">
+                          {cat.name} in Noida
+                        </Link>
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     {cat.description}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-slate-100">
+                <div className="space-y-3 pt-3 border-t border-slate-100">
                   <Link
                     to={`/${cat.slug}/`}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-bold text-xs text-center block transition-colors"
+                    className="w-full py-2.5 px-4 min-h-[42px] rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                   >
-                    Explore All {cat.name} →
+                    <img src={catVisual.image} alt={cat.name} width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+                    <span>Explore All {cat.name} →</span>
                   </Link>
-                  <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
-                    <Link to={`/${cat.slug}/sector-18/`} className="hover:text-rose-600">Sector 18</Link> •
-                    <Link to={`/${cat.slug}/sector-62/`} className="hover:text-rose-600">Sector 62</Link> •
-                    <Link to={`/${cat.slug}/sector-137/`} className="hover:text-rose-600">Expressway</Link> •
-                    <Link to={`/${cat.slug}/pari-chowk/`} className="hover:text-rose-600">Pari Chowk</Link>
+                  <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700">
+                    {['sector-18', 'sector-62', 'sector-137', 'pari-chowk'].map((secSlug) => {
+                      const secVis = getSectorVisual(secSlug);
+                      const label = secSlug === 'sector-137' ? 'Expressway' : secSlug.replace('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+                      return (
+                        <Link key={secSlug} to={`/${cat.slug}/${secSlug}/`} className="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 hover:text-rose-600 font-medium">
+                          <img src={secVis.image} alt={label} width={18} height={18} loading="lazy" decoding="async" className="w-4 h-4 rounded-full object-cover object-top shrink-0" />
+                          <span className="truncate">{label}</span>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
         {/* ── TAB CONTENT 3: Category × Sector Matrix (90 Hyperlocal URLs) ── */}
         {activeTab === 'matrix' && (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-            <h3 className="text-lg font-black text-slate-900 mb-2">Complete Category × Locality Semantic Link Matrix</h3>
-            <p className="text-xs text-slate-500 mb-6">Direct indexed links to all programmatic hyperlocal landing pages across Noida.</p>
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-xs">
+            <h3 className="text-base sm:text-lg font-black text-slate-900 mb-1">Complete Category × Locality Semantic Link Matrix</h3>
+            <p className="text-xs text-slate-500 mb-5">Direct indexed links with verified sector thumbnails across Noida.</p>
 
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               {PORTAL_CATEGORIES.slice(0, 4).map((cat) => (
-                <div key={cat.id} className="pb-6 border-b border-slate-100 last:border-b-0">
-                  <h4 className="font-bold text-sm text-rose-600 mb-3 flex items-center gap-2">
-                    <Sparkles size={14} />
+                <div key={cat.id} className="pb-5 border-b border-slate-100 last:border-b-0">
+                  <h4 className="font-bold text-xs sm:text-sm text-rose-600 mb-3 flex items-center gap-2">
+                    <img src={getCategoryVisual(cat.slug).image} alt={cat.name} width={22} height={22} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
                     {cat.name} Across All 18 Noida Sectors
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
@@ -586,10 +660,11 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
                       <Link
                         key={`${cat.slug}-${loc.slug}`}
                         to={`/${cat.slug}/${loc.slug}/`}
-                        className="p-2 rounded-lg bg-slate-50 hover:bg-rose-50 hover:text-rose-600 border border-slate-100 hover:border-rose-200 text-slate-700 font-medium transition-all truncate"
+                        className="p-2 rounded-lg bg-slate-50 hover:bg-rose-50 hover:text-rose-600 border border-slate-100 hover:border-rose-200 text-slate-700 font-medium transition-all flex items-center gap-1.5 min-h-[38px]"
                         title={`${cat.name} in ${loc.name}`}
                       >
-                        {loc.name.replace(' Noida', '').replace(' Gr Noida West', '')}
+                        <img src={getSectorVisual(loc.slug).image} alt={loc.name} width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top shrink-0" />
+                        <span className="truncate">{loc.name.replace(' Noida', '').replace(' Gr Noida West', '')}</span>
                       </Link>
                     ))}
                   </div>
@@ -736,56 +811,46 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
               cancel immediately.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/safety-guide/" className="text-xs font-bold text-rose-600 hover:text-rose-700 underline">
-                Read our Complete Safety & Anti-Scam Manual →
+              <Link to="/safety-guide/" className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100">
+                <img src={getRouteVisual('/safety-guide/').image} alt="Safety Guide" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
+                <span>Complete Safety &amp; Anti-Scam Manual →</span>
               </Link>
-              <span className="text-slate-300">•</span>
-              <Link to="/noida-escorts/" className="text-xs font-bold text-slate-700 hover:text-slate-900 underline">
-                View 2026 Transparent Rate List →
+              <Link to="/noida-escorts/" className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-200">
+                <img src={getRouteVisual('/noida-escorts/').image} alt="Noida Rate List" width={24} height={24} loading="lazy" decoding="async" className="w-6 h-6 rounded-full object-cover object-top" />
+                <span>View 2026 Transparent Rate List →</span>
               </Link>
             </div>
           </div>
 
           {/* Chapter 4: Key Guides & Institutional Link Directory */}
-          <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10">
-            <h3 className="text-xl sm:text-2xl font-black mb-3">Complete Noida Knowledge & Institutional Directory</h3>
-            <p className="text-xs sm:text-sm text-slate-400 mb-8 max-w-2xl">
+          <div className="bg-slate-900 text-white rounded-3xl p-5 sm:p-10">
+            <h3 className="text-lg sm:text-2xl font-black mb-2 sm:mb-3">Complete Noida Knowledge &amp; Institutional Directory</h3>
+            <p className="text-xs sm:text-sm text-slate-400 mb-6 max-w-2xl">
               Access all official institutional resources, policy documents, and customer service desks:
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-xs font-semibold">
-              <Link to="/noida-escorts/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>Noida Rate List (2026)</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/safety-guide/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>Anti-Scam Protocols</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/booking/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>24/7 Outcall Booking</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/noida-areas/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>18 Sectors Index</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/gallery/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>Photo Gallery</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/faq/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>Help & FAQs</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/about/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>About Escorts Hub</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
-              <Link to="/contact/" className="p-3 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between">
-                <span>Contact Desk</span>
-                <ChevronRight size={14} className="opacity-60" />
-              </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs font-semibold">
+              {[
+                { to: '/noida-escorts/', label: 'Noida Rate List (2026)' },
+                { to: '/safety-guide/', label: 'Anti-Scam Protocols' },
+                { to: '/booking/', label: '24/7 Outcall Booking' },
+                { to: '/noida-areas/', label: '18 Sectors Index' },
+                { to: '/gallery/', label: 'Photo Gallery' },
+                { to: '/faq/', label: 'Help & FAQs' },
+                { to: '/about/', label: 'About Escorts Hub' },
+                { to: '/contact/', label: 'Contact Desk' },
+              ].map((item) => {
+                const vis = getRouteVisual(item.to);
+                return (
+                  <Link key={item.to} to={item.to} className="p-2.5 bg-slate-800/80 hover:bg-rose-600 rounded-xl transition-colors flex items-center justify-between gap-2 min-h-[46px]">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <img src={vis.image} alt={item.label} width={32} height={36} loading="lazy" decoding="async" className="w-8 h-9 rounded-lg object-cover object-top shrink-0 border border-slate-700" />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ChevronRight size={14} className="opacity-70 shrink-0" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
 

@@ -33,6 +33,7 @@ import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import NoidaSearchBar from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
+import { getCategoryVisual, getRouteVisual, getSectorVisual } from '@/config/routeVisuals';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 
 const getCategoryIcon = (iconName: string) => {
@@ -266,7 +267,7 @@ export const Home: React.FC = () => {
       />
 
       {/* ── 1. HERO SECTION (Targeting Primary Keyword: "escorts in noida") ── */}
-      <section className="relative overflow-hidden bg-slate-950 text-white pt-12 pb-14 px-3 sm:px-6 border-b border-amber-500/20">
+      <section className="relative overflow-hidden bg-slate-950 text-white pt-5 pb-7 sm:pt-10 sm:pb-12 px-3 sm:px-6 border-b border-amber-500/20">
         
         {/* Alluring Hot Model Background Image with Cinematic Vignette Overlay */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
@@ -294,30 +295,30 @@ export const Home: React.FC = () => {
         <div className="relative max-w-6xl mx-auto text-center z-10">
           
           {/* Top Radar & Trust Badge */}
-          <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 backdrop-blur-md shadow-inner">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-amber-300">
-              Escorts Hub Noida • Verified 24/7 Dispatch
+          <div className="inline-flex items-center gap-1.5 mb-2.5 sm:mb-4 px-3 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 backdrop-blur-md shadow-inner">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest text-amber-300">
+              Escorts Hub Noida • 24/7 Dispatch
             </span>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
-              Live Available
+            <span className="text-[9px] sm:text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+              Live
             </span>
           </div>
 
           {/* EXACTLY ONE H1: Contains primary keyword "Escorts in Noida Call Girls" */}
-          <h1 className="font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+          <h1 className="font-black text-2xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-2.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
             Escorts in Noida Call Girls
           </h1>
 
           {/* Light-colored luxury glass card for subhead */}
-          <div className="max-w-3xl mx-auto mb-6 p-4 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.18)] text-slate-800 text-center">
-            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold">
-              Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro Gate 2, Botanical Garden interchange, and along the Noida-Greater Noida Expressway. Genuine independent companions with complete privacy.
+          <div className="max-w-3xl mx-auto mb-3.5 sm:mb-5 p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.18)] text-slate-800 text-center">
+            <p className="text-[11px] sm:text-sm text-slate-800 leading-relaxed font-semibold">
+              Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro, Botanical Garden, and Noida Expressway. Genuine companions with complete privacy.
             </p>
           </div>
 
           {/* Trust Chips Row — Strictly ONE single horizontal line (No vertical wrapping) */}
-          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 mb-7 text-[11px] sm:text-xs font-semibold flex-nowrap w-full max-w-3xl mx-auto">
+          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1 px-1 mb-4 sm:mb-6 text-[10px] sm:text-xs font-semibold flex-nowrap w-full max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 text-slate-200 shrink-0 whitespace-nowrap shadow-sm">
               <ShieldCheck size={13} className="text-emerald-400 shrink-0" /> 100% Real Photos
             </span>
@@ -444,17 +445,30 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          {/* Category Cards (50% More Compact Size) */}
+          {/* Category Cards (Compact with Verified Visual Thumbnails) */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
-            {PORTAL_CATEGORIES.map((cat) => (
+            {PORTAL_CATEGORIES.map((cat) => {
+              const vis = getCategoryVisual(cat.slug);
+              return (
               <Link
                 key={cat.id}
                 to={`/${cat.slug}/`}
-                className="group p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-500 hover:bg-amber-50/20 hover:shadow-md transition-all duration-200 flex flex-col justify-between active:scale-95"
+                className="group p-2.5 sm:p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-500 hover:bg-amber-50/20 hover:shadow-md transition-all duration-200 flex flex-col justify-between active:scale-95"
               >
                 <div>
-                  <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform shadow-xs">
-                    {getCategoryIcon(cat.iconName)}
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <img
+                      src={vis.image}
+                      alt={vis.alt}
+                      width={48}
+                      height={60}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-14 rounded-lg object-cover object-top border border-amber-200 shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+                      {getCategoryIcon(cat.iconName)}
+                    </div>
                   </div>
                   <h3 className="font-black text-xs sm:text-sm text-slate-900 group-hover:text-amber-700 transition-colors mb-1 line-clamp-1">
                     {cat.name}
@@ -469,7 +483,8 @@ export const Home: React.FC = () => {
                   <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -490,44 +505,68 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {NOIDA_LOCALITIES.map((loc) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
+            {NOIDA_LOCALITIES.map((loc) => {
+              const secVis = getSectorVisual(loc.slug);
+              return (
               <Link
                 key={loc.id}
                 to={`/call-girls/${loc.slug}/`}
-                className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all text-center group flex flex-col justify-between active:scale-95 active:bg-amber-100/50 cursor-pointer select-none"
+                className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-md transition-all text-center group flex flex-col justify-between active:scale-95 active:bg-amber-100/50 cursor-pointer select-none"
               >
                 <div>
+                  <img
+                    src={secVis.image}
+                    alt={secVis.alt}
+                    width={80}
+                    height={104}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-14 h-18 mx-auto rounded-xl object-cover object-top border border-amber-200/80 mb-2 shadow-xs group-hover:scale-105 transition-transform"
+                  />
                   <span className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-amber-700 transition-colors block truncate">
                     {loc.name}
                   </span>
-                  <span className="text-[11px] text-slate-500 line-clamp-1 mt-1">
+                  <span className="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1 mt-0.5">
                     {loc.landmark}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-amber-700 mt-3 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full inline-block self-center">
+                <span className="text-[10px] font-bold text-amber-700 mt-2 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full inline-block self-center">
                   {loc.zone}
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/5 border border-amber-500/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-900 text-[11px] font-black uppercase tracking-wider">
-                ★ Noida Authority Pillar
+          <div className="mt-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/5 border border-amber-500/30 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 text-left">
+              <img
+                src={getRouteVisual('/escorts-in-noida/').image}
+                alt="Escorts in Noida Master Hub"
+                width={64}
+                height={80}
+                loading="lazy"
+                decoding="async"
+                className="w-14 h-18 rounded-xl object-cover object-top border border-amber-300 shrink-0 shadow-xs"
+              />
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-900 text-[11px] font-black uppercase tracking-wider">
+                  ★ Noida Authority Pillar
+                </div>
+                <h3 className="text-sm sm:text-lg font-black text-slate-900">
+                  Escorts in Noida — Master Authority Directory &amp; All 18 Sector Guides
+                </h3>
+                <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
+                  Access our central Noida escort service directory featuring all 18 sector guides, 5 companion categories, COD verification, and 24/7 outcall rates.
+                </p>
               </div>
-              <h3 className="text-base sm:text-lg font-black text-slate-900">
-                Escorts in Noida — Master Authority Directory &amp; All 18 Sector Guides
-              </h3>
-              <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
-                Looking for complete hyperlocal coverage? Access our central Noida escort service directory featuring all 18 sector guides, 5 companion categories, zero-advance COD verification, and direct 24/7 outcall rates.
-              </p>
             </div>
             <Link
               to="/escorts-in-noida/"
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:scale-105 active:scale-95"
+              className="shrink-0 w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:scale-105 active:scale-95"
             >
+              <img src={getRouteVisual('/call-girl-in-noida/').image} alt="Noida Hub" width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
               <span>Explore Noida Hub</span>
               <ArrowRight size={14} />
             </Link>
@@ -536,9 +575,10 @@ export const Home: React.FC = () => {
           <div className="text-center mt-6">
             <Link
               to="/noida-areas/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 underline underline-offset-4"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 hover:bg-amber-100 transition-colors"
             >
-              <Navigation size={13} /> View Comprehensive Noida & NCR Sector Index with Metro Stations
+              <img src={getRouteVisual('/noida-areas/').image} alt="Noida 18 Areas" width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+              <Navigation size={13} /> View Comprehensive Noida &amp; NCR Sector Index with Metro Stations
             </Link>
           </div>
         </div>
@@ -608,8 +648,18 @@ export const Home: React.FC = () => {
                 Noida, one of India's fastest-growing planned industrial and commercial hubs in the National Capital Region (NCR), is home to world-class corporate parks, multinational tech headquarters, and premier luxury hospitality destinations. Whether you are an executive visiting the multinational IT corridors of Sector 62 and Advant Navis on the Expressway, attending an international symposium at the India Expo Mart in Greater Noida, or enjoying a leisurely stay near DLF Mall of India and Sector 18, Escorts Hub Noida offers the most discreet, reliable, and verified adult companionship directory in the region.
               </p>
               <p>
-                Our directory features strictly verified independent escorts, high-profile college companions, air hostess models, and elite corporate call girls available for 24/7 doorstep hotel outcall appointments. Operating with a verified-photo standard, we prioritize client security, personal confidentiality, and transparent real-photo authenticity above all else. For step-by-step reservation procedures and VIP companion booking protocols, review our official <Link to="/escorts-in-noida/" className="text-amber-700 font-bold hover:underline">Escorts in Noida Master Authority Hub</Link> and <Link to="/noida-escorts/" className="text-amber-700 font-bold hover:underline">Price List &amp; Booking Guide</Link>.
+                Our directory features strictly verified independent escorts, high-profile college companions, air hostess models, and elite corporate call girls available for 24/7 doorstep hotel outcall appointments. Operating with a verified-photo standard, we prioritize client security, personal confidentiality, and transparent real-photo authenticity above all else.
               </p>
+              <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <Link to="/escorts-in-noida/" className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 transition-all">
+                  <img src={getRouteVisual('/escorts-in-noida/').image} alt="Escorts in Noida Hub" width={40} height={48} loading="lazy" decoding="async" className="w-10 h-12 rounded-lg object-cover object-top shrink-0" />
+                  <span className="text-xs sm:text-sm font-black text-amber-800">Escorts in Noida Master Hub →</span>
+                </Link>
+                <Link to="/noida-escorts/" className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition-all">
+                  <img src={getRouteVisual('/noida-escorts/').image} alt="Noida Escorts Rate List" width={40} height={48} loading="lazy" decoding="async" className="w-10 h-12 rounded-lg object-cover object-top shrink-0" />
+                  <span className="text-xs sm:text-sm font-black text-slate-900">2026 Price List &amp; Booking Guide →</span>
+                </Link>
+              </div>
             </div>
 
             {/* 5-Star Hotel Outcall Protocols */}

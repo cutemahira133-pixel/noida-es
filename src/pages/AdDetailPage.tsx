@@ -494,9 +494,10 @@ const AdDetailPage: React.FC = () => {
               </h2>
               <Link
                 to={`/${ad.categorySlug}/${ad.localitySlug}/`}
-                className="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-rose-600 hover:underline flex items-center gap-1.5"
               >
-                View All in {ad.locality} <ChevronRight size={14} />
+                <img src={ad.images[0] || '/images/riya-vip-escorts-sector-18-noida.webp'} alt={ad.locality} width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top shrink-0" />
+                <span>View All in {ad.locality}</span> <ChevronRight size={14} />
               </Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { PageData, PageId } from '@/types';
 import { ArrowLeft, Shield, FileText } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { BRAND } from '@/config/site';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
@@ -53,10 +54,10 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
         })}
       />
       {/* Hero Section */}
-      <div className="pt-10 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
+      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
         <div className="container mx-auto max-w-4xl relative z-10">
           {onBack && (
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-3">
               <button
                 type="button"
                 onClick={() => onBack('home')}
@@ -66,10 +67,10 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
               </button>
             </div>
           )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
-            <FileText size={14} className="text-rose-600" /> Legal Information
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2 shadow-sm">
+            <FileText size={13} className="text-rose-600" /> Legal Information
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
             {data.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -78,7 +79,13 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 py-12 max-w-4xl">
+      <FeaturedHomeCompanions
+        placement="top"
+        title="Verified Noida Girls (100% Real Photos)"
+        subtitle="Explore verified profiles active across Sector 18, Sector 62, and Expressway."
+      />
+
+      <div className="container mx-auto px-3 sm:px-6 py-6 sm:py-10 max-w-4xl">
         <div className="space-y-8">
           {data.sections.map((section, index) => {
             const SectionIcon = (section as any).icon;

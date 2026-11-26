@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, AlertTriangle, CheckCircle, Phone, Lock, Eye, AlertOctagon, ChevronRight } from 'lucide-react';
 import SEO from '@/components/common/SEO';
+import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { SAFETY_TIPS } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
@@ -41,23 +42,29 @@ export const SafetyGuidePage: React.FC = () => {
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
+        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-3 font-medium">
           <Link to="/" className="hover:text-amber-600 transition-colors">Home</Link>
           <ChevronRight size={13} />
           <span className="text-amber-600 font-bold">Safety Guide</span>
         </nav>
         
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600 shadow-sm">
-            <ShieldCheck size={32} />
+        <div className="text-center max-w-2xl mx-auto mb-5">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-600 shadow-sm">
+            <ShieldCheck size={24} />
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight">
-            Safety & Anti-Scam Guidelines
+          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
+            Safety &amp; Anti-Scam Guidelines
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Your personal safety, privacy, and financial security are our top priorities. Please review our mandatory safety protocols before booking any companion in Noida & NCR.
+            Mandatory Cash on Delivery and real-photo verification protocols before booking any companion in Noida &amp; NCR.
           </p>
         </div>
+
+        <FeaturedHomeCompanions
+          placement="top"
+          title="100% Photo-Verified Companions (Zero Advance COD)"
+          subtitle="Pay cash only after verifying the companion in person at your hotel door."
+        />
 
         {/* 4 Core Pillars */}
         <div className="space-y-4 mb-12">

@@ -27,6 +27,7 @@ import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { getSectorVisual } from '@/config/routeVisuals';
 
 export const CityLanding: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -81,49 +82,49 @@ export const CityLanding: React.FC = () => {
       </div>
 
       {/* Hero Header */}
-      <div className="relative pt-10 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-[#f8fafc] border-b border-slate-200">
+      <div className="relative pt-4 pb-6 sm:pt-8 sm:pb-10 px-3 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-[#f8fafc] border-b border-slate-200">
         <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold uppercase tracking-wider">
-              <MapPin size={13} className="text-rose-600" /> {area.zone} • {area.name}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-4">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+              <MapPin size={12} className="text-rose-600" /> {area.zone} • {area.name}
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-              <ShieldCheck size={13} className="text-emerald-600" /> 100% Real Photo Verified
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-xs font-bold">
+              <ShieldCheck size={12} className="text-emerald-600" /> Real Photos
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-              <Clock size={13} className="text-amber-600" /> Fast {area.eta} Arrival
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] sm:text-xs font-bold">
+              <Clock size={12} className="text-amber-600" /> {area.eta}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4 leading-tight tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-2 sm:mb-4 leading-tight tracking-tight">
             {area.h1}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-3xl mb-6 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-600 max-w-3xl mb-4 sm:mb-6 leading-relaxed">
             {area.overview[0]}
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
             <a
               href={`${CONTACT.whatsapp1Href}?text=${encodeURIComponent(`Hello ${BRAND.name}, I want to book a verified companion in ${area.name}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 bg-gradient-to-r from-rose-600 via-rose-700 to-indigo-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl shadow-md hover:brightness-110 transition-transform flex items-center gap-2 cursor-pointer"
+              className="px-3 py-2.5 sm:px-6 sm:py-3 min-h-[42px] bg-gradient-to-r from-rose-600 via-rose-700 to-indigo-700 text-white font-bold uppercase tracking-wider text-[11px] sm:text-xs rounded-xl shadow-md hover:brightness-110 transition-transform flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <MessageCircle size={16} /> WhatsApp Inquiry ({area.eta})
+              <MessageCircle size={15} /> <span>WhatsApp ({area.eta})</span>
             </a>
             <a
               href={CONTACT.phoneHref}
-              className="px-6 py-3 bg-white border border-slate-300 text-slate-900 font-bold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
+              className="px-3 py-2.5 sm:px-6 sm:py-3 min-h-[42px] bg-white border border-slate-300 text-slate-900 font-bold uppercase tracking-wider text-[11px] sm:text-xs rounded-xl flex items-center justify-center gap-1.5 hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
             >
-              <Phone size={16} className="text-rose-600" />
-              Call Hotline: {CONTACT.phoneDisplay}
+              <Phone size={15} className="text-rose-600" />
+              <span>Call Hotline</span>
             </a>
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-200/80">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mt-5 pt-4 border-t border-slate-200/80">
             <div className="p-3 bg-white border border-slate-200 rounded-xl">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Outcall Speed</span>
               <span className="text-sm sm:text-base font-black text-slate-900">{area.eta}</span>
@@ -348,24 +349,36 @@ export const CityLanding: React.FC = () => {
         </section>
 
         {/* 7. Nearby Noida Areas Cross-Linking Mesh */}
-        <section className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
-          <h3 className="text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-            <MapPin size={16} className="text-rose-600" />
+        <section className="p-4 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <MapPin size={16} className="text-rose-600 shrink-0" />
             Explore Verified Escorts in Neighboring Noida &amp; NCR Sectors:
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            {area.adjacentSectors.map((adj, idx) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+            {area.adjacentSectors.map((adj, idx) => {
+              const adjVis = getSectorVisual(adj.slug);
+              return (
               <Link
                 key={idx}
                 to={`/area/${adj.slug}/`}
-                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between font-medium"
+                className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between gap-2 font-semibold min-h-[52px]"
               >
-                <span className="flex items-center gap-1.5 truncate">
-                  <MapPin size={11} className="text-rose-600 shrink-0" /> {adj.name}
+                <span className="flex items-center gap-2 min-w-0">
+                  <img
+                    src={adjVis.image}
+                    alt={`${adj.name} companions`}
+                    width={36}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-9 h-11 rounded-lg object-cover object-top shrink-0 border border-slate-200"
+                  />
+                  <span className="truncate">{adj.name}</span>
                 </span>
                 <ArrowRight size={12} className="text-slate-400 group-hover:text-rose-600 shrink-0" />
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
 

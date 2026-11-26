@@ -190,7 +190,11 @@ const AppContent: React.FC = () => {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
-            {pathname !== '/' && !pathname.startsWith('/admin') && <FeaturedHomeCompanions />}
+            {(() => {
+              const segs = pathname.split('/').filter(Boolean);
+              const isProfileRoute = segs.length === 3 && !pathname.startsWith('/admin');
+              return isProfileRoute ? <FeaturedHomeCompanions placement="bottom" /> : null;
+            })()}
           </main>
 
           <NewsFooter />

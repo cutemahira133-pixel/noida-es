@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { SERVICES } from '@/services/noidaHubBrain';
 import SEO from '@/components/common/SEO';
+import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
+import { getRouteVisual } from '@/config/routeVisuals';
 import { ArrowLeft, Clock, Info, Heart, ShieldCheck, MessageCircle } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 
@@ -30,7 +32,7 @@ const ServicePage: React.FC = () => {
   if (!service) return null;
 
   return (
-    <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pt-12 pb-20">
+    <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pt-4 pb-16">
       <SEO 
         title={`${service.name} in Noida | Verified Companions | ${BRAND.name}`}
         description={`Explore verified ${service.name.toLowerCase()} listings in Noida with ${BRAND.name}. 100% genuine photos, 24/7 hotel outcall visits.`}
@@ -59,24 +61,37 @@ const ServicePage: React.FC = () => {
         })}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="inline-flex items-center text-rose-600 hover:text-rose-700 mb-8 font-bold text-xs uppercase tracking-wider transition-colors">
-          <ArrowLeft size={16} className="mr-2" />
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
+        <Link to="/" className="inline-flex items-center gap-2 text-rose-600 hover:text-rose-700 mb-3 font-bold text-xs uppercase tracking-wider transition-colors">
+          <img src={getRouteVisual('/').image} alt="Home directory" width={20} height={20} loading="eager" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+          <ArrowLeft size={14} />
           Back to Directory
         </Link>
 
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
+        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm relative overflow-hidden mb-4">
           <div className="relative z-10">
-            <span className="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-rose-900 border border-rose-300 bg-rose-50 px-4 py-1.5 rounded-full mb-6">
+            <span className="inline-block text-[10px] font-black uppercase tracking-[0.2em] text-rose-900 border border-rose-300 bg-rose-50 px-3 py-1 rounded-full mb-2.5">
               Verified Category
             </span>
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight tracking-tight">
-              {service.name} <span className="block text-rose-600">in Noida</span>
+            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
+              {service.name} <span className="text-rose-600">in Noida</span>
             </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-10 border-l-4 border-rose-600 pl-6">
+            <p className="text-xs sm:text-base text-slate-600 leading-relaxed border-l-4 border-rose-600 pl-3 sm:pl-5">
               {service.description}
             </p>
+          </div>
+        </div>
+      </div>
+
+      <FeaturedHomeCompanions
+        placement="top"
+        title={`Verified Girls for ${service.name} in Noida`}
+        subtitle="Select a verified model below with 20-minute arrival & Cash on Delivery."
+      />
+
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 mt-4">
+        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm relative overflow-hidden">
+          <div className="relative z-10">
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200">

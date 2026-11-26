@@ -2,6 +2,93 @@ const BRAND = 'Escorts Hub Noida';
 const PHONE = '+91 8218125815';
 const PHONE_CLEAN = '8218125815';
 
+const SECTOR_THUMBS = {
+  'sector-18': '/images/riya-vip-escorts-sector-18-noida.webp',
+  'sector-62': '/images/priya-vip-escorts-sector-62-noida.webp',
+  'sector-50': '/images/aarohi-vip-escorts-sector-50-noida.webp',
+  'sector-137': '/images/alisha-vip-escorts-sector-137-noida.webp',
+  'sector-18-film-city': '/images/chhavi-vip-escorts-sector-18-film-city-noida.webp',
+  'sector-76-78': '/images/jhanvi-vip-escorts-sector-76-78-noida.webp',
+  'sector-128': '/images/prachi-vip-escorts-sector-128-noida.webp',
+  'sector-142': '/images/yamini-vip-escorts-sector-142-noida.webp',
+  'pari-chowk': '/images/ekta-vip-escorts-pari-chowk-noida.webp',
+  'noida-extension': '/images/kritika-vip-escorts-noida-extension-noida.webp',
+  'knowledge-park': '/images/sanya-vip-escorts-knowledge-park-noida.webp',
+  'indirapuram': '/images/aashi-vip-escorts-indirapuram-noida.webp',
+  'vaishali': '/images/geet-vip-escorts-vaishali-noida.webp',
+  'vasundhara': '/images/lata-vip-escorts-vasundhara-noida.webp',
+  'crossings-republik': '/images/swati-vip-escorts-crossings-republik-noida.webp',
+  'kaushambi': '/images/aastha-vip-escorts-kaushambi-noida.webp',
+  'mayur-vihar': '/images/gargi-vip-escorts-mayur-vihar-noida.webp',
+  'botanical-garden': '/images/leena-adult-escorts-botanical-garden-noida.webp'
+};
+
+const CAT_THUMBS = {
+  'call-girls': '/images/independent-escorts-sector-18-noida.webp',
+  'vip-escorts': '/images/luxury-call-girls-sector-62-noida.webp',
+  'russian-escorts': '/images/vip-russian-escorts-noida-expressway.webp',
+  'adult-meetings': '/images/maya-adult-escorts-botanical-garden-noida.webp',
+  'transsexual': '/images/tanya-vip-escorts-sector-18-noida.webp'
+};
+
+const PAGE_THUMBS = {
+  '/': '/images/simran-vip-escorts-sector-18-noida.webp',
+  '/escorts-in-noida/': '/images/high-profile-escorts-sector-137-noida.webp',
+  '/call-girl-in-noida/': '/images/riya-vip-escorts-sector-18-noida.webp',
+  '/escorts-service-in-noida/': '/images/ananya-vip-escorts-sector-18-noida.webp',
+  '/noida-escorts/': '/images/cash-on-delivery-escorts-indirapuram-noida.webp',
+  '/booking/': '/images/hotel-outcall-escorts-pari-chowk-noida.webp',
+  '/safety-guide/': '/images/discreet-escorts-sector-128-noida.webp',
+  '/noida-areas/': '/images/verified-call-girls-greater-noida.webp',
+  '/gallery/': '/images/pooja-vip-escorts-sector-18-noida.webp',
+  '/faq/': '/images/college-girl-escorts-sector-50-noida.webp',
+  '/about/': '/images/air-hostess-escorts-botanical-garden-noida.webp',
+  '/contact/': '/images/24-7-hotel-outcall-sector-142-noida.webp',
+  '/blog/': '/images/top-rated-escorts-vasundhara-noida.webp',
+  '/privacy/': '/images/kavya-vip-escorts-sector-18-noida.webp',
+  '/terms/': '/images/ananya-vip-escorts-sector-18-noida.webp',
+  '/refund/': '/images/simran-vip-escorts-sector-18-noida.webp'
+};
+
+const BLOG_THUMBS = [
+  '/images/riya-vip-escorts-sector-18-noida.webp',
+  '/images/ananya-vip-escorts-sector-18-noida.webp',
+  '/images/priya-vip-escorts-sector-62-noida.webp',
+  '/images/aarohi-vip-escorts-sector-50-noida.webp',
+  '/images/alisha-vip-escorts-sector-137-noida.webp',
+  '/images/vip-russian-escorts-noida-expressway.webp',
+  '/images/hotel-outcall-escorts-pari-chowk-noida.webp',
+  '/images/luxury-call-girls-sector-62-noida.webp',
+  '/images/air-hostess-escorts-botanical-garden-noida.webp',
+  '/images/cash-on-delivery-escorts-indirapuram-noida.webp',
+  '/images/foreign-models-escorts-knowledge-park-noida.webp',
+  '/images/high-profile-escorts-sector-137-noida.webp'
+];
+
+function getSectorThumb(slug) {
+  return SECTOR_THUMBS[slug] || SECTOR_THUMBS['sector-18'];
+}
+
+function getCatThumb(slug) {
+  return CAT_THUMBS[slug] || CAT_THUMBS['call-girls'];
+}
+
+function getPageThumb(href) {
+  if (!href) return PAGE_THUMBS['/'];
+  if (PAGE_THUMBS[href]) return PAGE_THUMBS[href];
+  const parts = String(href).split('/').filter(Boolean);
+  if (parts[0] === 'area' && parts[1]) return getSectorThumb(parts[1]);
+  if (parts[0] === 'blog' && parts[1]) return getBlogThumb(parts[1]);
+  if (parts.length >= 2 && SECTOR_THUMBS[parts[1]]) return getSectorThumb(parts[1]);
+  if (CAT_THUMBS[parts[0]]) return getCatThumb(parts[0]);
+  return PAGE_THUMBS['/'];
+}
+
+function getBlogThumb(slug, explicit) {
+  if (explicit && explicit.startsWith('/images/')) return explicit;
+  return BLOG_THUMBS[hashStr(String(slug || 'noida')) % BLOG_THUMBS.length];
+}
+
 function hashStr(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -115,22 +202,20 @@ function renderProfileCardsGrid(ads, emptyFallbackAds) {
   const list = (ads && ads.length > 0 ? ads : (emptyFallbackAds || [])).slice(0, 6);
   if (!list.length) return '';
   return `
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-      ${list.map((ad) => {
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5 mt-4">
+      ${list.map((ad, idx) => {
         const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
+        const imgSrc = (ad.images && ad.images[0]) || getSectorThumb(ad.localitySlug);
         return `
-        <a href="/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl p-4 flex flex-col justify-between transition-all">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
-              <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Photo Verified</span>
-              <span class="text-amber-700">${ad.rates?.perHour || '₹3,000'} / hr COD</span>
-            </div>
-            <h3 class="font-black text-sm text-slate-900 group-hover:text-rose-700 mb-1">${ad.title}</h3>
-            <p class="text-xs text-slate-600 line-clamp-2">${ad.tagline || `${firstName} (${ad.age || 23} yrs) available in ${ad.locality} with real-photo guarantee.`}</p>
+        <a href="/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between transition-all">
+          <div class="relative aspect-[3/4] bg-slate-200 overflow-hidden">
+            <img src="${imgSrc}" alt="${ad.title}" width="300" height="400" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover object-top" />
+            <span class="absolute top-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">Verified</span>
+            <span class="absolute bottom-1.5 right-1.5 bg-slate-900/90 text-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded">${ad.rates?.perHour || '₹3,000'}/hr</span>
           </div>
-          <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] font-bold text-rose-700">
-            <span>${ad.locality} • ${ad.age || 23} Yrs</span>
-            <span>View Full Profile →</span>
+          <div class="p-2 sm:p-2.5 flex-1 flex flex-col justify-between">
+            <h3 class="font-black text-xs text-slate-900 group-hover:text-rose-700 truncate">${firstName} (${ad.age || 23})</h3>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${ad.locality}</p>
           </div>
         </a>`;
       }).join('')}
@@ -150,27 +235,30 @@ function buildCategoryLocalityPackage({ cat, loc, isDedicatedArea, allCategories
   const profilesGridHtml = renderProfileCardsGrid(displayAds, fallbackAds);
 
   const otherCategoriesHtml = `
-    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-      <h2 class="text-base font-black text-slate-900 mb-2">Compare All Companion Categories in ${loc.name}</h2>
-      <div class="flex flex-wrap gap-2 text-xs">
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+      <h2 class="text-sm sm:text-base font-black text-slate-900 mb-3">Compare All Companion Categories in ${loc.name}</h2>
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 text-xs">
         ${allCategories.map((c) => `
-          <a href="/${c.slug}/${loc.slug}/" class="px-3 py-1.5 rounded-lg border ${!isDedicatedArea && c.slug === cat.slug ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-200 hover:border-amber-400'} font-semibold">
-            ${c.name} in ${loc.name}
+          <a href="/${c.slug}/${loc.slug}/" class="px-2.5 py-2 rounded-xl border ${!isDedicatedArea && c.slug === cat.slug ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-200 hover:border-amber-400'} font-semibold flex items-center gap-1.5">
+            <img src="${getCatThumb(c.slug)}" alt="${c.name}" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top shrink-0" />
+            <span class="truncate">${c.name} in ${loc.name}</span>
           </a>
         `).join('')}
-        <a href="/area/${loc.slug}/" class="px-3 py-1.5 rounded-lg border ${isDedicatedArea ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-rose-700 border-rose-200 hover:border-rose-400'} font-bold">
-          ${loc.name} Complete Area Manual →
+        <a href="/area/${loc.slug}/" class="px-2.5 py-2 rounded-xl border ${isDedicatedArea ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-rose-700 border-rose-200 hover:border-rose-400'} font-bold flex items-center gap-1.5">
+          <img src="${getSectorThumb(loc.slug)}" alt="${loc.name} guide" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top shrink-0" />
+          <span class="truncate">${loc.name} Complete Manual →</span>
         </a>
       </div>
     </section>`;
 
   const nearbyHtml = `
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <h2 class="text-base font-black text-slate-900 mb-3">Nearby Sectors Along ${infra.road}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-sm sm:text-base font-black text-slate-900 mb-3">Nearby Sectors Along ${infra.road}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
         ${loc.adjacent.map((adj) => `
-          <a href="/${targetSlugPrefix}/${adj.slug}/" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-center block text-xs font-bold text-slate-900 hover:text-amber-700">
-            ${isDedicatedArea ? adj.name : `${cat.name} in ${adj.name}`} →
+          <a href="/${targetSlugPrefix}/${adj.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 flex items-center gap-2.5 text-xs font-bold text-slate-900 hover:text-amber-700">
+            <img src="${getSectorThumb(adj.slug)}" alt="${adj.name} girls" width="36" height="44" loading="lazy" decoding="async" class="w-9 h-11 rounded-lg object-cover object-top shrink-0" />
+            <span class="truncate">${isDedicatedArea ? adj.name : `${cat.name} in ${adj.name}`} →</span>
           </a>
         `).join('')}
       </div>
@@ -398,11 +486,14 @@ function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs })
         ${cgProfiles}
       </section>
 
-      <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">Call Girl Delivery Corridors Across 18 Noida &amp; NCR Localities</h2>
+      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm">
+        <h2 class="text-lg md:text-2xl font-black text-slate-900 mb-4">Call Girl Delivery Corridors Across 18 Noida &amp; NCR Localities</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
           ${localities.map((l) => `
-            <a href="/call-girls/${l.slug}/" class="p-3 rounded-xl bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 font-bold text-slate-900 hover:text-rose-700 text-center block truncate">${l.name}</a>
+            <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 font-bold text-slate-900 hover:text-rose-700 text-center flex flex-col items-center gap-1.5">
+              <img src="${getSectorThumb(l.slug)}" alt="${l.name} call girls" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-14 rounded-lg object-cover object-top" />
+              <span class="truncate w-full">${l.name}</span>
+            </a>
           `).join('')}
         </div>
       </section>
@@ -449,13 +540,16 @@ function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs })
         ${topProfiles}
       </section>
 
-      <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">Service Categories &amp; Detailed Neighborhood Guides</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm">
+        <h2 class="text-lg md:text-2xl font-black text-slate-900 mb-4">Service Categories &amp; Detailed Neighborhood Guides</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           ${localities.slice(0, 12).map((l) => `
-            <a href="/area/${l.slug}/" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 flex items-center justify-between font-bold text-slate-900">
-              <span>${l.name} — ${l.hotels[0].name}</span>
-              <span class="text-indigo-700">Guide →</span>
+            <a href="/area/${l.slug}/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 flex items-center justify-between gap-2 font-bold text-slate-900">
+              <span class="flex items-center gap-2 min-w-0">
+                <img src="${getSectorThumb(l.slug)}" alt="${l.name}" width="36" height="44" loading="lazy" decoding="async" class="w-9 h-11 rounded-lg object-cover object-top shrink-0" />
+                <span class="truncate">${l.name} — ${l.hotels[0].name}</span>
+              </span>
+              <span class="text-indigo-700 shrink-0">Guide →</span>
             </a>
           `).join('')}
         </div>
@@ -475,37 +569,50 @@ function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs })
 
   // Default: escorts-in-noida (Regional Noida Hub linking ALL 5 Categories & 18 Area Pages cleanly)
   return `
-    <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-      <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-3">Master NCR Geography Matrix: 18 Sectors Across 4 Urban Zones</h2>
-      <p class="text-sm text-slate-600 mb-6">Explore dedicated local hospitality manuals, metro exit routing, and verified companion availability across Central Noida, Noida Expressway, Greater Noida, and Trans-Hindon Ghaziabad:</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm">
+      <h2 class="text-lg md:text-2xl font-black text-slate-900 mb-2">Master NCR Geography Matrix: 18 Sectors Across 4 Urban Zones</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-5">Explore dedicated local hospitality manuals, metro exit routing, and verified companion availability across Noida &amp; NCR:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
         ${localities.map((loc) => `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300">
-            <h3 class="font-bold text-slate-900 text-sm mb-1">
-              <a href="/area/${loc.slug}/" class="hover:text-rose-600 text-rose-700">Escorts in ${loc.name} →</a>
-            </h3>
-            <p class="text-xs text-slate-500 mb-2">${loc.metro} • ${loc.driveTime}</p>
-            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
-              <a href="/call-girls/${loc.slug}/" class="hover:underline">Call Girls</a> •
-              <a href="/vip-escorts/${loc.slug}/" class="hover:underline">VIP</a> •
-              <a href="/russian-escorts/${loc.slug}/" class="hover:underline">Russian</a> •
-              <a href="/adult-meetings/${loc.slug}/" class="hover:underline">Meetings</a> •
-              <a href="/transsexual/${loc.slug}/" class="hover:underline">TS</a>
+          <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300">
+            <div class="flex items-center gap-3 mb-2">
+              <a href="/area/${loc.slug}/" class="shrink-0">
+                <img src="${getSectorThumb(loc.slug)}" alt="${loc.name}" width="44" height="54" loading="lazy" decoding="async" class="w-11 h-14 rounded-lg object-cover object-top" />
+              </a>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm mb-0.5 truncate">
+                  <a href="/area/${loc.slug}/" class="hover:text-rose-600 text-rose-700">Escorts in ${loc.name} →</a>
+                </h3>
+                <p class="text-[11px] text-slate-500 truncate">${loc.metro} • ${loc.driveTime}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+              <a href="/call-girls/${loc.slug}/" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:underline">Call Girls</a>
+              <a href="/vip-escorts/${loc.slug}/" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:underline">VIP</a>
+              <a href="/russian-escorts/${loc.slug}/" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:underline">Russian</a>
+              <a href="/adult-meetings/${loc.slug}/" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:underline">Meetings</a>
+              <a href="/transsexual/${loc.slug}/" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:underline">TS</a>
             </div>
           </div>
         `).join('')}
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-      <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">All 5 Companion Categories Across Noida Sectors</h2>
+    <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm">
+      <h2 class="text-lg md:text-2xl font-black text-slate-900 mb-4">All 5 Companion Categories Across Noida Sectors</h2>
       <div class="space-y-5">
         ${categories.map((cat) => `
           <div>
-            <h3 class="font-bold text-xs uppercase tracking-wider text-rose-700 mb-2"><a href="/${cat.slug}/" class="hover:underline">${cat.name} in Noida →</a></h3>
+            <h3 class="font-bold text-xs uppercase tracking-wider text-rose-700 mb-2 flex items-center gap-2">
+              <img src="${getCatThumb(cat.slug)}" alt="${cat.name}" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top" />
+              <a href="/${cat.slug}/" class="hover:underline">${cat.name} in Noida →</a>
+            </h3>
             <div class="flex flex-wrap gap-2 text-xs">
               ${localities.map((loc) => `
-                <a href="/${cat.slug}/${loc.slug}/" class="px-2.5 py-1 bg-slate-100 rounded-md hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200">${cat.name} ${loc.name.replace(' Noida', '')}</a>
+                <a href="/${cat.slug}/${loc.slug}/" class="px-2.5 py-1 bg-slate-100 rounded-lg hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 inline-flex items-center gap-1.5">
+                  <img src="${getSectorThumb(loc.slug)}" alt="${cat.name} in ${loc.name}" width="16" height="16" loading="lazy" decoding="async" class="w-4 h-4 rounded-full object-cover object-top" />
+                  <span>${cat.name} ${loc.name.replace(' Noida', '')}</span>
+                </a>
               `).join('')}
             </div>
           </div>
@@ -525,7 +632,7 @@ function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs })
     </section>`;
 }
 
-function buildCategoryHubHtml({ route, localities, ads, routeFaqs }) {
+function buildCategoryHubHtml({ route, localities, ads, routeFaqs, topStripHtml = '' }) {
   const slug = route.catObj.slug;
   const catDescriptions = {
     'call-girls': {
@@ -580,40 +687,44 @@ function buildCategoryHubHtml({ route, localities, ads, routeFaqs }) {
 
   return `
     <div id="root">
-      <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-        <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
-          <nav class="text-xs text-amber-700 mb-4 font-semibold">
+      <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+        <header class="max-w-7xl mx-auto mb-5 border-b border-slate-200 pb-4">
+          <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
             <a href="/" class="hover:underline">Home</a> &gt;
             <span class="text-slate-900 font-bold">${route.catName}</span>
           </nav>
           <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full mb-2">${info.badge}</span>
           <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
-          <p class="text-base text-slate-600 font-medium">${route.h2}</p>
+          <p class="text-xs sm:text-base text-slate-600 font-medium">${route.h2}</p>
         </header>
 
-        <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-          <h2 class="text-xl font-black text-slate-900">Verified ${route.catName} Standards Across Noida &amp; NCR</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">${info.lead}</p>
+        ${topStripHtml}
+
+        <section class="max-w-7xl mx-auto my-5 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-2">Featured Verified ${route.catName} Profiles</h2>
+          ${profilesHtml}
+        </section>
+
+        <section class="max-w-7xl mx-auto my-5 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900">Verified ${route.catName} Standards Across Noida &amp; NCR</h2>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${info.lead}</p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Whether booking into a five-star executive room at Radisson Blu Sector 18, a business residence along Sector 62 NH-24, or a quiet private apartment across the Noida-Greater Noida Expressway (Sectors 128, 137, 142) and Pari Chowk, every ${route.catName.toLowerCase()} listing prioritizes punctuality, valid original ID compliance at hotel lobbies, and total privacy. Guests always confirm natural photo accuracy face-to-face prior to settlement with unconditional right of refusal.</p>
           <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
             ${info.points.map((pt) => `<li>${pt}</li>`).join('')}
           </ul>
         </section>
 
-        <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h2 class="text-xl font-black text-slate-900 mb-2">Browse ${route.catName} Across All 18 Noida &amp; NCR Sectors</h2>
+        <section class="max-w-7xl mx-auto my-5 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-2">Browse ${route.catName} Across All 18 Noida &amp; NCR Sectors</h2>
           <p class="text-xs text-slate-500 mb-4">Select your nearest hotel sector or residential corridor for verified doorstep dispatch:</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
             ${localities.map((loc) => `
-              <a href="/${slug}/${loc.slug}/" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 font-bold text-slate-900 hover:text-amber-700 text-center block truncate">
-                ${loc.name}
+              <a href="/${slug}/${loc.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 font-bold text-slate-900 hover:text-amber-700 text-center flex flex-col items-center gap-1.5">
+                <img src="${getSectorThumb(loc.slug)}" alt="${loc.name}" width="44" height="54" loading="lazy" decoding="async" class="w-11 h-14 rounded-lg object-cover object-top" />
+                <span class="truncate w-full">${loc.name}</span>
               </a>
             `).join('')}
           </div>
-        </section>
-
-        <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h2 class="text-xl font-black text-slate-900 mb-2">Featured Verified ${route.catName} Profiles</h2>
-          ${profilesHtml}
         </section>
 
         <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
@@ -630,7 +741,7 @@ function buildCategoryHubHtml({ route, localities, ads, routeFaqs }) {
     </div>`;
 }
 
-function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDateDisplay }) {
+function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDateDisplay, topStripHtml = '' }) {
   const pathKey = route.path;
 
   if (route.isRedirectAlias) {
@@ -685,15 +796,22 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
       </section>`;
   } else if (pathKey === 'noida-areas') {
     sectionsHtml = `
-      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-xl font-black text-slate-900 mb-2">Complete Directory of All 18 Verified Noida &amp; NCR Service Localities</h2>
-        <p class="text-sm text-slate-600 mb-6">Click any locality below for metro exit instructions, recommended 4-star &amp; 5-star outcall hotels, and sector-specific verified profiles:</p>
+      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-2">Complete Directory of All 18 Verified Noida &amp; NCR Service Localities</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-5">Click any locality below for metro exit instructions, recommended 4-star &amp; 5-star outcall hotels, and sector-specific verified profiles:</p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${localities.map((l) => `
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
               <div>
-                <h3 class="font-black text-sm text-slate-900 mb-1"><a href="/area/${l.slug}/" class="hover:text-rose-700">${l.name} Guide →</a></h3>
-                <p class="text-xs text-slate-600 mb-2">${l.metro} • ${l.driveTime}</p>
+                <div class="flex items-center gap-3 mb-2">
+                  <a href="/area/${l.slug}/" class="shrink-0">
+                    <img src="${getSectorThumb(l.slug)}" alt="${l.name}" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-xl object-cover object-top border border-amber-200" />
+                  </a>
+                  <div class="min-w-0">
+                    <h3 class="font-black text-sm text-slate-900 mb-0.5 truncate"><a href="/area/${l.slug}/" class="hover:text-rose-700">${l.name} Guide →</a></h3>
+                    <p class="text-[11px] text-slate-600 truncate">${l.metro} • ${l.driveTime}</p>
+                  </div>
+                </div>
                 <p class="text-[11px] text-slate-500 mb-3">Hotels: ${l.hotels.map((h) => h.name).join(', ')}</p>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[11px] pt-2 border-t border-slate-200">
@@ -709,9 +827,23 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
       </section>`;
   } else if (pathKey === 'gallery') {
     sectionsHtml = `
-      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
         <h2 class="text-xl font-black text-slate-900">100% Real-Photo Verified Companion Portfolio Across Noida &amp; NCR</h2>
-        <p class="text-sm text-slate-700">Inspect verified portraits across Sector 18, Sector 62, Sector 50, Expressway Sector 137, Pari Chowk, and Ghaziabad hubs. Every gallery card links straight to full physical attributes, tariff tables, and outcall terms.</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Inspect verified authentic portraits across Sector 18, Sector 62 Electronic City, Sector 50, Expressway Sector 137, Pari Chowk, and Indirapuram hospitality hubs. Every portrait displayed in this gallery represents an active independent model, cabin crew hostess, or college companion ready for discreet doorstep hotel outcall visits with zero advance UPI token demands. Before booking, guests may request fresh current selfies via WhatsApp (${PHONE}) so arrival likeness always matches your expectation cleanly across all major luxury properties, serviced suites, private bungalows, corporate retreats, and residential apartments.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <strong class="block text-emerald-900 mb-0.5">Live Natural Photo Screening</strong>
+            <span class="text-slate-700">Original unedited captures verified prior to publication across all 18 NCR corridors.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <strong class="block text-amber-900 mb-0.5">Face-to-Face COD Rule</strong>
+            <span class="text-slate-700">Confirm identical physical appearance inside your suite before paying cash directly.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <strong class="block text-rose-900 mb-0.5">20-Min Hotel Arrival</strong>
+            <span class="text-slate-700">Direct room visits to Radisson Blu, Crowne Plaza, Sandal Suites, and Park Ascent.</span>
+          </div>
+        </div>
         ${renderProfileCardsGrid(ads.slice(0, 12), ads)}
       </section>`;
   } else if (pathKey === 'booking') {
@@ -734,11 +866,14 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
           </div>
         </div>
         <h2 class="text-lg font-black text-slate-900 pt-2">Average Dispatch ETAs Across Noida Transit Corridors</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">Central hubs near Sector 18 Metro Gate 2 arrive at Radisson Blu and Mosaic Hotel in 15–20 minutes. Electronic City Sector 62 and NH-24 corridors average 20 minutes, while Expressway Sector 137, Pari Chowk Crowne Plaza, and Jaypee Greens estates operate within 20–30 minutes round the clock.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">Central hubs near Sector 18 Metro Gate 2 arrive at Radisson Blu and Mosaic Hotel in 15–20 minutes. Electronic City Sector 62 and NH-24 corridors average 20 minutes, while Expressway Sector 137, Pari Chowk Crowne Plaza, and Jaypee Greens estates operate within 20–30 minutes round the clock. International guests staying on multi-day corporate itineraries can pre-schedule synchronized evening dinner or full-night hotel slots with valid reception check-in ID included.</p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="tel:+91${PHONE_CLEAN}" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs">Call Helpline ${PHONE_CLEAN}</a>
           <a href="https://wa.me/91${PHONE_CLEAN}" class="px-5 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs">Message on WhatsApp →</a>
-          <a href="/noida-escorts/" class="px-5 py-2.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">View Full Rate Card</a>
+          <a href="/noida-escorts/" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs inline-flex items-center gap-1.5">
+            <img src="${getPageThumb('/noida-escorts/')}" alt="Rate card" width="20" height="20" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top" />
+            <span>View Full Rate Card</span>
+          </a>
         </div>
       </section>`;
   } else if (pathKey === 'safety-guide') {
@@ -753,13 +888,13 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
           <li><strong>Immediate Thread Deletion:</strong> Dispatch messages clear promptly after booking completion leaving zero stored contact databases or billing paper trails.</li>
         </ul>
         <h2 class="text-lg font-black text-slate-900 pt-2">How Our Editorial Team Screens Listings Before Publication</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">Our Noida Hospitality &amp; Nightlife review desk verifies natural current portraits, local metro station proximity, accurate hourly COD tiers, and active consent compliance prior to indexing any profile. Suspected impersonators or advance-demanding numbers are permanently blacklisted.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">Our Noida Hospitality &amp; Nightlife review desk verifies natural current portraits, local metro station proximity, accurate hourly COD tiers, and active consent compliance prior to indexing any profile. Suspected impersonators or advance-demanding numbers are permanently blacklisted. Guests experiencing pushy payment demands before room arrival should hang up promptly and report the offender directly on WhatsApp (+91 8218125815) so city travelers stay protected from advance-fee fraud rings.</p>
       </section>`;
   } else if (pathKey === 'faq') {
     sectionsHtml = `
       <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
         <h2 class="text-xl font-black text-slate-900">Complete Help Center: Booking, Privacy, Hotel IDs &amp; Cash Payment</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">Clear answers covering every practical question visiting executives, solo leisure guests, and Noida residents ask before scheduling a verified outcall visit across Gautam Buddha Nagar and Ghaziabad NCR.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">Clear answers covering every practical question visiting executives, solo leisure guests, and Noida residents ask before scheduling a verified outcall visit across Gautam Buddha Nagar and Ghaziabad NCR. From understanding typical 20-minute metro-corridor dispatch windows to confirming exact original ID formalities at luxury 5-star hotels near Sector 18, Sector 62, Pari Chowk, and Noida Expressway, reviewing these operational standards guarantees calm, zero-surprise hospitality from arrival to completion.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2">
           <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
             <h3 class="font-bold text-slate-900 mb-1">100% Cash on Delivery Rule</h3>
@@ -770,26 +905,53 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
             <p class="text-slate-600">Standard Indian hospitality rules require registered guests and adult visitors to present physical Aadhaar, Passport, or Driving Licence calmly at concierge desks.</p>
           </div>
         </div>
-        <p class="text-sm text-slate-700 leading-relaxed">Explore our full <a href="/noida-escorts/" class="text-rose-700 font-bold hover:underline">2026 Tariff Guide</a>, inspect all <a href="/noida-areas/" class="text-rose-700 font-bold hover:underline">18 Covered Noida Localities</a>, or review our <a href="/safety-guide/" class="text-rose-700 font-bold hover:underline">Anti-Scam Protocol</a> before booking.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <a href="/noida-escorts/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 flex items-center gap-2.5 text-xs font-bold text-rose-700">
+            <img src="${getPageThumb('/noida-escorts/')}" alt="2026 Tariff Guide" width="32" height="38" loading="lazy" decoding="async" class="w-8 h-9 rounded-lg object-cover object-top shrink-0" />
+            <span>2026 Tariff Guide →</span>
+          </a>
+          <a href="/noida-areas/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 flex items-center gap-2.5 text-xs font-bold text-rose-700">
+            <img src="${getPageThumb('/noida-areas/')}" alt="18 Localities" width="32" height="38" loading="lazy" decoding="async" class="w-8 h-9 rounded-lg object-cover object-top shrink-0" />
+            <span>18 Covered Noida Localities →</span>
+          </a>
+          <a href="/safety-guide/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 flex items-center gap-2.5 text-xs font-bold text-rose-700">
+            <img src="${getPageThumb('/safety-guide/')}" alt="Safety Guide" width="32" height="38" loading="lazy" decoding="async" class="w-8 h-9 rounded-lg object-cover object-top shrink-0" />
+            <span>Anti-Scam Protocol →</span>
+          </a>
+        </div>
       </section>`;
   } else if (pathKey === 'about' || pathKey === 'contact') {
     sectionsHtml = `
-      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
-        <h2 class="text-xl font-black text-slate-900">${pathKey === 'about' ? 'Editorial Standards, Photo Verification & Local E-E-A-T Governance' : '24/7 Dispatch Desk, Sector 18 Headquarters & Direct Support'}</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">${BRAND} operates out of Sector 18, Noida (Gautam Buddha Nagar, Uttar Pradesh 201301) as a trusted verified adult companion directory dedicated to real-photo screening, strict consenting 18+ compliance, and transparent Cash on Delivery coordination across all 18 NCR hubs.</p>
-        <p class="text-sm text-slate-700 leading-relaxed">Every hospitality guide, metro exit checklist, and hotel access overview published on this domain is audited by our <strong>Noida Hospitality &amp; Nightlife Reviewer</strong> team to eliminate cloned boilerplate misinformation and advance-fee fraud. Reach coordinators 24/7 at <strong>${PHONE}</strong> or <strong>contact@wenoidaescorts.com</strong>.</p>
+      <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">${pathKey === 'about' ? 'Editorial Standards, Photo Verification & Local E-E-A-T Governance' : '24/7 Dispatch Desk, Sector 18 Headquarters & Direct Support'}</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${BRAND} operates out of Sector 18, Noida (Gautam Buddha Nagar, Uttar Pradesh 201301) as a trusted verified adult companion directory dedicated to real-photo screening, strict consenting 18+ compliance, and transparent Cash on Delivery coordination across all 18 NCR hubs including Greater Noida, Noida Extension, Vaishali, Kaushambi, and Indirapuram. Every profile listed receives identity checks and arrival punctuality verification before appearing online.</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Every hospitality guide, metro exit checklist, and hotel access overview published on this domain is audited by our <strong>Noida Hospitality &amp; Nightlife Reviewer</strong> team to eliminate cloned boilerplate misinformation and advance-fee fraud. Reach coordinators 24/7 at <strong>${PHONE}</strong> or <strong>contact@wenoidaescorts.com</strong>. Whether requesting immediate outcall verification for Radisson Blu Sector 18, scheduling an overnight executive visit along Sector 137 Expressway, or reporting suspicious external advertisements, our local Noida desk provides direct accountability without hidden third-party brokers or advance registration links.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <h3 class="font-bold text-slate-900 mb-1">Verified Editorial Office</h3>
             <p class="text-slate-600">Sector 18 Commercial Belt, Near DLF Mall of India, Noida, UP 201301 • Open 24 Hours Daily</p>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-slate-900 mb-1">Consumer Trust Charter</h3>
-            <p class="text-slate-600">Full <a href="/safety-guide/#editorial-policy" class="text-rose-700 font-bold hover:underline">Editorial &amp; Safety Governance</a>, clear <a href="/noida-escorts/" class="text-rose-700 font-bold hover:underline">2026 Tariff Matrix</a>, and instant doorstep verification rights.</p>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">Consumer Trust Charter</h3>
+            <div class="flex flex-wrap gap-2">
+              <a href="/safety-guide/#editorial-policy" class="inline-flex items-center gap-1.5 text-rose-700 font-bold hover:underline">
+                <img src="${getPageThumb('/safety-guide/')}" alt="Safety Governance" width="18" height="18" loading="lazy" decoding="async" class="w-4 h-4 rounded-full object-cover object-top" />
+                <span>Safety Governance</span>
+              </a>
+              <a href="/noida-escorts/" class="inline-flex items-center gap-1.5 text-rose-700 font-bold hover:underline">
+                <img src="${getPageThumb('/noida-escorts/')}" alt="Tariff Matrix" width="18" height="18" loading="lazy" decoding="async" class="w-4 h-4 rounded-full object-cover object-top" />
+                <span>2026 Tariff Matrix</span>
+              </a>
+            </div>
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2">
-          ${localities.slice(0, 8).map((l) => `<a href="/call-girls/${l.slug}/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 font-bold text-slate-800 block truncate">${l.name} →</a>`).join('')}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs pt-2">
+          ${localities.slice(0, 8).map((l) => `
+            <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 font-bold text-slate-800 flex items-center gap-2">
+              <img src="${getSectorThumb(l.slug)}" alt="${l.name}" width="28" height="32" loading="lazy" decoding="async" class="w-7 h-8 rounded-lg object-cover object-top shrink-0" />
+              <span class="truncate">${l.name} →</span>
+            </a>
+          `).join('')}
         </div>
       </section>`;
   } else {
@@ -803,16 +965,17 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
 
   return `
     <div id="root">
-      <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-        <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
-          <nav class="text-xs text-amber-700 mb-4 font-semibold">
+      <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+        <header class="max-w-7xl mx-auto mb-5 border-b border-slate-200 pb-4">
+          <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
             <a href="/" class="hover:underline">Home</a> &gt;
             <span class="text-slate-900 font-bold">${route.h1}</span>
           </nav>
           <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
-          <p class="text-base md:text-lg text-slate-600 font-medium">${route.h2}</p>
-          <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>${currentDateDisplay}</strong> | Dispatch Helpline: <strong>${PHONE}</strong></div>
+          <p class="text-xs sm:text-base md:text-lg text-slate-600 font-medium">${route.h2}</p>
+          <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>${currentDateDisplay}</strong> | Helpline: <strong>${PHONE}</strong></div>
         </header>
+        ${topStripHtml}
         ${sectionsHtml}
         <section class="max-w-7xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
           <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
@@ -829,29 +992,37 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
 }
 
 function buildStaticFooterHtml() {
+  const footerLinks = [
+    { href: '/call-girls/', label: 'Call Girls' },
+    { href: '/vip-escorts/', label: 'VIP Escorts' },
+    { href: '/russian-escorts/', label: 'Russian Escorts' },
+    { href: '/adult-meetings/', label: 'Adult Meetings' },
+    { href: '/transsexual/', label: 'Transsexual' },
+    { href: '/escorts-in-noida/', label: 'Escorts in Noida' },
+    { href: '/call-girl-in-noida/', label: 'Call Girl in Noida' },
+    { href: '/escorts-service-in-noida/', label: 'Escorts Service in Noida' },
+    { href: '/noida-escorts/', label: 'Rate List' },
+    { href: '/noida-areas/', label: '18 Noida Areas' },
+    { href: '/blog/', label: 'Editorial Blog' },
+    { href: '/booking/', label: 'Booking' },
+    { href: '/safety-guide/', label: 'Safety Guide' },
+    { href: '/faq/', label: 'FAQ' },
+    { href: '/gallery/', label: 'Gallery' },
+    { href: '/about/', label: 'About' },
+    { href: '/contact/', label: 'Contact' },
+    { href: '/privacy/', label: 'Privacy', rel: 'nofollow' },
+    { href: '/terms/', label: 'Terms', rel: 'nofollow' },
+    { href: '/refund/', label: 'Refund', rel: 'nofollow' }
+  ];
   return `
     <footer class="max-w-7xl mx-auto mt-10 pt-6 pb-8 border-t border-slate-200 text-xs text-slate-600">
-      <div class="flex flex-wrap gap-x-4 gap-y-2 font-semibold text-slate-700 mb-3">
-        <a href="/call-girls/" class="hover:text-rose-700">Call Girls</a>
-        <a href="/vip-escorts/" class="hover:text-rose-700">VIP Escorts</a>
-        <a href="/russian-escorts/" class="hover:text-rose-700">Russian Escorts</a>
-        <a href="/adult-meetings/" class="hover:text-rose-700">Adult Meetings</a>
-        <a href="/transsexual/" class="hover:text-rose-700">Transsexual</a>
-        <a href="/escorts-in-noida/" class="hover:text-rose-700">Escorts in Noida</a>
-        <a href="/call-girl-in-noida/" class="hover:text-rose-700">Call Girl in Noida</a>
-        <a href="/escorts-service-in-noida/" class="hover:text-rose-700">Escorts Service in Noida</a>
-        <a href="/noida-escorts/" class="hover:text-rose-700">Rate List</a>
-        <a href="/noida-areas/" class="hover:text-rose-700">18 Noida Areas</a>
-        <a href="/blog/" class="hover:text-rose-700">Editorial Blog</a>
-        <a href="/booking/" class="hover:text-rose-700">Booking</a>
-        <a href="/safety-guide/" class="hover:text-rose-700">Safety Guide</a>
-        <a href="/faq/" class="hover:text-rose-700">FAQ</a>
-        <a href="/gallery/" class="hover:text-rose-700">Gallery</a>
-        <a href="/about/" class="hover:text-rose-700">About</a>
-        <a href="/contact/" class="hover:text-rose-700">Contact</a>
-        <a href="/privacy/" rel="nofollow" class="hover:text-slate-900">Privacy</a>
-        <a href="/terms/" rel="nofollow" class="hover:text-slate-900">Terms</a>
-        <a href="/refund/" rel="nofollow" class="hover:text-slate-900">Refund</a>
+      <div class="flex flex-wrap gap-2 font-semibold text-slate-700 mb-3">
+        ${footerLinks.map((lnk) => `
+          <a href="${lnk.href}"${lnk.rel ? ` rel="${lnk.rel}"` : ''} class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-rose-300 hover:text-rose-700">
+            <img src="${getPageThumb(lnk.href)}" alt="${lnk.label} — Escorts Hub Noida" width="16" height="16" loading="lazy" decoding="async" class="w-4 h-4 rounded-full object-cover object-top shrink-0" />
+            <span>${lnk.label}</span>
+          </a>
+        `).join('')}
       </div>
       <p class="text-[11px] text-slate-500">${BRAND} • Sector 18, Noida, Uttar Pradesh 201301 • Direct 24/7 Helpline: ${PHONE}</p>
     </footer>`;
@@ -863,5 +1034,9 @@ module.exports = {
   buildMasterHubHtml,
   buildCategoryHubHtml,
   buildRichInfoOrGuideHtml,
-  buildStaticFooterHtml
+  buildStaticFooterHtml,
+  getSectorThumb,
+  getCatThumb,
+  getPageThumb,
+  getBlogThumb
 };

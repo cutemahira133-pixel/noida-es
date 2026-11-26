@@ -17,6 +17,7 @@ import {
 import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_LOCALITIES, PORTAL_CATEGORIES } from '@/config/portalData';
 import SEO from '@/components/common/SEO';
+import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const BookingPage: React.FC = () => {
@@ -70,34 +71,40 @@ const BookingPage: React.FC = () => {
       />
 
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-6 pb-12 px-4 sm:px-6 border-b border-amber-500/20 text-center relative overflow-hidden">
+      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-4 pb-6 sm:pt-6 sm:pb-10 px-3 sm:px-6 border-b border-amber-500/20 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           
-          <nav className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-6 font-medium">
+          <nav className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-3 font-medium">
             <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
             <ChevronRight size={13} />
             <span className="text-amber-400 font-bold">Booking</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 mb-3 px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 shadow-inner">
+          <div className="inline-flex items-center gap-2 mb-2 px-3 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 shadow-inner">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-[11px] font-black uppercase tracking-widest text-amber-300">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-300">
               Direct Outcall Dispatch Desk
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-3">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-2">
             Fast 24/7 Companion Booking in Noida
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Instant 20-minute hotel outcall delivery across Sector 18, Sector 62, Noida Expressway, Greater Noida & Ghaziabad borders. 100% Direct hotel outcall with verified companion service.
+            Instant 20-minute hotel outcall delivery across Sector 18, Sector 62, Expressway &amp; Greater Noida. Cash on Delivery, zero advance.
           </p>
         </div>
       </section>
 
+      <FeaturedHomeCompanions
+        placement="top"
+        title="Select a Verified Model for Instant Hotel Outcall"
+        subtitle="Pick any real-photo girl below or fill the quick dispatch form beneath."
+      />
+
       {/* Main Booking Container */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           

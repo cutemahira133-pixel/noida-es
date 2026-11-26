@@ -22,6 +22,7 @@ import { AdCard } from '@/components/common/AdCard';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import { INITIAL_CLASSIFIED_ADS, ClassifiedAd } from '@/config/portalData';
 import { BRAND, CONTACT } from '@/config/site';
+import { getRouteVisual } from '@/config/routeVisuals';
 import { 
   KEYWORD_CONFIGS, 
   SECTOR_DETAILS, 
@@ -118,116 +119,88 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
       </div>
 
       {/* ── HERO SECTION ──────────────────────────────────────── */}
-      <header className="relative bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white pt-12 pb-16 px-4 md:px-8 overflow-hidden border-b border-amber-500/20">
+      <header className="relative bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white pt-4 pb-6 sm:pt-10 sm:pb-12 px-3 md:px-8 overflow-hidden border-b border-amber-500/20">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
         
         <div className="max-w-6xl mx-auto relative z-10 text-center">
           {/* Top Trust Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
-            <Sparkles size={16} className="text-amber-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-300 text-[11px] sm:text-xs font-semibold mb-3 shadow-sm">
+            <Sparkles size={13} className="text-amber-400" />
             <span>{config.badge}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-300 font-bold">24/7 Live Outcall</span>
+            <span className="text-emerald-300 font-bold">24/7 Outcall</span>
           </div>
 
           {/* Main H1 Title */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-6 leading-tight max-w-4xl mx-auto">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-2.5 sm:mb-4 leading-tight max-w-4xl mx-auto">
             {config.h1}
           </h1>
 
           {/* Hero Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-8 font-normal leading-relaxed">
+          <p className="text-xs sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-4 sm:mb-6 font-normal leading-relaxed">
             {config.heroSubtitle}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 max-w-md mx-auto">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mb-5 max-w-md mx-auto">
             <a
               href={whatsappBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-500/25 transition-all"
             >
-              <MessageCircle size={20} />
-              <span>WhatsApp Booking (24/7)</span>
+              <MessageCircle size={16} />
+              <span>WhatsApp 24/7</span>
             </a>
             <a
               href={`tel:${CONTACT.phone}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/30 font-bold text-base shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/30 font-bold text-xs sm:text-base shadow-lg transition-all"
             >
-              <Phone size={20} />
-              <span>Call: {CONTACT.phone}</span>
+              <Phone size={16} />
+              <span>Call Hotline</span>
             </a>
           </div>
 
           {/* 4 Pillars Trust Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
-            <div className="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-xl backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-1">
-                <CheckCircle2 size={16} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto text-left">
+            <div className="bg-slate-800/80 border border-slate-700/80 p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-xs sm:text-sm mb-0.5">
+                <CheckCircle2 size={14} />
                 <span>100% Real Photos</span>
               </div>
-              <p className="text-xs text-slate-300">Biometrically verified authentic models with zero catalog stock.</p>
+              <p className="text-[11px] text-slate-300 line-clamp-2">Verified models with zero stock pictures.</p>
             </div>
-            <div className="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-xl backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-sm mb-1">
-                <ShieldCheck size={16} />
-                <span>0 Advance Deposit</span>
+            <div className="bg-slate-800/80 border border-slate-700/80 p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 text-amber-400 font-bold text-xs sm:text-sm mb-0.5">
+                <ShieldCheck size={14} />
+                <span>₹0 Advance COD</span>
               </div>
-              <p className="text-xs text-slate-300">Never pay before meeting. Direct cash or UPI at your hotel door.</p>
+              <p className="text-[11px] text-slate-300 line-clamp-2">Direct cash or UPI at your hotel door.</p>
             </div>
-            <div className="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-xl backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-cyan-400 font-bold text-sm mb-1">
-                <Clock size={16} />
-                <span>15-20 Min Outcall</span>
+            <div className="bg-slate-800/80 border border-slate-700/80 p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 text-cyan-400 font-bold text-xs sm:text-sm mb-0.5">
+                <Clock size={14} />
+                <span>20-Min Outcall</span>
               </div>
-              <p className="text-xs text-slate-300">Instant dispatch to Sector 18, 62, Expressway & luxury hotels.</p>
+              <p className="text-[11px] text-slate-300 line-clamp-2">Instant dispatch to Sector 18, 62 &amp; Expressway.</p>
             </div>
-            <div className="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-xl backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-rose-400 font-bold text-sm mb-1">
-                <Award size={16} />
+            <div className="bg-slate-800/80 border border-slate-700/80 p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 text-rose-400 font-bold text-xs sm:text-sm mb-0.5">
+                <Award size={14} />
                 <span>Right of Refusal</span>
               </div>
-              <p className="text-xs text-slate-300">100% unconditional right of refusal at your door with zero penalty.</p>
+              <p className="text-[11px] text-slate-300 line-clamp-2">Zero penalty if likeness does not match.</p>
             </div>
           </div>
         </div>
       </header>
 
-      {/* ── PRIMARY INTRO & FOCUS SECTION ──────────────────────── */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-10">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div className="max-w-4xl">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-              {config.focusSectionTitle}
-            </h2>
-            <div 
-              className="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 mb-6"
-              dangerouslySetInnerHTML={{ __html: config.primaryIntro }}
-            />
-            <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-6"
-               dangerouslySetInnerHTML={{ __html: config.focusParagraph }}
-            />
-            
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100 text-xs text-slate-600">
-              <span className="font-semibold text-slate-900">Popular Sectors Served:</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Sector 18</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Sector 62</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Sector 50</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Sector 137 Expressway</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Pari Chowk</span>
-              <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium">Film City (Sector 16)</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── VERIFIED COMPANION PROFILES SHOWCASE ────────────────── */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-6">
-        <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+      {/* ── VERIFIED COMPANION PROFILES SHOWCASE (First After Hero) ──── */}
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 pt-5 pb-4 sm:py-8">
+        <div className="flex items-center justify-between mb-3 sm:mb-5 flex-wrap gap-2">
           <div>
-            <div className="text-xs font-bold text-amber-600 tracking-wider uppercase mb-1">Authenticated Portfolio</div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+            <div className="text-[10px] sm:text-xs font-bold text-amber-600 tracking-wider uppercase mb-0.5">Authenticated Portfolio</div>
+            <h2 className="text-lg sm:text-3xl font-black text-slate-900">
               Verified {config.targetKeyword.replace(/(^\w|\s\w)/g, m => m.toUpperCase())} Profiles
             </h2>
           </div>
@@ -237,15 +210,43 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
             rel="noopener noreferrer"
             className="text-xs sm:text-sm font-bold text-amber-600 hover:text-amber-700 underline flex items-center gap-1"
           >
-            <span>Request Today's Fresh Selfies on WhatsApp</span>
-            <ChevronRight size={16} />
+            <span>Request Fresh Selfies on WhatsApp</span>
+            <ChevronRight size={15} />
           </a>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
           {showcaseAds.map((ad, idx) => (
-            <AdCard key={ad.id || idx} ad={ad} featured={idx === 0} />
+            <AdCard key={ad.id || idx} ad={ad} featured={idx < 2} />
           ))}
+        </div>
+      </section>
+
+      {/* ── PRIMARY INTRO & FOCUS SECTION ──────────────────────── */}
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 py-4 sm:py-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm">
+          <div className="max-w-4xl">
+            <h2 className="text-lg sm:text-2xl font-bold text-slate-900 mb-3">
+              {config.focusSectionTitle}
+            </h2>
+            <div 
+              className="text-slate-700 text-xs sm:text-base leading-relaxed space-y-3 mb-4"
+              dangerouslySetInnerHTML={{ __html: config.primaryIntro }}
+            />
+            <p className="text-slate-700 text-xs sm:text-base leading-relaxed mb-4"
+               dangerouslySetInnerHTML={{ __html: config.focusParagraph }}
+            />
+            
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <span className="font-semibold text-slate-900">Popular Sectors Served:</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Sector 18</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Sector 62</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Sector 50</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Sector 137 Expressway</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Pari Chowk</span>
+              <span className="px-2 py-0.5 bg-slate-100 rounded-md font-medium">Film City (Sector 16)</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -694,31 +695,25 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
             Explore All 4 Top-Ranking Pillar Pages & Related Categories
           </h3>
           
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs mb-8">
-            <Link 
-              to="/noida-escorts/" 
-              className={`p-3 rounded-xl border transition-all ${config.slug === 'noida-escorts' ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'}`}
-            >
-              Rates & Booking Guide →
-            </Link>
-            <Link 
-              to="/call-girls/" 
-              className="p-3 rounded-xl border transition-all bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
-            >
-              Call Girls in Noida →
-            </Link>
-            <Link 
-              to="/vip-escorts/" 
-              className="p-3 rounded-xl border transition-all bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
-            >
-              VIP Escorts Noida →
-            </Link>
-            <Link 
-              to="/" 
-              className="p-3 rounded-xl border transition-all bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
-            >
-              Escorts in Noida (Home) →
-            </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs mb-8">
+            {[
+              { to: '/noida-escorts/', label: 'Rates & Booking Guide →', active: config.slug === 'noida-escorts' },
+              { to: '/call-girls/', label: 'Call Girls in Noida →', active: false },
+              { to: '/vip-escorts/', label: 'VIP Escorts Noida →', active: false },
+              { to: '/', label: 'Escorts in Noida (Home) →', active: false },
+            ].map((item) => {
+              const vis = getRouteVisual(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`p-2.5 rounded-xl border transition-all flex items-center gap-3 min-h-[52px] ${item.active ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'}`}
+                >
+                  <img src={vis.image} alt={item.label} width={40} height={48} loading="lazy" decoding="async" className="w-10 h-12 rounded-lg object-cover object-top shrink-0 border border-slate-700" />
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap gap-2 text-xs text-slate-400 pt-6 border-t border-slate-800">

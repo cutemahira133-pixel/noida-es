@@ -6,7 +6,11 @@ const {
   buildMasterHubHtml,
   buildCategoryHubHtml,
   buildRichInfoOrGuideHtml,
-  buildStaticFooterHtml
+  buildStaticFooterHtml,
+  getSectorThumb,
+  getCatThumb,
+  getPageThumb,
+  getBlogThumb
 } = require('./prerenderTemplates.cjs');
 
 let CLASSIFIED_ADS = [];
@@ -461,29 +465,33 @@ const HOME_FEATURED_GIRLS = [
   }
 ];
 
-function buildFeaturedHomeGirlsStripHtml() {
+function buildFeaturedHomeGirlsStripHtml({ placement = 'bottom' } = {}) {
+  const isTop = placement === 'top';
   return `
-          <section class="max-w-7xl mx-auto px-3 sm:px-6 my-8" style="content-visibility:auto;contain-intrinsic-size:0 420px;">
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <section data-featured-companions-strip="true" class="max-w-7xl mx-auto ${isTop ? 'pt-3 pb-4 my-4' : 'px-3 sm:px-6 my-6 sm:my-8'}"${isTop ? '' : ' style="content-visibility:auto;contain-intrinsic-size:0 420px;"'}>
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
                 <div>
-                  <span class="inline-block text-[10px] font-black uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-1.5">Verified Noida Home Gallery</span>
-                  <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Featured Noida Call Girl Profiles (100% Real Photos)</h2>
+                  <span class="inline-block text-[10px] font-black uppercase tracking-wider text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full mb-1">Verified Real Photos • ₹0 Advance</span>
+                  <h2 class="text-base sm:text-xl font-black text-slate-900 tracking-tight">Featured Noida Call Girl Profiles (Live Today)</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                  <a href="/" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors">All 100+ Profiles →</a>
-                  <a href="tel:+91${PHONE}" class="px-3.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition-colors">Call ${PHONE}</a>
+                  <a href="/gallery/" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs inline-flex items-center gap-1.5">
+                    <img src="/images/pooja-vip-escorts-sector-18-noida.webp" alt="Gallery" width="18" height="18" loading="${isTop ? 'eager' : 'lazy'}" decoding="async" class="w-4 h-4 rounded-full object-cover object-top" />
+                    <span>All Photos</span>
+                  </a>
+                  <a href="tel:+91${PHONE}" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition-colors">Call ${PHONE}</a>
                 </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                ${HOME_FEATURED_GIRLS.map((girl) => `
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                ${HOME_FEATURED_GIRLS.map((girl, idx) => `
                 <a href="${girl.href}" title="${girl.name} (${girl.age} Yrs) - ${girl.locality}" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col">
                   <div class="relative aspect-[3/4] bg-slate-200 overflow-hidden">
-                    <img src="${girl.image}" alt="${girl.alt}" width="300" height="400" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover object-top" />
-                    <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">Verified</span>
-                    <span class="absolute bottom-2 right-2 bg-slate-900/85 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded">${girl.perHour}/hr</span>
+                    <img src="${girl.image}" alt="${girl.alt}" width="300" height="400" loading="${isTop && idx < 2 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${isTop && idx < 2 ? 'high' : 'low'}" class="w-full h-full object-cover object-top" />
+                    <span class="absolute top-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">Verified</span>
+                    <span class="absolute bottom-1.5 right-1.5 bg-slate-900/90 text-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded">${girl.perHour}/hr</span>
                   </div>
-                  <div class="p-2.5 flex-1 flex flex-col justify-between">
+                  <div class="p-2 sm:p-2.5 flex-1 flex flex-col justify-between">
                     <p class="text-xs font-extrabold text-slate-900 truncate">${girl.name} (${girl.age} Yrs)</p>
                     <p class="text-[11px] font-medium text-slate-500 truncate mt-0.5">${girl.locality}</p>
                   </div>
@@ -1432,18 +1440,20 @@ subRoutes.forEach((route) => {
     }
     preRenderedBody = `
       <div id="root">
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-4xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-amber-700 mb-4 font-semibold">
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-4xl mx-auto mb-5 border-b border-slate-200 pb-4">
+            <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               <a href="/blog/" class="hover:underline">Blog</a> &gt; 
               <span class="text-slate-900 font-bold">${route.h1}</span>
             </nav>
-            <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">${route.catName}</div>
-            <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-3 tracking-tight">${route.h1}</h1>
-            <p class="text-sm md:text-base text-slate-600 font-medium italic mb-2">${route.h2}</p>
-            <div class="text-xs text-slate-500">Published by <strong>${BRAND}</strong> | Last Updated: <strong>${route.datePublished || CURRENT_DATE_DISPLAY}</strong> | 24/7 Helpline: <strong>${PHONE}</strong></div>
+            <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">${route.catName}</div>
+            <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
+            <p class="text-xs sm:text-base text-slate-600 font-medium italic mb-2">${route.h2}</p>
+            <div class="text-xs text-slate-500">Published by <strong>${BRAND}</strong> | Last Updated: <strong>${route.datePublished || CURRENT_DATE_DISPLAY}</strong> | Helpline: <strong>${PHONE}</strong></div>
           </header>
+
+          ${buildFeaturedHomeGirlsStripHtml({ placement: 'top' })}
 
           <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
             <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
@@ -1482,17 +1492,24 @@ subRoutes.forEach((route) => {
             <h2 class="text-lg font-bold text-slate-900 mb-4">Related Noida Guides &amp; Verified Directories</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               ${relCards.map((rel) => `
-              <a href="/blog/${rel.slug}/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block">
-                <span class="text-[10px] font-bold uppercase text-rose-700">${rel.category}</span>
-                <h3 class="text-xs font-bold text-slate-900 mt-1 line-clamp-2">${rel.title}</h3>
+              <a href="/blog/${rel.slug}/" class="bg-white border border-slate-200 rounded-xl shadow-sm hover:border-amber-400 overflow-hidden flex flex-col">
+                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                  <img src="${getBlogThumb(rel.slug, rel.image)}" alt="${rel.title}" width="360" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+                </div>
+                <div class="p-3.5">
+                  <span class="text-[10px] font-bold uppercase text-rose-700">${rel.category}</span>
+                  <h3 class="text-xs font-bold text-slate-900 mt-1 line-clamp-2">${rel.title}</h3>
+                </div>
               </a>`).join('')}
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <a href="/blog/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block text-xs font-semibold text-amber-800">
-                ← View All Noida Editorial Guides &amp; Scam Advisories
+              <a href="/blog/" class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm hover:border-amber-400 flex items-center gap-3 text-xs font-semibold text-amber-800">
+                <img src="${getPageThumb('/blog/')}" alt="Editorial Blog" width="36" height="44" loading="lazy" decoding="async" class="w-9 h-11 rounded-lg object-cover object-top shrink-0" />
+                <span>← View All Noida Editorial Guides &amp; Advisories</span>
               </a>
-              <a href="/call-girls/" class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:border-amber-400 block text-xs font-semibold text-amber-800">
-                Browse Verified Call Girls in Noida →
+              <a href="/call-girls/" class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm hover:border-amber-400 flex items-center gap-3 text-xs font-semibold text-amber-800">
+                <img src="${getCatThumb('call-girls')}" alt="Call Girls Noida" width="36" height="44" loading="lazy" decoding="async" class="w-9 h-11 rounded-lg object-cover object-top shrink-0" />
+                <span>Browse Verified Call Girls in Noida →</span>
               </a>
             </div>
           </section>
@@ -1502,24 +1519,33 @@ subRoutes.forEach((route) => {
   } else if (route.isBlogHub) {
     preRenderedBody = `
       <div id="root">
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-amber-700 mb-4 font-semibold">
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-7xl mx-auto mb-5 border-b border-slate-200 pb-4">
+            <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               <span class="text-slate-900 font-bold">Blog &amp; Guides</span>
             </nav>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
-            <h2 class="text-base md:text-lg text-slate-600 font-medium">${route.h2}</h2>
+            <h2 class="text-sm md:text-lg text-slate-600 font-medium">${route.h2}</h2>
           </header>
 
-          <section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${buildFeaturedHomeGirlsStripHtml({ placement: 'top' })}
+
+          <section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
             ${BLOG_POSTS.map(b => `
-              <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-                <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">${b.category}</span>
-                <h3 class="font-bold text-slate-900 text-sm mt-1.5 mb-2 leading-snug">
-                  <a href="/blog/${b.slug}/" class="hover:text-amber-700">${b.title}</a>
-                </h3>
-                <a href="/blog/${b.slug}/" class="text-xs font-bold text-amber-700 hover:underline">Read Guide →</a>
+              <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                <a href="/blog/${b.slug}/" class="block aspect-[16/10] bg-slate-100 overflow-hidden">
+                  <img src="${getBlogThumb(b.slug, b.image)}" alt="${b.title}" width="440" height="275" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+                </a>
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">${b.category}</span>
+                    <h3 class="font-bold text-slate-900 text-sm mt-1.5 mb-2 leading-snug">
+                      <a href="/blog/${b.slug}/" class="hover:text-amber-700">${b.title}</a>
+                    </h3>
+                  </div>
+                  <a href="/blog/${b.slug}/" class="text-xs font-bold text-amber-700 hover:underline mt-2 inline-block">Read Guide →</a>
+                </div>
               </div>
             `).join('')}
           </section>
@@ -1543,23 +1569,26 @@ subRoutes.forEach((route) => {
       route,
       localities: LOCALITIES,
       ads: CLASSIFIED_ADS,
-      routeFaqs
+      routeFaqs,
+      topStripHtml: buildFeaturedHomeGirlsStripHtml({ placement: 'top' })
     });
   } else if (route.isLocalityPage) {
     preRenderedBody = `
       <div id="root">
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-amber-700 mb-4 font-semibold">
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-5xl mx-auto mb-5 border-b border-slate-200 pb-4">
+            <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               ${route.isDedicatedAreaPage ? `<a href="/noida-areas/" class="hover:underline">Areas</a>` : `<a href="/${route.catObj.slug}/" class="hover:underline">${route.catName}</a>`} &gt; 
               <span class="text-slate-900 font-bold">${route.locObj.name}</span>
             </nav>
             <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Verified 24/7 Hotel Outcall</div>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
-            <p class="text-sm md:text-base text-slate-600 font-medium">${route.h2}</p>
-            <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>${CURRENT_DATE_DISPLAY}</strong> | Central Dispatch: <strong>${PHONE}</strong> | Verified 24/7 Dispatch</div>
+            <p class="text-xs sm:text-base text-slate-600 font-medium">${route.h2}</p>
+            <div class="text-xs text-slate-500 mt-2">Last Updated: <strong>${CURRENT_DATE_DISPLAY}</strong> | Dispatch: <strong>${PHONE}</strong> | COD Verified</div>
           </header>
+
+          ${buildFeaturedHomeGirlsStripHtml({ placement: 'top' })}
 
           <div class="max-w-5xl mx-auto">
             ${locPkg.bodyHtml}
@@ -1597,9 +1626,9 @@ subRoutes.forEach((route) => {
 
     preRenderedBody = `
       <div id="root">
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-amber-700 mb-4 font-semibold">
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-5xl mx-auto mb-5 border-b border-slate-200 pb-4">
+            <nav class="text-xs text-amber-700 mb-2.5 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               <a href="/${ad.categorySlug}/" class="hover:underline">${ad.categorySlug}</a> &gt; 
               <a href="/${ad.categorySlug}/${ad.localitySlug}/" class="hover:underline">${ad.locality}</a> &gt; 
@@ -1607,27 +1636,30 @@ subRoutes.forEach((route) => {
             </nav>
             <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">100% Photo Verified • ${details.personaType || 'VIP Companion'} • ${ad.locality}</div>
             <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tight">${ad.title}</h1>
-            <p class="text-sm md:text-base text-rose-700 font-semibold">${ad.tagline || route.h2}</p>
-            <div class="text-xs text-slate-500 mt-2">Location: <strong>${ad.locality}</strong> | Age: <strong>${ad.age || 23}</strong> | Rating: <strong>${ad.rating || 4.9}/5 (${ad.reviewsCount || 25} reviews)</strong> | Direct WhatsApp: <strong>${PHONE}</strong></div>
+            <p class="text-xs sm:text-base text-rose-700 font-semibold">${ad.tagline || route.h2}</p>
+            <div class="text-xs text-slate-500 mt-2">Location: <strong>${ad.locality}</strong> | Age: <strong>${ad.age || 23}</strong> | Rating: <strong>${ad.rating || 4.9}/5 (${ad.reviewsCount || 25} reviews)</strong> | WhatsApp: <strong>${PHONE}</strong></div>
           </header>
 
-          <article class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <article class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 items-start">
               <div class="md:col-span-5 text-center">
                 <img 
                   src="${ad.images && ad.images[0] ? ad.images[0] : '/ecj-mark.svg'}" 
                   alt="${ad.alt || ad.title}" 
-                  class="rounded-2xl shadow-md object-cover w-full aspect-[3/4]" 
+                  class="rounded-2xl shadow-md object-cover object-top w-full aspect-[3/4]" 
                   width="400" 
                   height="533" 
-                  loading="lazy" 
+                  loading="eager" 
+                  fetchpriority="high" 
+                  decoding="async" 
                 />
                 <div class="mt-4 space-y-2">
                   <a href="https://wa.me/${PHONE_CLEAN}?text=${encodeURIComponent(`Hello ${BRAND}, interested in booking ${firstName} (${ad.title}) in ${ad.locality}.`)}" class="block w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-sm">
                     Book ${firstName} on WhatsApp →
                   </a>
-                  <a href="/booking/" class="block w-full bg-slate-900 text-white font-bold text-xs px-5 py-2.5 rounded-xl">
-                    Schedule Discreet Hotel Outcall
+                  <a href="/booking/" class="w-full bg-slate-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-2">
+                    <img src="${getPageThumb('/booking/')}" alt="Booking" width="20" height="20" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover object-top" />
+                    <span>Schedule Discreet Hotel Outcall</span>
                   </a>
                 </div>
               </div>
@@ -1699,8 +1731,14 @@ subRoutes.forEach((route) => {
               <h2 class="text-base font-black text-slate-900 mb-3">More Verified Companions Near ${ad.locality}</h2>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 ${nearbyAds.map(rel => `
-                  <a href="/${rel.categorySlug}/${rel.localitySlug}/${rel.slug}/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 block font-bold text-slate-900">
-                    ${rel.title}
+                  <a href="/${rel.categorySlug}/${rel.localitySlug}/${rel.slug}/" class="rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 overflow-hidden flex flex-col font-bold text-slate-900">
+                    <div class="aspect-[3/4] bg-slate-200 overflow-hidden">
+                      <img src="${(rel.images && rel.images[0]) || getSectorThumb(rel.localitySlug)}" alt="${rel.title}" width="300" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+                    </div>
+                    <div class="p-2.5">
+                      <span class="block truncate">${rel.title}</span>
+                      <span class="text-[11px] font-medium text-slate-500 truncate block mt-0.5">${rel.locality}</span>
+                    </div>
                   </a>
                 `).join('')}
               </div>
@@ -1713,15 +1751,17 @@ subRoutes.forEach((route) => {
     preRenderedBody = `
       <div id="root">
         <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-5xl mx-auto mb-8 border-b border-slate-200 pb-6 text-center">
-            <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Escorts Hub Noida • Verified 24/7 Dispatch</div>
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">${route.h1}</h1>
-            <p class="text-sm md:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro Gate 2, Botanical Garden interchange, and along the Noida-Greater Noida Expressway. Genuine independent companions with complete privacy.
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-5xl mx-auto mb-5 border-b border-slate-200 pb-4 text-center">
+            <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Escorts Hub Noida • Verified 24/7 Dispatch</div>
+            <h1 class="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
+            <p class="text-xs sm:text-sm md:text-base text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro, Botanical Garden, and Noida Expressway.
             </p>
-            <div class="text-xs text-slate-500 mt-3">Central Helpline: <strong>${PHONE}</strong> | WhatsApp VIP: <strong>+91 8218125815</strong> | 100% Verified Profiles</div>
+            <div class="text-xs text-slate-500 mt-2">Helpline: <strong>${PHONE}</strong> | WhatsApp VIP: <strong>+91 8218125815</strong> | Real Photos</div>
           </header>
+
+          ${buildFeaturedHomeGirlsStripHtml({ placement: 'top' })}
 
           <section class="max-w-5xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
             <h2 class="text-xl md:text-2xl font-black text-slate-900 mb-4">The Definitive Guide to Booking Verified Escorts in Noida &amp; NCR</h2>
@@ -1848,41 +1888,62 @@ subRoutes.forEach((route) => {
             </div>
           </section>
 
-          <section class="max-w-5xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <section class="max-w-5xl mx-auto my-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
             <h3 class="text-lg font-black text-slate-900 mb-4">Browse All 18 Prime Noida &amp; NCR Sectors</h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs text-center font-bold">
               ${LOCALITIES.map(l => `
-                <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-slate-900 hover:text-amber-700 block truncate">
-                  ${l.name}
+                <a href="/call-girls/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-slate-900 hover:text-amber-700 flex flex-col items-center gap-1.5">
+                  <img src="${getSectorThumb(l.slug)}" alt="${l.name} call girls" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-14 rounded-lg object-cover object-top" />
+                  <span class="truncate w-full">${l.name}</span>
                 </a>
               `).join('')}
             </div>
 
             <!-- Contextual Authority Callout to Master Noida Pages & 3000+ Word Deep Guides -->
             <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-rose-800 bg-rose-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Primary Money Hub</span>
-                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-in-noida/" class="hover:text-rose-600 hover:underline">Escorts in Noida</a></h4>
-                <p class="text-xs text-slate-600 mb-2">Master authority directory, 18 sector logistics, 5-star hotel visitor rules, and genuine photo-verified independent models.</p>
-                <a href="/escorts-in-noida/" class="text-xs font-bold text-rose-700 hover:underline">Explore Escorts in Noida →</a>
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3">
+                <a href="/escorts-in-noida/" class="shrink-0">
+                  <img src="${getPageThumb('/escorts-in-noida/')}" alt="Escorts in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                </a>
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-rose-800 bg-rose-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Primary Money Hub</span>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-in-noida/" class="hover:text-rose-600 hover:underline">Escorts in Noida</a></h4>
+                  <p class="text-xs text-slate-600 mb-2">Master authority directory, 18 sector logistics, and genuine photo-verified models.</p>
+                  <a href="/escorts-in-noida/" class="text-xs font-bold text-rose-700 hover:underline">Explore Escorts in Noida →</a>
+                </div>
               </div>
-              <div class="p-4 rounded-xl bg-pink-50 border border-pink-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-pink-800 bg-pink-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Doorstep Outcalls</span>
-                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/call-girl-in-noida/" class="hover:text-pink-600 hover:underline">Call Girl in Noida</a></h4>
-                <p class="text-xs text-slate-600 mb-2">Verified 24/7 hotel doorstep service, transparent COD rates, zero advance token, and 20-min arrival near Sector 18 & 62.</p>
-                <a href="/call-girl-in-noida/" class="text-xs font-bold text-pink-700 hover:underline">Explore Call Girl in Noida →</a>
+              <div class="p-4 rounded-xl bg-pink-50 border border-pink-200 flex items-start gap-3">
+                <a href="/call-girl-in-noida/" class="shrink-0">
+                  <img src="${getPageThumb('/call-girl-in-noida/')}" alt="Call Girl in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                </a>
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-pink-800 bg-pink-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Doorstep Outcalls</span>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/call-girl-in-noida/" class="hover:text-pink-600 hover:underline">Call Girl in Noida</a></h4>
+                  <p class="text-xs text-slate-600 mb-2">Verified 24/7 hotel doorstep service, transparent COD rates, zero advance token.</p>
+                  <a href="/call-girl-in-noida/" class="text-xs font-bold text-pink-700 hover:underline">Explore Call Girl in Noida →</a>
+                </div>
               </div>
-              <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-indigo-800 bg-indigo-200/80 px-2 py-0.5 rounded-full inline-block mb-1">VIP Corporate Hospitality</span>
-                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-service-in-noida/" class="hover:text-indigo-600 hover:underline">Escorts Service in Noida</a></h4>
-                <p class="text-xs text-slate-600 mb-2">Five-star executive companionship, air hostess models, and discrete hotel room visits along Noida-Greater Noida Expressway.</p>
-                <a href="/escorts-service-in-noida/" class="text-xs font-bold text-indigo-700 hover:underline">Explore Escorts Service →</a>
+              <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
+                <a href="/escorts-service-in-noida/" class="shrink-0">
+                  <img src="${getPageThumb('/escorts-service-in-noida/')}" alt="Escorts Service in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                </a>
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-indigo-800 bg-indigo-200/80 px-2 py-0.5 rounded-full inline-block mb-1">VIP Corporate Hospitality</span>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-service-in-noida/" class="hover:text-indigo-600 hover:underline">Escorts Service in Noida</a></h4>
+                  <p class="text-xs text-slate-600 mb-2">Five-star executive companionship, air hostess models, and discrete hotel room visits.</p>
+                  <a href="/escorts-service-in-noida/" class="text-xs font-bold text-indigo-700 hover:underline">Explore Escorts Service →</a>
+                </div>
               </div>
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full inline-block mb-1">2026 Deep Authority Guides</span>
-                <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="hover:text-amber-700 hover:underline">Noida Escorts 3500+ Word VIP Guide</a></h4>
-                <p class="text-xs text-slate-600 mb-2">Comprehensive 2026 hotel check-in protocols, anti-scam defense manual, realistic pricing tables, and 12 detailed FAQs.</p>
-                <a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="text-xs font-bold text-amber-800 hover:underline">Read Deep Guide →</a>
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+                <a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="shrink-0">
+                  <img src="${getBlogThumb('escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety')}" alt="Noida Escorts VIP Guide" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                </a>
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full inline-block mb-1">2026 Deep Authority Guides</span>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="hover:text-amber-700 hover:underline">Noida Escorts 3500+ Word VIP Guide</a></h4>
+                  <p class="text-xs text-slate-600 mb-2">Hotel check-in protocols, anti-scam defense manual, realistic pricing tables.</p>
+                  <a href="/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/" class="text-xs font-bold text-amber-800 hover:underline">Read Deep Guide →</a>
+                </div>
               </div>
             </div>
           </section>
@@ -1930,19 +1991,19 @@ subRoutes.forEach((route) => {
     preRenderedBody = `
       <div id="root">
         <div style="background:#dc2626;color:#ffffff;padding:8px 16px;font-weight:900;text-align:center;font-size:12px;letter-spacing:0.5px;border-bottom:1px solid #facc15;">FOR RENT &gt; <a href="mailto:r28818890@gmail.com" style="color:#ffffff;text-decoration:underline;font-weight:900;">r28818890@gmail.com</a></div>
-        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-          <header class="max-w-7xl mx-auto mb-8 border-b border-slate-200 pb-6">
-            <nav class="text-xs text-rose-700 mb-4 font-semibold">
+        <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-3 sm:p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
+          <header class="max-w-7xl mx-auto mb-5 border-b border-slate-200 pb-4">
+            <nav class="text-xs text-rose-700 mb-2.5 font-semibold">
               <a href="/" class="hover:underline">Home</a> &gt; 
               <span class="text-slate-900 font-bold">${route.h1.split(' — ')[0] || 'Escorts in Noida'}</span>
             </nav>
-            <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-3 tracking-tight">${route.h1}</h1>
-            <p class="text-base md:text-lg text-slate-600 font-medium">${route.h2}</p>
-            <div class="text-xs text-slate-500 mt-2">100% Real Photo Verified • 20-30 Min 4-Star/5-Star Hotel Outcalls • 24/7 Helpline: <strong>${PHONE}</strong></div>
+            <h1 class="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 mb-2 tracking-tight">${route.h1}</h1>
+            <p class="text-xs sm:text-base md:text-lg text-slate-600 font-medium">${route.h2}</p>
+            <div class="text-xs text-slate-500 mt-2">100% Real Photo Verified • 20-30 Min Hotel Outcalls • Helpline: <strong>${PHONE}</strong></div>
           </header>
 
           <!-- Featured Verified Companions (WebP Images + Exact Locality Alt Tags) -->
-          ${buildFeaturedHomeGirlsStripHtml()}
+          ${buildFeaturedHomeGirlsStripHtml({ placement: 'top' })}
 
           ${buildMasterHubHtml({ variant: route.path, categories: CATEGORIES, localities: LOCALITIES, ads: CLASSIFIED_ADS, routeFaqs })}
         </main>
@@ -1954,12 +2015,13 @@ subRoutes.forEach((route) => {
       localities: LOCALITIES,
       ads: CLASSIFIED_ADS,
       routeFaqs,
-      currentDateDisplay: CURRENT_DATE_DISPLAY
+      currentDateDisplay: CURRENT_DATE_DISPLAY,
+      topStripHtml: route.path === 'gallery' ? '' : buildFeaturedHomeGirlsStripHtml({ placement: 'top' })
     });
   }
 
   if (!route.isRedirectAlias) {
-    const featuredBlock = route.isMasterNoidaHub ? '' : `${buildFeaturedHomeGirlsStripHtml()}\n`;
+    const featuredBlock = route.isProfile ? `${buildFeaturedHomeGirlsStripHtml({ placement: 'bottom' })}\n` : '';
     preRenderedBody = preRenderedBody.replace('</main>', `${featuredBlock}${buildStaticFooterHtml()}\n        </main>`);
   }
 
