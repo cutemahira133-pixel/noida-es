@@ -285,17 +285,17 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
                 </span>
               </h1>
 
-              <p className="hero-subtitle text-xs sm:text-base text-slate-300 leading-relaxed max-w-3xl mb-4 sm:mb-6">
+              <p className="hero-subtitle text-xs sm:text-base text-slate-300 leading-relaxed max-w-3xl mb-3 sm:mb-6 line-clamp-2 sm:line-clamp-none">
                 {pageConfig.subtitle}
               </p>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 mb-3 sm:mb-6">
                 <a
                   href={whatsappBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-600/30 transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-600/30 transition-all"
                 >
                   <MessageCircle size={16} />
                   <span>WhatsApp VIP</span>
@@ -303,15 +303,15 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
 
                 <a
                   href={CONTACT.phoneHref}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-rose-600/30 transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[42px] rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-rose-600/30 transition-all"
                 >
                   <Phone size={16} />
                   <span>Call Now</span>
                 </a>
               </div>
 
-              {/* Quick Trust Highlights */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-3.5 sm:pt-5 border-t border-slate-800/80 text-[11px] sm:text-xs text-slate-300">
+              {/* Quick Trust Highlights (Compact on Desktop / After Gallery on Mobile) */}
+              <div className="hidden sm:grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-3.5 sm:pt-5 border-t border-slate-800/80 text-[11px] sm:text-xs text-slate-300">
                 <div className="flex items-center gap-1.5">
                   <Clock size={14} className="text-rose-400 shrink-0" />
                   <span><strong>20-30 Min</strong> Outcall</span>
@@ -331,8 +331,8 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
               </div>
             </div>
 
-            {/* Quick Outcall Request Box */}
-            <div className="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-sm">
+            {/* Quick Outcall Request Box (Desktop Hero Column — Keeps Mobile Photos Above Fold!) */}
+            <div className="hidden lg:block lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-sm">
               <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
                 <div>
                   <h3 className="font-bold text-white text-base">Instant Outcall Dispatch</h3>

@@ -137,24 +137,24 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
           </h1>
 
           {/* Hero Subtitle */}
-          <p className="text-xs sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-4 sm:mb-6 font-normal leading-relaxed">
+          <p className="text-xs sm:text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-3 sm:mb-6 font-normal leading-relaxed line-clamp-2 sm:line-clamp-none">
             {config.heroSubtitle}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mb-5 max-w-md mx-auto">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-4 mb-2 sm:mb-5 max-w-md mx-auto">
             <a
               href={whatsappBookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-500/25 transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[42px] rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-base shadow-lg shadow-emerald-500/25 transition-all"
             >
               <MessageCircle size={16} />
               <span>WhatsApp 24/7</span>
             </a>
             <a
               href={`tel:${CONTACT.phone}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[44px] rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/30 font-bold text-xs sm:text-base shadow-lg transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-6 sm:py-3.5 min-h-[42px] rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/30 font-bold text-xs sm:text-base shadow-lg transition-all"
             >
               <Phone size={16} />
               <span>Call Hotline</span>
@@ -162,7 +162,7 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
           </div>
 
           {/* 4 Pillars Trust Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto text-left">
+          <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto text-left">
             <div className="bg-slate-800/80 border border-slate-700/80 p-2.5 sm:p-3.5 rounded-xl backdrop-blur-sm">
               <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-xs sm:text-sm mb-0.5">
                 <CheckCircle2 size={14} />

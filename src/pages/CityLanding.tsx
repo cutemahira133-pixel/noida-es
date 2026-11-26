@@ -101,7 +101,7 @@ export const CityLanding: React.FC = () => {
             {area.h1}
           </h1>
 
-          <p className="text-xs sm:text-base text-slate-600 max-w-3xl mb-4 sm:mb-6 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-600 max-w-3xl mb-3 sm:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
             {area.overview[0]}
           </p>
 
@@ -124,7 +124,7 @@ export const CityLanding: React.FC = () => {
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mt-5 pt-4 border-t border-slate-200/80">
+          <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mt-5 pt-4 border-t border-slate-200/80">
             <div className="p-3 bg-white border border-slate-200 rounded-xl">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Outcall Speed</span>
               <span className="text-sm sm:text-base font-black text-slate-900">{area.eta}</span>

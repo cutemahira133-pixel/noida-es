@@ -214,7 +214,7 @@ export const CategoryListingPage: React.FC = () => {
               {seoData.h1}
             </h1>
 
-            <p className="text-xs sm:text-base text-slate-600 leading-relaxed mb-2.5 sm:mb-4">
+            <p className="text-xs sm:text-base text-slate-600 leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-none">
               {seoData.introText}
             </p>
 
@@ -222,7 +222,7 @@ export const CategoryListingPage: React.FC = () => {
               {seoData.landmarkHighlights}
             </p>
 
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-slate-100">
+            <div className="hidden sm:flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-slate-100">
               {currentCategory.subcategories.map((sub, idx) => (
                 <span
                   key={idx}
