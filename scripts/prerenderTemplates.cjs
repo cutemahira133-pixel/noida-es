@@ -34,8 +34,7 @@ const CAT_THUMBS = {
 const PAGE_THUMBS = {
   '/': '/images/simran-vip-escorts-sector-18-noida.webp',
   '/escorts-in-noida/': '/images/high-profile-escorts-sector-137-noida.webp',
-  '/call-girl-in-noida/': '/images/riya-vip-escorts-sector-18-noida.webp',
-  '/escorts-service-in-noida/': '/images/ananya-vip-escorts-sector-18-noida.webp',
+  '/call/girl/in/noida/': '/images/riya-vip-escorts-sector-18-noida.webp',
   '/noida-escorts/': '/images/cash-on-delivery-escorts-indirapuram-noida.webp',
   '/booking/': '/images/hotel-outcall-escorts-pari-chowk-noida.webp',
   '/safety-guide/': '/images/discreet-escorts-sector-128-noida.webp',
@@ -458,7 +457,7 @@ function buildCategoryLocalityPackage({ cat, loc, isDedicatedArea, allCategories
 function buildMasterHubHtml({ variant, categories, localities, ads, routeFaqs }) {
   const topProfiles = renderProfileCardsGrid(ads.slice(0, 6), ads);
 
-  if (variant === 'call-girl-in-noida') {
+  if (variant === 'call/girl/in/noida' || variant === 'call-girl-in-noida') {
     const cgProfiles = renderProfileCardsGrid(ads.filter((a) => a.categorySlug === 'call-girls').slice(0, 6), ads);
     return `
       <section class="max-w-7xl mx-auto my-8 bg-white border border-rose-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-5">
@@ -993,14 +992,14 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
 
 function buildStaticFooterHtml() {
   const footerLinks = [
-    { href: '/call-girls/', label: 'Call Girls' },
+    { href: '/', label: 'Escorts Service Noida' },
+    { href: '/call-girls/', label: 'Call Girls Directory' },
     { href: '/vip-escorts/', label: 'VIP Escorts' },
     { href: '/russian-escorts/', label: 'Russian Escorts' },
     { href: '/adult-meetings/', label: 'Adult Meetings' },
     { href: '/transsexual/', label: 'Transsexual' },
     { href: '/escorts-in-noida/', label: 'Escorts in Noida' },
-    { href: '/call-girl-in-noida/', label: 'Call Girl in Noida' },
-    { href: '/escorts-service-in-noida/', label: 'Escorts Service in Noida' },
+    { href: '/call/girl/in/noida/', label: 'Call Girl in Noida' },
     { href: '/noida-escorts/', label: 'Rate List' },
     { href: '/noida-areas/', label: '18 Noida Areas' },
     { href: '/blog/', label: 'Editorial Blog' },

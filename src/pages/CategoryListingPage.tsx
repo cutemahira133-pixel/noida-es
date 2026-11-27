@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   MapPin, 
   ChevronRight, 
@@ -38,6 +38,8 @@ import NoidaSearchBar from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
 import PostAdModal from '@/components/common/PostAdModal';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
+import NotFoundPage from '@/pages/NotFoundPage';
+import { isScannerJunkPath } from '@/utils/smartNotFound';
 import { BRAND, CONTACT } from '@/config/site';
 
 const getCategoryIcon = (iconName: string) => {
@@ -52,9 +54,13 @@ const getCategoryIcon = (iconName: string) => {
 
 export const CategoryListingPage: React.FC = () => {
   const { category, locality } = useParams<{ category: string; locality?: string }>();
-  
-  const currentCategory = getCategoryBySlug(category || 'vip-escorts') || PORTAL_CATEGORIES[0];
-  const currentLocality = locality ? getLocalityBySlug(locality) : undefined;
+
+  const matchedCategory = category ? getCategoryBySlug(category) : PORTAL_CATEGORIES[0];
+  const matchedLocality = locality ? getLocalityBySlug(locality) : undefined;
+  const candidatePath = '/' + [category, locality].filter(Boolean).join('/');
+  const isInvalidRoute = !matchedCategory || Boolean(locality && !matchedLocality);
+  const currentCategory = matchedCategory || PORTAL_CATEGORIES[0];
+  const currentLocality = matchedLocality;
   const areaDetail = currentLocality ? getNoidaAreaDetail(currentLocality.slug) : undefined;
 
   const [allAds, setAllAds] = useState<ClassifiedAd[]>(INITIAL_CLASSIFIED_ADS);
@@ -74,6 +80,7 @@ export const CategoryListingPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (isInvalidRoute) return;
     let result = [...allAds];
 
     if (currentCategory && currentCategory.slug !== 'all') {
@@ -103,7 +110,14 @@ export const CategoryListingPage: React.FC = () => {
     }
 
     setFilteredAds(result);
-  }, [category, locality, currentCategory, currentLocality, allAds]);
+  }, [category, locality, currentCategory, currentLocality, allAds, isInvalidRoute]);
+
+  if (isInvalidRoute) {
+    if (isScannerJunkPath(candidatePath)) {
+      return <NotFoundPage />;
+    }
+    return <Navigate to="/" replace />;
+  }
 
   const handleFilterChange = (cat: string, loc: string, query: string, activeChips: string[] = []) => {
     let result = [...allAds];

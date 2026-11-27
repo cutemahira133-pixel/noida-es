@@ -38,6 +38,15 @@ import { secureAPI } from '@/services/api';
 import { trackVisitorAndNotifyAdmin } from '@/services/VisitorPushNotifier';
 import { initSecurityShield } from '@/services/securityShield';
 import { trackPageView } from '@/services/analytics';
+import { isScannerJunkPath } from '@/utils/smartNotFound';
+
+const SmartFallbackPage: React.FC = () => {
+  const { pathname } = useLocation();
+  if (isScannerJunkPath(pathname)) {
+    return <NotFoundPage />;
+  }
+  return <Navigate to="/" replace />;
+};
 
 const ScrollToTop = ({ lenis }: { lenis: any | null }) => {
   const { pathname } = useLocation();
@@ -142,11 +151,31 @@ const AppContent: React.FC = () => {
                 <Route path="/noida-areas" element={<NoidaAreasPage />} />
 
                 {/* Dedicated Master Noida Deep Authority Landing Pages */}
+                <Route path="/call/girl/in/noida" element={<NoidaMasterHubPage pageVariant="call-girl" />} />
                 <Route path="/escorts-in-noida" element={<NoidaMasterHubPage />} />
-                <Route path="/call-girl-in-noida" element={<NoidaMasterHubPage pageVariant="call-girl" />} />
-                <Route path="/escorts-service-in-noida" element={<NoidaMasterHubPage pageVariant="escorts-service" />} />
+                <Route path="/call-girl-in-noida" element={<Navigate to="/call/girl/in/noida/" replace />} />
+                <Route path="/call" element={<Navigate to="/call/girl/in/noida/" replace />} />
+                <Route path="/call/girl" element={<Navigate to="/call/girl/in/noida/" replace />} />
+                <Route path="/call/girl/in" element={<Navigate to="/call/girl/in/noida/" replace />} />
                 <Route path="/noida" element={<Navigate to="/escorts-in-noida/" replace />} />
-                <Route path="/call-girls-noida" element={<Navigate to="/call-girls/" replace />} />
+
+                {/* Consolidated Head-Keyword & Relative Pillar Redirects -> Homepage (Zero Cannibalization) */}
+                <Route path="/escorts-service-in-noida" element={<Navigate to="/" replace />} />
+                <Route path="/escorts-service-noida" element={<Navigate to="/" replace />} />
+                <Route path="/escort-service-in-noida" element={<Navigate to="/" replace />} />
+                <Route path="/escort-service-noida" element={<Navigate to="/" replace />} />
+                <Route path="/escorts-service" element={<Navigate to="/" replace />} />
+                <Route path="/escort-service" element={<Navigate to="/" replace />} />
+                <Route path="/noida-call-girl" element={<Navigate to="/" replace />} />
+                <Route path="/noida-callgirl" element={<Navigate to="/" replace />} />
+                <Route path="/callgirl-noida" element={<Navigate to="/" replace />} />
+                <Route path="/call-girls-noida" element={<Navigate to="/" replace />} />
+                <Route path="/call-girl" element={<Navigate to="/" replace />} />
+                <Route path="/callgirl" element={<Navigate to="/" replace />} />
+                <Route path="/escorts-noida" element={<Navigate to="/" replace />} />
+                <Route path="/escort-in-noida" element={<Navigate to="/" replace />} />
+                <Route path="/noida-escort" element={<Navigate to="/" replace />} />
+                <Route path="/escorts" element={<Navigate to="/" replace />} />
 
                 {/* Dedicated Master SEO Landing Page (Price & Booking Guide) */}
                 <Route path="/noida-escorts" element={<MasterSeoPillarPage targetSlug="noida-escorts" />} />
@@ -170,11 +199,6 @@ const AppContent: React.FC = () => {
                 {/* Protected Admin */}
                 <Route path="/admin" element={<AdminNotificationPanel />} />
 
-                {/* Cannibalized Pillar Redirects to Consolidated Canonical Targets */}
-                <Route path="/noida-callgirl" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/callgirl-noida" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/escorts-noida" element={<Navigate to="/" replace />} />
-
                 {/* Legacy Massage Redirects to Call Girls */}
                 <Route path="/massages" element={<Navigate to="/call-girls/" replace />} />
                 <Route path="/massage" element={<Navigate to="/call-girls/" replace />} />
@@ -186,8 +210,8 @@ const AppContent: React.FC = () => {
                 <Route path="/services/couple-massage" element={<Navigate to="/call-girls/" replace />} />
                 <Route path="/services/full-body-massage" element={<Navigate to="/call-girls/" replace />} />
 
-                {/* 404 Catch-all: Render genuine 404 noindex page (prevents Soft 404) */}
-                <Route path="*" element={<NotFoundPage />} />
+                {/* Smart Fallback: scanner/junk probes stay 404 noindex; human missing URLs redirect cleanly to Home */}
+                <Route path="*" element={<SmartFallbackPage />} />
               </Routes>
             </Suspense>
             {(() => {

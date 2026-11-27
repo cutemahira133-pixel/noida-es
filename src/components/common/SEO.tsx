@@ -40,10 +40,10 @@ const SEO: React.FC<SEOProps> = ({
   const location = useLocation();
   const cleanPath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
   const canonical = (url ? url.split('#')[0].split('?')[0] : `${BRAND.domain}${cleanPath}`);
-  const fullTitle = trimAtWord(title || 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall', 65);
+  const fullTitle = trimAtWord(title || 'Call Girl Noida | Escorts Service Noida — Real Photo COD', 65);
   const fullDesc = trimAtWord(
     description ||
-      'Verified Escorts in Noida Call Girls with genuine photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
+      'Verified Call Girl Noida & Escorts Service Noida with real photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
     160
   );
 

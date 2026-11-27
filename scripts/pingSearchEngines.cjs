@@ -8,11 +8,9 @@ const HOST = 'wenoidaescorts.com';
 const priorityUrls = [
   'https://wenoidaescorts.com/',
   'https://wenoidaescorts.com/escorts-in-noida/',
-  'https://wenoidaescorts.com/call-girl-in-noida/',
-  'https://wenoidaescorts.com/escorts-service-in-noida/',
+  'https://wenoidaescorts.com/call/girl/in/noida/',
   'https://wenoidaescorts.com/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/',
   'https://wenoidaescorts.com/blog/call-girl-in-noida-verified-hotel-doorstep-service-localities-cod-rates/',
-  'https://wenoidaescorts.com/noida/',
   'https://wenoidaescorts.com/call-girls/',
   'https://wenoidaescorts.com/vip-escorts/',
   'https://wenoidaescorts.com/russian-escorts/',

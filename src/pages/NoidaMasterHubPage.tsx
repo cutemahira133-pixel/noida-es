@@ -42,7 +42,7 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
   const location = useLocation();
 
   const variant = pageVariant || (
-    location.pathname.includes('call-girl-in-noida')
+    location.pathname.includes('call/girl/in/noida') || location.pathname.includes('call-girl-in-noida')
       ? 'call-girl'
       : location.pathname.includes('escorts-service-in-noida')
       ? 'escorts-service'
@@ -54,17 +54,17 @@ export const NoidaMasterHubPage: React.FC<NoidaMasterHubPageProps> = ({ pageVari
   const pageConfig = useMemo(() => {
     if (variant === 'call-girl') {
       return {
-        slug: 'call-girl-in-noida',
-        title: 'Call Girl in Noida | Verified Noida Call Girl COD Outcall',
-        desc: 'Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery. Call 8218125815.',
+        slug: 'call/girl/in/noida',
+        title: 'Call Girl in Noida | Verified 24/7 Real Photo COD Outcall',
+        desc: 'Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery. Call +91 8218125815.',
         h1Top: 'Call Girl in Noida',
-        h1Sub: '100% Real-Photo Noida Call Girl & 24/7 COD Hotel Outcalls',
+        h1Sub: '100% Real-Photo Doorstep Companions & 24/7 COD Hotel Outcalls',
         h2: 'Doorstep 20-30 min hotel room visits across Sector 18, 62, 50, 137 & Greater Noida. Zero advance token COD!',
-        subtitle: 'Explore verified independent Noida call girl and call girls in Noida listings with 100% real photographs and zero advance deposit. Prompt 20 to 30-minute hotel outcalls across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
+        subtitle: 'Explore verified independent call girl in Noida listings with 100% real photographs and zero advance deposit. Prompt 20 to 30-minute hotel outcalls across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
         breadcrumbName: 'Call Girl in Noida',
-        keywords: 'noida call girl, call girl in noida, noida call girls, independent call girl noida, verified call girl in noida, call girl number noida',
+        keywords: 'call girl in noida, noida call girl, independent call girl noida, verified call girl in noida, call girl number noida',
         businessName: `${BRAND.name} - Call Girl in Noida & VIP Companions`,
-        businessDesc: 'Verified Noida call girl directory with 100% genuine photos. 20-30 min doorstep hotel outcalls, zero advance token, and cash on delivery across Sector 18, 62, 50, 137 & Greater Noida.'
+        businessDesc: 'Verified Call Girl in Noida directory with 100% genuine photos. 20-30 min doorstep hotel outcalls, zero advance token, and cash on delivery across Sector 18, 62, 50, 137 & Greater Noida.'
       };
     }
     if (variant === 'escorts-service') {

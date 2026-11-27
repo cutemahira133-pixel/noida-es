@@ -1,21 +1,69 @@
 # 301 Permanent Redirects for Legacy Massage URLs
-/massages               /call-girls         301
-/massage                /call-girls         301
-/services/massages      /call-girls         301
-/services/thai-massage  /call-girls         301
-/services/swedish-massage /call-girls       301
-/services/deep-tissue   /call-girls         301
-/services/balinese-massage /call-girls      301
-/services/couple-massage /call-girls        301
-/services/full-body-massage /call-girls     301
+/massages               /call-girls/         301
+/massages/              /call-girls/         301
+/massage                /call-girls/         301
+/massage/               /call-girls/         301
+/services/massages      /call-girls/         301
+/services/massages/     /call-girls/         301
+/services/thai-massage  /call-girls/         301
+/services/swedish-massage /call-girls/       301
+/services/deep-tissue   /call-girls/         301
+/services/balinese-massage /call-girls/      301
+/services/couple-massage /call-girls/        301
+/services/full-body-massage /call-girls/     301
 
-# 301 Permanent Redirects for Cannibalized Duplicate Pillar Routes
-/noida-callgirl         /call-girls         301
-/noida-callgirl/        /call-girls         301
-/callgirl-noida         /call-girls         301
-/callgirl-noida/        /call-girls         301
-/escorts-noida          /                   301
-/escorts-noida/         /                   301
+# 301 Permanent Redirects for Call Girl in Noida Hierarchy
+/call-girl-in-noida     /call/girl/in/noida/ 301
+/call-girl-in-noida/    /call/girl/in/noida/ 301
+/call                   /call/girl/in/noida/ 301
+/call/                  /call/girl/in/noida/ 301
+/call/girl              /call/girl/in/noida/ 301
+/call/girl/             /call/girl/in/noida/ 301
+/call/girl/in           /call/girl/in/noida/ 301
+/call/girl/in/          /call/girl/in/noida/ 301
+/noida                  /escorts-in-noida/   301
+/noida/                 /escorts-in-noida/   301
 
-# SPA fallback
-/*                      /index.html         200
+# 301 Permanent Redirects for Head-Keyword & Relative Variants -> Homepage (Zero Cannibalization)
+/escorts-service-in-noida /                  301
+/escorts-service-in-noida/ /                 301
+/escorts-service-noida  /                    301
+/escorts-service-noida/ /                    301
+/escort-service-in-noida /                   301
+/escort-service-in-noida/ /                  301
+/escort-service-noida   /                    301
+/escort-service-noida/  /                    301
+/escorts-service        /                    301
+/escorts-service/       /                    301
+/escort-service         /                    301
+/escort-service/        /                    301
+/noida-call-girl        /                    301
+/noida-call-girl/       /                    301
+/noida-callgirl         /                    301
+/noida-callgirl/        /                    301
+/callgirl-noida         /                    301
+/callgirl-noida/        /                    301
+/call-girls-noida       /                    301
+/call-girls-noida/      /                    301
+/call-girl              /                    301
+/call-girl/             /                    301
+/callgirl               /                    301
+/callgirl/              /                    301
+/escorts-noida          /                    301
+/escorts-noida/         /                    301
+/escort-in-noida        /                    301
+/escort-in-noida/       /                    301
+/noida-escort           /                    301
+/noida-escort/          /                    301
+/escorts                /                    301
+/escorts/               /                    301
+
+# True 404 status for automated scanner / admin probes
+/admin/*                /404.html            404
+/api/*                  /404.html            404
+/wp-admin/*             /404.html            404
+/wp-content/*           /404.html            404
+/wp-includes/*          /404.html            404
+
+# SPA fallback (unknown non-junk paths are cleanly redirected by React router)
+/*                      /index.html          200

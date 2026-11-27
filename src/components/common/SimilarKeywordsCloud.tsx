@@ -43,8 +43,14 @@ const resolveKeywordLink = (keyword: string, areaSlug?: string, defaultCategory:
   if (kw.includes('room service') || kw.includes('booking') || kw.includes('whatsapp') || kw.includes('number')) {
     return '/booking';
   }
+  if (kw === 'call girl in noida' && !areaSlug) {
+    return '/call/girl/in/noida/';
+  }
+  if ((kw === 'call girl noida' || kw === 'noida call girl' || kw === 'escorts service noida' || kw === 'noida escort service' || kw === 'escort service in noida') && !areaSlug) {
+    return '/';
+  }
   if (kw.includes('escort') || kw.includes('call girl')) {
-    return `/${defaultCategory}${slug}`;
+    return `/${defaultCategory}${slug}/`.replace(/\/\/$/, '/');
   }
   return areaSlug ? `/area/${areaSlug}` : `/${defaultCategory}`;
 };

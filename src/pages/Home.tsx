@@ -52,14 +52,14 @@ const HOME_KEYWORD_GROUPS = [
   {
     groupName: 'Core Local Searches',
     keywords: [
+      'call girl noida',
+      'escorts service noida',
+      'call girl in noida',
+      'noida call girl',
       'escorts in noida',
-      'call girls in noida',
-      'noida escort service',
+      'escort service in noida',
       'independent escorts noida',
-      'vip companions noida',
-      'russian escorts in noida',
-      'noida call girl number',
-      'female escorts in noida'
+      'russian escorts in noida'
     ]
   },
   {
@@ -229,11 +229,11 @@ export const Home: React.FC = () => {
   // Full Unified Schema JSON-LD for Homepage: LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating
   const homeSchema = buildFullPageSchema({
     pagePath: '/',
-    pageName: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
-    pageDescription: 'Premier verified directory for independent call girls, VIP models, and 24/7 hotel outcall companions in Noida & NCR.',
+    pageName: 'Call Girl Noida | Escorts Service Noida — Real Photo COD',
+    pageDescription: 'Premier verified portal for Call Girl Noida & 24/7 Escorts Service Noida featuring real photos and instant 5-star hotel outcalls across NCR.',
     pageType: 'CollectionPage',
-    serviceName: 'Escorts in Noida & VIP Call Girls Outcall Service',
-    serviceDescription: 'Verified 24/7 independent escorts and 5-star hotel outcall companionship across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
+    serviceName: 'Call Girl Noida & Escorts Service Noida',
+    serviceDescription: 'Verified 24/7 Call Girl Noida & Escorts Service Noida outcall companionship across Sector 18, Sector 62, Sector 50, Noida Expressway, and Greater Noida.',
     areaServed: NOIDA_LOCALITIES.map((loc) => `${loc.name}, Noida NCR`),
     breadcrumbs: [{ name: 'Home', path: '/' }],
     faqs: homeFaqs.map((f) => ({ question: f.q, answer: f.a })),
@@ -258,15 +258,15 @@ export const Home: React.FC = () => {
       {/* Real-Time Live Activity Toast */}
       <LiveActivityToast />
 
-      {/* Primary Technical SEO Meta Tags (Capped strictly to <=58 chars) */}
+      {/* Primary Technical SEO Meta Tags (Capped strictly to <=60 chars) */}
       <SEO
-        title="Escorts in Noida Call Girls | Real Photo COD Hotel Outcall"
-        description="Verified Escorts in Noida Call Girls with genuine photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!"
+        title="Call Girl Noida | Escorts Service Noida — Real Photo COD"
+        description="Verified Call Girl Noida & Escorts Service Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!"
         schema={homeSchema}
-        keywords="escorts in noida call girls, noida call girl, noida call girls, call girl in noida, escorts in noida, noida escorts, escort service in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida"
+        keywords="call girl noida, escorts service noida, call girl in noida, escorts in noida, noida call girl, noida escorts, escort service in noida, independent call girl noida, russian escorts noida, sector 18 call girls, sector 62 escorts, cash on delivery escorts noida"
       />
 
-      {/* ── 1. HERO SECTION (Targeting Primary Keyword: "escorts in noida") ── */}
+      {/* ── 1. HERO SECTION (Targeting Primary Keywords: "call girl noida" & "escorts service noida") ── */}
       <section className="relative overflow-hidden bg-slate-950 text-white pt-5 pb-7 sm:pt-10 sm:pb-12 px-3 sm:px-6 border-b border-amber-500/20">
         
         {/* Alluring Hot Model Background Image with Cinematic Vignette Overlay */}
@@ -305,15 +305,15 @@ export const Home: React.FC = () => {
             </span>
           </div>
 
-          {/* EXACTLY ONE H1: Contains primary keyword "Escorts in Noida Call Girls" */}
+          {/* EXACTLY ONE H1: Targets both "Call Girl Noida" & "Escorts Service Noida" */}
           <h1 className="font-black text-2xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-2.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-            Escorts in Noida Call Girls
+            Call Girl Noida &amp; Escorts Service Noida
           </h1>
 
           {/* Light-colored luxury glass card for subhead */}
           <div className="max-w-3xl mx-auto mb-3.5 sm:mb-5 p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.18)] text-slate-800 text-center">
             <p className="text-[11px] sm:text-sm text-slate-800 leading-relaxed font-semibold">
-              Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India, Sector 18 Metro, Botanical Garden, and Noida Expressway. Genuine companions with complete privacy.
+              Verified Call Girl Noida &amp; 24/7 Escorts Service Noida with real photos near DLF Mall of India, Sector 18 Metro, Sector 62 &amp; Expressway. Zero advance COD outcalls.
             </p>
           </div>
 
@@ -590,7 +590,7 @@ export const Home: React.FC = () => {
               to="/escorts-in-noida/"
               className="shrink-0 w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:scale-105 active:scale-95"
             >
-              <img src={getRouteVisual('/call-girl-in-noida/').image} alt="Noida Hub" width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
+              <img src={getRouteVisual('/call/girl/in/noida/').image} alt="Call Girl in Noida Hub" width={22} height={22} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
               <span>Explore Noida Hub</span>
               <ArrowRight size={14} />
             </Link>
@@ -663,18 +663,22 @@ export const Home: React.FC = () => {
             {/* Header & Overview */}
             <div>
               <span className="text-xs font-black text-amber-600 uppercase tracking-widest block mb-1">
-                Premier Escort Services in Noida
+                Call Girl Noida &amp; Premier Escorts Service Noida
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-4">
-                The Definitive Guide to Booking Verified Escorts in Noida & NCR
+                The Definitive Guide to Booking Call Girl Noida &amp; Escorts Service Noida
               </h2>
               <p>
-                Noida, one of India's fastest-growing planned industrial and commercial hubs in the National Capital Region (NCR), is home to world-class corporate parks, multinational tech headquarters, and premier luxury hospitality destinations. Whether you are an executive visiting the multinational IT corridors of Sector 62 and Advant Navis on the Expressway, attending an international symposium at the India Expo Mart in Greater Noida, or enjoying a leisurely stay near DLF Mall of India and Sector 18, Escorts Hub Noida offers the most discreet, reliable, and verified adult companionship directory in the region.
+                Noida, one of India's fastest-growing planned industrial and commercial hubs in the National Capital Region (NCR), is home to world-class corporate parks, multinational tech headquarters, and premier luxury hospitality destinations. Whether you are an executive visiting the multinational IT corridors of Sector 62 and Advant Navis on the Expressway, attending an international symposium at the India Expo Mart in Greater Noida, or staying near DLF Mall of India and Sector 18, Escorts Hub Noida delivers the most trusted <strong>Call Girl Noida</strong> and <strong>Escorts Service Noida</strong> experience in NCR.
               </p>
               <p>
-                Our directory features strictly verified independent escorts, high-profile college companions, air hostess models, and elite corporate call girls available for 24/7 doorstep hotel outcall appointments. Operating with a verified-photo standard, we prioritize client security, personal confidentiality, and transparent real-photo authenticity above all else.
+                Our directory features strictly verified independent call girls, high-profile college companions, air hostess models, and elite corporate escorts available for 24/7 doorstep hotel outcall appointments. Explore our dedicated <Link to="/call/girl/in/noida/" className="text-rose-600 font-bold hover:underline">Call Girl in Noida</Link> portal or browse sector guides below with 100% real-photo Cash on Delivery guarantees.
               </p>
-              <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="not-prose grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <Link to="/call/girl/in/noida/" className="flex items-center gap-3 p-3 rounded-xl bg-rose-50/70 border border-rose-200 hover:border-rose-400 transition-all">
+                  <img src={getRouteVisual('/call/girl/in/noida/').image} alt="Call Girl in Noida" width={40} height={48} loading="lazy" decoding="async" className="w-10 h-12 rounded-lg object-cover object-top shrink-0" />
+                  <span className="text-xs sm:text-sm font-black text-rose-800">Call Girl in Noida Portal →</span>
+                </Link>
                 <Link to="/escorts-in-noida/" className="flex items-center gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400 transition-all">
                   <img src={getRouteVisual('/escorts-in-noida/').image} alt="Escorts in Noida Hub" width={40} height={48} loading="lazy" decoding="async" className="w-10 h-12 rounded-lg object-cover object-top shrink-0" />
                   <span className="text-xs sm:text-sm font-black text-amber-800">Escorts in Noida Master Hub →</span>

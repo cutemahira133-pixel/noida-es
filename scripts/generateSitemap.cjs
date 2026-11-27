@@ -18,8 +18,7 @@ const add = (route, priority, changefreq) => urls.set(`${DOMAIN}/${route}`.repla
 [
   ['', '1.0', 'daily'],
   ['escorts-in-noida', '1.0', 'daily'],
-  ['call-girl-in-noida', '1.0', 'daily'],
-  ['escorts-service-in-noida', '1.0', 'daily'],
+  ['call/girl/in/noida', '1.0', 'daily'],
   ['noida-escorts', '1.0', 'daily'],
   ['gallery', '0.85', 'daily'],
   ['about', '0.7', 'monthly'], ['contact', '0.8', 'monthly'],
@@ -93,14 +92,19 @@ const escXml = (s) => String(s || '')
 // Generate Clean Noida RSS 2.0 & Atom Feeds (Zero Legacy Jaipur URLs)
 const feedEntries = [
   {
-    title: 'Escorts in Noida Call Girls | 100% Real Photo COD Outcall',
+    title: 'Call Girl Noida | Escorts Service Noida — Real Photo COD',
     url: `${DOMAIN}/`,
-    desc: `Verified Escorts in Noida Call Girls with 100% real photos, 20-min 5-star hotel outcall across Sector 18, 62 & Expressway, and Cash on Delivery. Call ${PHONE}.`
+    desc: `Verified Call Girl Noida & Escorts Service Noida with 100% real photos, 20-min 5-star hotel outcall across Sector 18, 62 & Expressway, and Cash on Delivery. Call ${PHONE}.`
   },
   {
-    title: 'Call Girls in Noida — Sector 18, 62 & Expressway Directory',
+    title: 'Call Girl in Noida | Verified 24/7 Real Photo COD Outcall',
+    url: `${DOMAIN}/call/girl/in/noida/`,
+    desc: `Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery.`
+  },
+  {
+    title: 'Call Girls Directory in Noida — All 18 Sectors',
     url: `${DOMAIN}/call-girls/`,
-    desc: `Browse photo-verified independent call girls and VIP companions across all 18 Noida & NCR sectors with 24/7 doorstep delivery.`
+    desc: `Browse photo-verified independent call girls across all 18 Noida & NCR sectors with 24/7 doorstep delivery.`
   },
   {
     title: 'VIP Escorts in Noida — Elite Models & 5-Star Hotel Outcall',

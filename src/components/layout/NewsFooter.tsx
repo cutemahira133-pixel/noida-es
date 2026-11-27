@@ -99,10 +99,10 @@ export const NewsFooter: React.FC = () => {
               </h4>
               <ul className="space-y-1.5 text-[11px]">
                 {[
-                  { to: '/call-girls/', label: 'Noida Call Girl Directory', cls: 'text-amber-300 font-bold hover:underline' },
+                  { to: '/', label: 'Escorts Service Noida', cls: 'text-amber-300 font-bold hover:underline' },
+                  { to: '/call/girl/in/noida/', label: 'Call Girl in Noida', cls: 'text-rose-300 font-medium hover:underline' },
                   { to: '/escorts-in-noida/', label: 'Escorts in Noida Hub', cls: 'text-rose-400 font-bold hover:underline' },
-                  { to: '/call-girl-in-noida/', label: 'Call Girl in Noida', cls: 'text-rose-300 font-medium hover:underline' },
-                  { to: '/escorts-service-in-noida/', label: 'Escorts Service in Noida', cls: 'text-rose-300 font-medium hover:underline' },
+                  { to: '/call-girls/', label: '18-Sector Call Girls Directory', cls: 'text-slate-300 font-medium hover:text-amber-400' },
                   { to: '/booking/', label: 'Fast 24/7 Booking', cls: 'text-amber-400 font-bold hover:underline' },
                   { to: '/safety-guide/', label: 'Safety & Scam Prevention', cls: 'text-slate-300 hover:text-amber-400 transition-colors' },
                   { to: '/about/', label: 'About Portal', cls: 'text-slate-300 hover:text-amber-400 transition-colors' },

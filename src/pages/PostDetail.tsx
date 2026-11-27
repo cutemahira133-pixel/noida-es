@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Phone, MessageCircle, Calendar } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { isScannerJunkPath } from '@/utils/smartNotFound';
 import { getBlogVisual } from '@/config/routeVisuals';
 import { getLiveBlogBySlug, getLiveBlogs } from '@/services/autoPublishEngine';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
@@ -12,6 +13,7 @@ import { buildFullPageSchema } from '@/utils/schemaBuilder';
 const PostDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   
   const post = useMemo(() => {
     if (!id) return undefined;
@@ -23,7 +25,10 @@ const PostDetail: React.FC = () => {
   }, [id]);
 
   if (!post) {
-    return <NotFoundPage />;
+    if (isScannerJunkPath(pathname)) {
+      return <NotFoundPage />;
+    }
+    return <Navigate to="/" replace />;
   }
 
   const currentUrl = `${BRAND.domain}/blog/${post.slug}/`;

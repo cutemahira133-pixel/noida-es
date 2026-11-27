@@ -25,7 +25,7 @@ const ServicePage: React.FC = () => {
   if (service === null) {
     const found = SERVICES.find(s => s.slug === slug);
     if (!found) {
-      return <Navigate to="/call-girls/" replace />;
+      return <Navigate to="/" replace />;
     }
   }
 

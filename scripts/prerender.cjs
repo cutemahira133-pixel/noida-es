@@ -41,10 +41,10 @@ const CATEGORIES = [
   { 
     slug: 'call-girls', 
     name: 'Call Girls', 
-    keyword: 'noida call girl, noida call girls, call girls and VIP escort models', 
-    h1: 'Noida Call Girl & Call Girls in Noida',
-    title: 'Noida Call Girl | Independent Call Girls in Noida COD',
-    desc: 'Looking for a verified Noida call girl? Browse independent call girls in Noida with 100% real photos, 20-min 5-star hotel outcall & zero advance COD.'
+    keyword: 'call girls directory, sector call girls and verified VIP companions', 
+    h1: 'Call Girls Directory in Noida — All 18 Sectors',
+    title: 'Call Girls Directory Noida | 18 Sectors Real Photo COD',
+    desc: 'Browse the verified Call Girls Directory across 18 Noida & NCR sectors. 100% real photos, 20-min 5-star hotel outcall & zero advance COD.'
   },
   { 
     slug: 'vip-escorts', 
@@ -692,9 +692,9 @@ const subRoutes = [];
 // 0. Homepage
 subRoutes.push({
   path: '',
-  title: 'Escorts in Noida Call Girls | Real Photo COD Hotel Outcall',
-  desc: 'Verified Escorts in Noida Call Girls with genuine photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!',
-  h1: 'Escorts in Noida Call Girls',
+  title: 'Call Girl Noida | Escorts Service Noida — Real Photo COD',
+  desc: 'Verified Call Girl Noida & Escorts Service Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!',
+  h1: 'Call Girl Noida & Escorts Service Noida',
   h2: 'Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India & Noida Expressway',
   isHome: true
 });
@@ -915,26 +915,41 @@ const MASTER_SEO_ROUTES = [
     canonicalTarget: `${DOMAIN}/escorts-in-noida/`
   },
   {
-    path: 'call-girl-in-noida',
-    title: 'Call Girl in Noida | Verified Noida Call Girl COD Outcall',
-    desc: 'Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery. Call 8218125815.',
-    h1: 'Call Girl in Noida — Verified Noida Call Girl & 24/7 Hotel Outcall',
+    path: 'call/girl/in/noida',
+    title: 'Call Girl in Noida | Verified 24/7 Real Photo COD Outcall',
+    desc: 'Genuine Call Girl in Noida with real photos and 20-min hotel outcall across Sector 18, 62 & Expressway. Zero advance Cash on Delivery. Call +91 8218125815.',
+    h1: 'Call Girl in Noida — Verified Models & 24/7 COD Hotel Outcall',
     h2: 'Doorstep 20-30 min hotel room visits across Sector 18, 62, 50, 137 & Greater Noida. Zero advance token COD!',
     locName: 'Noida',
-    keyword: 'noida call girl, call girl in noida, noida call girls, independent call girl in noida, hotel outcall call girl',
+    keyword: 'call girl in noida, noida call girl, independent call girl in noida, hotel outcall call girl',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
     isMasterNoidaHub: true
   },
   {
-    path: 'escorts-service-in-noida',
-    title: 'Escorts Service in Noida | VIP 5-Star Hotel Outcall Models',
-    desc: 'Premier escorts service in Noida with verified real photos and 20-min arrival to Radisson Blu, Crowne Plaza & Jaypee Greens suites. Zero advance COD.',
-    h1: 'Escorts Service in Noida — Premier 24/7 Verified Companion Directory',
-    h2: 'Verified 24/7 doorstep hotel outcalls across all 18 Noida sectors. 100% real photo verification and Zero advance token COD.',
+    path: 'call-girl-in-noida',
+    title: 'Redirecting to Call Girl in Noida | Escorts Hub Noida',
+    desc: 'Consolidated Call Girl in Noida directory at /call/girl/in/noida/.',
+    h1: 'Call Girl in Noida',
+    h2: 'Redirecting to /call/girl/in/noida/',
     locName: 'Noida',
-    keyword: 'escorts service in noida, noida escort service, escort services noida, 24/7 hotel outcall escort service',
+    keyword: 'call girl in noida',
     landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
-    isMasterNoidaHub: true
+    isRedirectAlias: true,
+    noIndex: true,
+    canonicalTarget: `${DOMAIN}/call/girl/in/noida/`
+  },
+  {
+    path: 'escorts-service-in-noida',
+    title: 'Redirecting to Escorts Service Noida | Escorts Hub Noida',
+    desc: 'Consolidated Escorts Service Noida portal on Homepage.',
+    h1: 'Call Girl Noida & Escorts Service Noida',
+    h2: 'Redirecting to Primary Escorts Service Noida Homepage',
+    locName: 'Noida',
+    keyword: 'escorts service noida, escorts service in noida',
+    landmark: 'Sector 18, Sector 62, Expressway, and Greater Noida',
+    isRedirectAlias: true,
+    noIndex: true,
+    canonicalTarget: `${DOMAIN}/`
   },
   {
     path: 'noida-escorts',
@@ -1013,6 +1028,13 @@ console.log(`Starting SSG Pre-rendering script for ${subRoutes.length} programma
 let count = 0;
 subRoutes.forEach((route) => {
   const routeDir = path.join(distDir, route.path);
+  if (route.isRedirectAlias) {
+    // Do NOT emit static HTML for 301 aliases so Cloudflare _redirects returns real HTTP 301
+    if (route.path && fs.existsSync(routeDir)) {
+      fs.rmSync(routeDir, { recursive: true, force: true });
+    }
+    return;
+  }
   if (!fs.existsSync(routeDir)) {
     fs.mkdirSync(routeDir, { recursive: true });
   }
@@ -1243,7 +1265,7 @@ subRoutes.forEach((route) => {
       pageName: route.title,
       pageDesc: route.desc,
       pageType: 'CollectionPage',
-      serviceName: 'Escorts in Noida & VIP Call Girls Outcall Service',
+      serviceName: 'Call Girl Noida & Escorts Service Noida',
       serviceDesc: route.desc,
       areaServed: LOCALITIES.map((l) => `${l.name}, Noida NCR`),
       breadcrumbs: [{ name: 'Home', item: `${DOMAIN}/` }],
@@ -1852,12 +1874,12 @@ subRoutes.forEach((route) => {
 
               <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-8 mb-3">Call Girl in Noida — 100% Real Photo Verified Doorstep Outcalls</h2>
               <p>
-                When organizing companionship in Gautam Buddha Nagar, nothing rivals the comfort and safety of verified <strong><a href="/call-girl-in-noida/" class="text-rose-600 font-bold hover:underline">call girl in noida</a></strong> services. From executive suites at Radisson Blu Sector 18 to quiet private residences in Sector 137 along the Expressway, our models deliver punctual 20-minute arrival with zero advance token deposits. Browse our certified photo galleries, pick your preferred college model or elite hostess, and settle payment 100% in cash upon arrival.
+                When organizing companionship in Gautam Buddha Nagar, nothing rivals the comfort and safety of verified <strong><a href="/call/girl/in/noida/" class="text-rose-600 font-bold hover:underline">call girl in noida</a></strong> services. From executive suites at Radisson Blu Sector 18 to quiet private residences in Sector 137 along the Expressway, our models deliver punctual 20-minute arrival with zero advance token deposits. Browse our certified photo galleries, pick your preferred college model or elite hostess, and settle payment 100% in cash upon arrival.
               </p>
 
-              <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-8 mb-3">Escorts Service in Noida — VIP 5-Star Corporate Hospitality</h2>
+              <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-8 mb-3">Escorts Service Noida — VIP 5-Star Corporate Hospitality</h2>
               <p>
-                For corporate directors, multinational delegates, and business travelers visiting the tech hubs of Sector 62 and India Expo Mart, our <strong><a href="/escorts-service-in-noida/" class="text-indigo-600 font-bold hover:underline">escorts service in noida</a></strong> provides unmatched sophistication, fluent conversational etiquette, and discreet accompaniment for luxury dinners and overnight hotel stays.
+                For corporate directors, multinational delegates, and business travelers visiting the tech hubs of Sector 62 and India Expo Mart, our <strong><a href="/" class="text-indigo-600 font-bold hover:underline">escorts service noida</a></strong> portal provides unmatched sophistication, fluent conversational etiquette, and discreet accompaniment for luxury dinners and overnight hotel stays.
               </p>
 
               <h3 class="text-lg font-black text-slate-900 mt-6 mb-2">2026 Official Cash-on-Delivery (COD) Tariff Matrix</h3>
@@ -1937,25 +1959,25 @@ subRoutes.forEach((route) => {
                 </div>
               </div>
               <div class="p-4 rounded-xl bg-pink-50 border border-pink-200 flex items-start gap-3">
-                <a href="/call-girl-in-noida/" class="shrink-0">
-                  <img src="${getPageThumb('/call-girl-in-noida/')}" alt="Call Girl in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                <a href="/call/girl/in/noida/" class="shrink-0">
+                  <img src="${getPageThumb('/call/girl/in/noida/')}" alt="Call Girl in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
                 </a>
                 <div>
                   <span class="text-[10px] font-black uppercase tracking-wider text-pink-800 bg-pink-200/80 px-2 py-0.5 rounded-full inline-block mb-1">Doorstep Outcalls</span>
-                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/call-girl-in-noida/" class="hover:text-pink-600 hover:underline">Call Girl in Noida</a></h4>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/call/girl/in/noida/" class="hover:text-pink-600 hover:underline">Call Girl in Noida</a></h4>
                   <p class="text-xs text-slate-600 mb-2">Verified 24/7 hotel doorstep service, transparent COD rates, zero advance token.</p>
-                  <a href="/call-girl-in-noida/" class="text-xs font-bold text-pink-700 hover:underline">Explore Call Girl in Noida →</a>
+                  <a href="/call/girl/in/noida/" class="text-xs font-bold text-pink-700 hover:underline">Explore Call Girl in Noida →</a>
                 </div>
               </div>
               <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
-                <a href="/escorts-service-in-noida/" class="shrink-0">
-                  <img src="${getPageThumb('/escorts-service-in-noida/')}" alt="Escorts Service in Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
+                <a href="/" class="shrink-0">
+                  <img src="${getPageThumb('/')}" alt="Escorts Service Noida" width="48" height="60" loading="lazy" decoding="async" class="w-12 h-15 rounded-lg object-cover object-top" />
                 </a>
                 <div>
                   <span class="text-[10px] font-black uppercase tracking-wider text-indigo-800 bg-indigo-200/80 px-2 py-0.5 rounded-full inline-block mb-1">VIP Corporate Hospitality</span>
-                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/escorts-service-in-noida/" class="hover:text-indigo-600 hover:underline">Escorts Service in Noida</a></h4>
+                  <h4 class="font-black text-slate-900 text-sm mb-1"><a href="/" class="hover:text-indigo-600 hover:underline">Escorts Service Noida</a></h4>
                   <p class="text-xs text-slate-600 mb-2">Five-star executive companionship, air hostess models, and discrete hotel room visits.</p>
-                  <a href="/escorts-service-in-noida/" class="text-xs font-bold text-indigo-700 hover:underline">Explore Escorts Service →</a>
+                  <a href="/" class="text-xs font-bold text-indigo-700 hover:underline">Explore Escorts Service Noida →</a>
                 </div>
               </div>
               <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">

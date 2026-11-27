@@ -82,11 +82,11 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
         ? `Stationed near ${areaData.metro} and ${areaData.landmarks.join(', ')}. Doorstep outcalls arrive in ${areaData.eta} to ${areaData.hotels.map(h => h.name).join(', ')}.`
         : `Verified independent call girls in ${locName} provide swift 15 to 25-minute outcall service across major landmarks including ${landmark}, as well as private sanitized suites.`;
     } else {
-      h1 = `Noida Call Girl & Call Girls in Noida`;
-      metaTitle = `Noida Call Girl | Independent Call Girls in Noida COD`;
-      metaDescription = `Looking for a verified Noida call girl? Browse independent call girls in Noida with 100% real photos, 20-min 5-star hotel outcall & zero advance COD.`;
-      introText = `Welcome to the official directory for finding a verified Noida call girl, independent call girls in Noida, and trusted outcall companions across Central Noida, Expressway, and Greater Noida. Every verified listing operates on strict photo authenticity and Cash on Delivery terms.`;
-      landmarkHighlights = `Verified Noida call girl and independent models across all 18 NCR sectors provide swift 15 to 25-minute outcall service near Sector 18, Sector 62, Botanical Garden, and Noida Expressway.`;
+      h1 = `Call Girls Directory in Noida — All 18 Sectors`;
+      metaTitle = `Call Girls Directory Noida | 18 Sectors Real Photo COD`;
+      metaDescription = `Browse the verified Call Girls Directory across 18 Noida & NCR sectors. 100% real photos, 20-min 5-star hotel outcall & zero advance COD.`;
+      introText = `Explore our sector-wise Call Girls Directory covering 18 prime corridors across Central Noida, Expressway, Greater Noida, and Indirapuram. Every verified listing operates on strict photo authenticity and Cash on Delivery terms.`;
+      landmarkHighlights = `Verified call girl models across all 18 Noida & NCR sectors provide swift 15 to 25-minute outcall service near Sector 18, Sector 62, Botanical Garden, and Noida Expressway.`;
     }
   } else if (category.slug === 'vip-escorts') {
     h1 = locality

@@ -33,10 +33,9 @@ export const CATEGORY_VISUALS: Record<string, RouteVisual> = {
 };
 
 export const PAGE_VISUALS: Record<string, RouteVisual> = {
-  '/': { image: '/images/simran-vip-escorts-sector-18-noida.webp', alt: 'Escorts Hub Noida Home Gallery' },
+  '/': { image: '/images/simran-vip-escorts-sector-18-noida.webp', alt: 'Call Girl Noida & Escorts Service Noida Home Gallery' },
   '/escorts-in-noida/': { image: '/images/high-profile-escorts-sector-137-noida.webp', alt: 'Escorts in Noida Master Hub' },
-  '/call-girl-in-noida/': { image: '/images/riya-vip-escorts-sector-18-noida.webp', alt: 'Call Girl in Noida Verified Profiles' },
-  '/escorts-service-in-noida/': { image: '/images/ananya-vip-escorts-sector-18-noida.webp', alt: 'Escorts Service in Noida Directory' },
+  '/call/girl/in/noida/': { image: '/images/riya-vip-escorts-sector-18-noida.webp', alt: 'Call Girl in Noida Verified Profiles' },
   '/noida-escorts/': { image: '/images/cash-on-delivery-escorts-indirapuram-noida.webp', alt: 'Noida Escorts Rate List & Booking Guide' },
   '/booking/': { image: '/images/hotel-outcall-escorts-pari-chowk-noida.webp', alt: '24/7 Noida Hotel Outcall Booking' },
   '/safety-guide/': { image: '/images/discreet-escorts-sector-128-noida.webp', alt: 'Anti-Scam & Cash on Delivery Safety Guide' },

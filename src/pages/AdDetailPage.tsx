@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import {
   Phone,
   MessageCircle,
@@ -27,6 +27,7 @@ import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import { AdCard } from '@/components/common/AdCard';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { isScannerJunkPath } from '@/utils/smartNotFound';
 import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const AdDetailPage: React.FC = () => {
@@ -35,6 +36,7 @@ const AdDetailPage: React.FC = () => {
     locality: string;
     slug: string;
   }>();
+  const { pathname } = useLocation();
 
   const ad: ClassifiedAd | undefined = INITIAL_CLASSIFIED_ADS.find(
     (item) => item.slug === slug
@@ -49,7 +51,10 @@ const AdDetailPage: React.FC = () => {
   }, [slug]);
 
   if (!ad) {
-    return <NotFoundPage />;
+    if (isScannerJunkPath(pathname)) {
+      return <NotFoundPage />;
+    }
+    return <Navigate to="/" replace />;
   }
 
   const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { 
   MapPin, 
   Clock, 
@@ -27,15 +27,20 @@ import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { isScannerJunkPath } from '@/utils/smartNotFound';
 import { getSectorVisual } from '@/config/routeVisuals';
 
 export const CityLanding: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
   const area = slug ? getNoidaAreaDetail(slug) : undefined;
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   if (!area) {
-    return <NotFoundPage />;
+    if (isScannerJunkPath(pathname)) {
+      return <NotFoundPage />;
+    }
+    return <Navigate to="/" replace />;
   }
 
   // Filter verified classified ads for this locality
