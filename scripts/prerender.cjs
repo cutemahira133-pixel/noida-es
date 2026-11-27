@@ -1190,13 +1190,6 @@ subRoutes.forEach((route) => {
         "url": canonicalUrl,
         "provider": { "@id": `${DOMAIN}/#business` },
         "areaServed": areaList.map((name) => ({ "@type": "Place", "name": name })),
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": String(effectiveRatingValue),
-          "reviewCount": String(effectiveReviewCount),
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `${serviceName} Rate Options`,

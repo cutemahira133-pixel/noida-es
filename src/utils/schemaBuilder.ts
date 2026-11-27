@@ -187,13 +187,6 @@ export const buildFullPageSchema = (opts: FullPageSchemaOptions): Record<string,
       url: canonicalUrl,
       provider: { '@id': `${BRAND.domain}/#business` },
       areaServed: areas.map((name) => ({ '@type': 'Place', name })),
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: ratingVal,
-        reviewCount: revCount,
-        bestRating: '5',
-        worstRating: '1'
-      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: `${opts.serviceName} Rate Options`,
