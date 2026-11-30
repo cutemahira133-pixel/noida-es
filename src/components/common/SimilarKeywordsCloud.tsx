@@ -32,16 +32,16 @@ const resolveKeywordLink = (keyword: string, areaSlug?: string, defaultCategory:
   const slug = areaSlug ? `/${areaSlug}` : '';
 
   if (kw.includes('russian') || kw.includes('foreign') || kw.includes('european')) {
-    return `/russian-escorts${slug}`;
+    return `/russian-escorts${slug}/`;
   }
   if (kw.includes('trans') || kw.includes('shemale') || kw.includes('ts ')) {
-    return `/transsexual${slug}`;
+    return `/transsexual${slug}/`;
   }
   if (kw.includes('advance') || kw.includes('cod') || kw.includes('cash on delivery') || kw.includes('scam') || kw.includes('genuine')) {
-    return '/safety-guide';
+    return '/safety-guide/';
   }
   if (kw.includes('room service') || kw.includes('booking') || kw.includes('whatsapp') || kw.includes('number')) {
-    return '/booking';
+    return '/booking/';
   }
   if (kw === 'call girl in noida' && !areaSlug) {
     return '/call/girl/in/noida/';
@@ -52,7 +52,7 @@ const resolveKeywordLink = (keyword: string, areaSlug?: string, defaultCategory:
   if (kw.includes('escort') || kw.includes('call girl')) {
     return `/${defaultCategory}${slug}/`.replace(/\/\/$/, '/');
   }
-  return areaSlug ? `/area/${areaSlug}` : `/${defaultCategory}`;
+  return areaSlug ? `/area/${areaSlug}/` : `/${defaultCategory}/`;
 };
 
 export const SimilarKeywordsCloud: React.FC<SimilarKeywordsCloudProps> = ({

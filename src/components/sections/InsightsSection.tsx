@@ -30,7 +30,7 @@ const InsightsSection: React.FC = () => {
               Explore verified advice on call girls in Noida, 5-star hotel outcall recommendations, and safe companion booking guidelines.
             </p>
             
-            <Link to="/blog" className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#be123c] to-[#e11d48] rounded-full text-black font-bold text-sm tracking-widest uppercase hover:scale-105 transition-transform shadow-lg shadow-[#be123c]/20">
+            <Link to="/blog/" className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#be123c] to-[#e11d48] rounded-full text-black font-bold text-sm tracking-widest uppercase hover:scale-105 transition-transform shadow-lg shadow-[#be123c]/20">
               Read All Articles
               <ArrowRight size={16} />
             </Link>
