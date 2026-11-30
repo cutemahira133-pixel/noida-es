@@ -699,6 +699,17 @@ subRoutes.push({
   isHome: true
 });
 
+function pickMetaDesc(candidates, maxLen = 158) {
+  for (const raw of candidates) {
+    const clean = String(raw || '').replace(/\s+/g, ' ').replace(/\.{2,}$/, '.').trim();
+    if (clean && clean.length <= maxLen) return clean;
+  }
+  const fallback = String(candidates[candidates.length - 1] || '').replace(/\s+/g, ' ').trim();
+  if (fallback.length <= maxLen) return fallback;
+  const sliced = fallback.slice(0, maxLen - 1).replace(/\s+\S*$/, '').replace(/[,;:.&\s]+$/, '');
+  return `${sliced}.`;
+}
+
 // 1. Category Hubs (5 Silos)
 CATEGORIES.forEach((cat) => {
   const isCallGirls = cat.slug === 'call-girls';
@@ -707,7 +718,10 @@ CATEGORIES.forEach((cat) => {
     title: isCallGirls ? cat.title : `${cat.name} in Noida | Real Photo VIP COD`,
     desc: isCallGirls
       ? cat.desc
-      : `Verified ${cat.name.toLowerCase()} in Noida with 100% real photos. 20-min 5-star hotel outcall. Cash on Delivery zero advance. Call +91 8218125815.`.slice(0, 155),
+      : pickMetaDesc([
+          `Verified ${cat.name} in Noida with 100% real photos. 20-min 5-star hotel outcall, Cash on Delivery & zero advance. Call +91 8218125815.`,
+          `Verified ${cat.name} in Noida with 100% real photos. 20-min hotel outcall & zero advance Cash on Delivery. Call 8218125815.`
+        ]),
     h1: cat.h1,
     h2: isCallGirls
       ? 'Verified Noida Call Girl Profiles & 24/7 Doorstep Service Across All 18 Sectors'
@@ -755,12 +769,12 @@ CATEGORIES.forEach((cat) => {
       pageTitle = `${shortH1} | Real Photo COD`.slice(0, 63).trim();
     }
 
-    const rawDesc = isCallGirl
-      ? `Book verified call girls in ${shortLoc} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery zero advance. Call 8218125815.`
-      : `Verified ${primaryKw} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Cash on Delivery zero advance. Call 8218125815.`;
-    const metaDesc = rawDesc.length > 158
-      ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '.'
-      : rawDesc;
+    const catLabel = isCallGirl ? 'call girls' : cat.name;
+    const metaDesc = pickMetaDesc([
+      `Book verified ${catLabel} in ${shortLoc} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. Zero-advance COD. Call 8218125815.`,
+      `Book verified ${catLabel} in ${shortLoc} with 100% real photos. 20-min hotel outcall near ${loc.landmarks[0]}. 100% Cash on Delivery, zero advance.`,
+      `Verified ${catLabel} in ${shortLoc} with 100% real photos. Fast 20-min hotel outcall, zero-advance Cash on Delivery. Call 8218125815.`
+    ]);
 
     subRoutes.push({
       path: `${cat.slug}/${loc.slug}`,
@@ -787,11 +801,13 @@ LOCALITIES.forEach((loc) => {
     .replace(/\s*\(Gr Noida West\)/i, '')
     .replace(/\s*\(Sector 37\)/i, '')
     .trim();
+  const shortMetro = loc.metro.split('(')[0].trim();
   const areaTitle = `${shortLoc} Escorts Guide | Hotels & COD Manual`;
-  const rawAreaDesc = `Complete ${shortLoc} escorts guide covering ${loc.hotels[0].name}, metro (${loc.metro.split('(')[0].trim()}), local tariffs & 20-min COD outcall. Call 8218125815.`;
-  const areaDesc = rawAreaDesc.length > 158
-    ? rawAreaDesc.slice(0, 155).replace(/\s+\S*$/, '') + '.'
-    : rawAreaDesc;
+  const areaDesc = pickMetaDesc([
+    `Complete ${shortLoc} escorts guide covering ${loc.hotels[0].name}, ${shortMetro}, local tariffs & 20-min COD outcall. Call 8218125815.`,
+    `Complete ${shortLoc} escorts guide covering ${loc.hotels[0].name}, ${shortMetro}, local tariffs & 20-min zero-advance COD outcall.`,
+    `Complete ${shortLoc} escorts guide covering ${loc.hotels[0].name}, hotel check-in rules, rates & 20-min COD outcall. Call 8218125815.`
+  ]);
   subRoutes.push({
     path: `area/${loc.slug}`,
     title: areaTitle.length > 63 ? `${shortLoc} Escorts Guide | Hotels & COD` : areaTitle,
@@ -988,7 +1004,7 @@ BLOG_POSTS.forEach((post, postIdx) => {
   subRoutes.push({
     path: `blog/${post.slug}`,
     title: (post.metaTitle || post.title).slice(0, 62).trim(),
-    desc: (post.metaDescription || post.excerpt).slice(0, 158).trim(),
+    desc: pickMetaDesc([post.metaDescription || post.excerpt]),
     h1: post.title,
     h2: post.excerpt,
     catName: post.category,

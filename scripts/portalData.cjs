@@ -127,7 +127,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Unrushed Sector 18 hotel evenings with Ananya — brews specialty pour-over coffee.",
     "metaTitle": "Ananya — Aviation Cabin Beauty Sector 18 Noida | Real Photos",
-    "metaDescription": "Sector 18 outcalls: Ananya (26, long-legged slender) specializes in jet-lag unwind session near Sector 18 Blue Line; she brews specialty pour-over coffee..",
+    "metaDescription": "Sector 18 outcalls: Ananya (26, long-legged slender) specializes in jet-lag unwind session near Sector 18 Blue Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 7in",
       "complexion": "Porcelain Rose",
@@ -1204,7 +1204,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Step past stress in Sector 50 alongside Natasha who enjoys crisp Chardonnay glasses.",
     "metaTitle": "Natasha — Yoga & Wellness Muse Sector 50 Noida | Real Photos",
-    "metaDescription": "Sector 50 outcalls: Natasha (20, athletic sculpted) specializes in deep tissue relaxation near Sector 50 Aqua Line; she enjoys crisp Chardonnay glasses..",
+    "metaDescription": "Sector 50 outcalls: Natasha (20, athletic sculpted) specializes in deep tissue relaxation near Sector 50 Aqua Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 5in",
       "complexion": "Sun-Kissed Bronze",
@@ -1741,7 +1741,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Verified cash-only outcalls in Sector 137 with Komal (relaxes with eucalyptus steam baths).",
     "metaTitle": "Komal (24) Corporate Hostess in Sector 137 | COD",
-    "metaDescription": "Sector 137 outcalls: Komal (24, petite athletic) specializes in corporate dinner date near Sector 137 Aqua Line; she relaxes with eucalyptus steam baths..",
+    "metaDescription": "Sector 137 outcalls: Komal (24, petite athletic) specializes in corporate dinner date near Sector 137 Aqua Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 6in",
       "complexion": "Radiant Caramel",
@@ -2281,7 +2281,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Deepika in Film City: poised companion who prefers soft amber lamp lighting.",
     "metaTitle": "Deepika (21) Discreet VIP in Film City | COD",
-    "metaDescription": "Film City outcalls: Deepika (21, womanly curves) specializes in zero-trace confidential near Sector 16 Blue Line; she prefers soft amber lamp lighting..",
+    "metaDescription": "Film City outcalls: Deepika (21, womanly curves) specializes in zero-trace confidential near Sector 16 Blue Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 4in",
       "complexion": "Classic Ivory",
@@ -4432,7 +4432,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Verified cash-only outcalls in Pari Chowk with Falguni (adores warm sourdough bruschetta).",
     "metaTitle": "Falguni (23) Corporate Hostess in Pari Chowk | COD",
-    "metaDescription": "Pari Chowk outcalls: Falguni (23, petite athletic) specializes in corporate dinner date near Pari Chowk Aqua Line; she adores warm sourdough bruschetta..",
+    "metaDescription": "Pari Chowk outcalls: Falguni (23, petite athletic) specializes in corporate dinner date near Pari Chowk Aqua Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 6in",
       "complexion": "Radiant Caramel",
@@ -4972,7 +4972,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Lipika in Noida Extension: poised companion who adores pistachio rose baklava.",
     "metaTitle": "Lipika (20) Discreet VIP in Noida Extension | COD",
-    "metaDescription": "Noida Extension outcalls: Lipika (20, womanly curves) specializes in zero-trace confidential near Gaur City Bypass Link; she adores pistachio rose baklava..",
+    "metaDescription": "Noida Extension outcalls: Lipika (20, womanly curves) specializes in zero-trace confidential near Gaur City Bypass; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 4in",
       "complexion": "Classic Ivory",
@@ -7123,7 +7123,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Verified cash-only outcalls in Vasundhara with Ritu (adores artisanal gelato scoops).",
     "metaTitle": "Ritu — Executive Dinner Hostess Vasundhara Noida | Real Photos",
-    "metaDescription": "Vasundhara outcalls: Ritu (22, petite athletic) specializes in corporate dinner date near Vaishali / Arthala Link; she adores artisanal gelato scoops..",
+    "metaDescription": "Vasundhara outcalls: Ritu (22, petite athletic) specializes in corporate dinner date near Vaishali / Arthala Link; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 6in",
       "complexion": "Radiant Caramel",
@@ -7663,7 +7663,7 @@ const CLASSIFIED_ADS = [
     },
     "tagline": "Aastha in Kaushambi: poised companion who prefers crisp linen summer tailoring.",
     "metaTitle": "Aastha (26) Discreet VIP in Kaushambi | COD",
-    "metaDescription": "Kaushambi outcalls: Aastha (26, womanly curves) specializes in zero-trace confidential near Kaushambi Blue Line; she prefers crisp linen summer tailoring..",
+    "metaDescription": "Kaushambi outcalls: Aastha (26, womanly curves) specializes in zero-trace confidential near Kaushambi Blue Line; 100% real photos, zero-advance COD.",
     "profileDetails": {
       "height": "5ft 4in",
       "complexion": "Classic Ivory",

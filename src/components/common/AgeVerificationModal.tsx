@@ -25,62 +25,45 @@ export const AgeVerificationModal: React.FC = () => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-md bg-[#0a0a0c] border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-[0_0_60px_rgba(244,63,94,0.25)] text-center text-white">
-        
-        {/* Header: 18+ / Adults Only */}
-        <h2 className="text-2xl sm:text-3xl font-extrabold mb-4 tracking-tight flex items-center justify-center gap-2 flex-wrap">
-          <span className="text-[#ff3b69] font-black drop-shadow-[0_0_12px_rgba(255,59,105,0.6)]">18+</span>
-          <span className="text-zinc-500">/</span>
-          <span className="italic font-serif text-[#ff4d6d] drop-shadow-[0_0_15px_rgba(255,77,109,0.5)]">Adults Only</span>
-        </h2>
+    <aside
+      role="region"
+      aria-label="18+ Age Verification Notice"
+      className="fixed left-3 right-3 bottom-16 sm:right-auto sm:left-4 sm:bottom-4 sm:w-[360px] z-40 animate-fade-in font-sans pointer-events-auto"
+    >
+      <div className="w-full bg-[#0a0a0c]/95 backdrop-blur-md border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] text-white">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <p className="text-sm sm:text-base font-extrabold tracking-tight flex items-center gap-1.5">
+            <span className="text-[#ff3b69] font-black">18+</span>
+            <span className="text-zinc-500">/</span>
+            <span className="italic font-serif text-[#ff4d6d]">Adults Only</span>
+          </p>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+            Consenting Adults
+          </span>
+        </div>
 
-        {/* Warning Statement */}
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6 font-normal">
-          This site contains explicit adult material and is strictly for users{' '}
-          <strong className="text-white font-bold">18 years of age or older</strong> (or the legal age in your jurisdiction).
+        <p className="text-xs text-zinc-300 leading-relaxed mb-3 font-normal">
+          Strictly for adults <strong className="text-white font-bold">18+</strong>. By continuing, you confirm legal age and voluntary access to adult companion listings.
         </p>
 
-        {/* 3 Affirmations */}
-        <div className="space-y-3 mb-6 text-xs sm:text-sm text-zinc-300 font-medium">
-          <p className="transition-colors hover:text-white">
-            I confirm that I am at least 18 years old
-          </p>
-          <p className="transition-colors hover:text-white">
-            Adult content is permitted where I am currently located
-          </p>
-          <p className="transition-colors hover:text-white">
-            I am entering this website of my own free will
-          </p>
-        </div>
-
-        {/* Divider */}
-        <hr className="border-t border-zinc-800/80 my-5 w-full" />
-
-        {/* Important Notice */}
-        <div className="mb-6 text-xs text-zinc-400 leading-relaxed">
-          <strong className="block text-white font-bold mb-1 text-xs uppercase tracking-wider">Important:</strong>
-          <span>This is an adult companionship listing service for consenting adults only.</span>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           <button
+            type="button"
             onClick={handleAccept}
-            className="w-full py-3.5 px-4 rounded-xl bg-[#e11d48] hover:bg-[#f43f5e] active:scale-[0.98] text-white font-bold text-sm tracking-wide transition-all shadow-lg shadow-rose-900/40 cursor-pointer"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#e11d48] hover:bg-[#f43f5e] active:scale-[0.98] text-white font-bold text-xs tracking-wide transition-all shadow-md shadow-rose-900/40 cursor-pointer"
           >
-            I'm 18+ — Enter Site
+            I'm 18+ — Enter
           </button>
           <button
+            type="button"
             onClick={handleDecline}
-            className="w-full py-3.5 px-4 rounded-xl bg-[#18181b] hover:bg-[#27272a] active:scale-[0.98] border border-zinc-800 text-zinc-200 hover:text-white font-bold text-sm tracking-wide transition-all cursor-pointer"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#18181b] hover:bg-[#27272a] active:scale-[0.98] border border-zinc-800 text-zinc-200 hover:text-white font-bold text-xs tracking-wide transition-all cursor-pointer"
           >
             Leave / Exit
           </button>
         </div>
-
       </div>
-    </div>
+    </aside>
   );
 };
 

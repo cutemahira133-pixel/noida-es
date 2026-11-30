@@ -32,3 +32,29 @@
   X-XSS-Protection: 1; mode=block
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Prevent LLM discovery files from appearing in Google SERPs while keeping 200 OK for AI crawlers
+/llms.txt
+  X-Robots-Tag: noindex, nofollow
+
+/llms-full.txt
+  X-Robots-Tag: noindex, nofollow
+
+# Reinforce noindex on legal policy pages
+/refund
+  X-Robots-Tag: noindex, follow
+
+/refund/
+  X-Robots-Tag: noindex, follow
+
+/privacy
+  X-Robots-Tag: noindex, follow
+
+/privacy/
+  X-Robots-Tag: noindex, follow
+
+/terms
+  X-Robots-Tag: noindex, follow
+
+/terms/
+  X-Robots-Tag: noindex, follow

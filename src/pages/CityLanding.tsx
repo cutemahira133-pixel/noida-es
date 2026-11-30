@@ -55,10 +55,15 @@ export const CityLanding: React.FC = () => {
     ? `${shortAreaName} Escorts Guide | Hotels & COD`
     : rawAreaTitle;
   const areaH1 = `${area.name} Escorts Guide`;
-  const rawAreaDesc = `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, nearest metro (${area.metro.split('(')[0].trim()}), local tariffs & 20-min COD outcall. Call 8218125815.`;
-  const areaMetaDescription = rawAreaDesc.length > 158
-    ? `${rawAreaDesc.slice(0, 155).replace(/\s+\S*$/, '')}.`
-    : rawAreaDesc;
+  const shortMetro = area.metro.split('(')[0].trim();
+  const areaDescCandidates = [
+    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, ${shortMetro}, local tariffs & 20-min COD outcall. Call 8218125815.`,
+    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, ${shortMetro}, local tariffs & 20-min zero-advance COD outcall.`,
+    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, hotel check-in rules, rates & 20-min COD outcall. Call 8218125815.`,
+  ];
+  const areaMetaDescription =
+    areaDescCandidates.find((d) => d.length <= 158) ||
+    `${areaDescCandidates[areaDescCandidates.length - 1].slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:.&\s]+$/, '')}.`;
 
   const schema = buildFullPageSchema({
     pagePath: `/area/${area.slug}/`,

@@ -46,11 +46,12 @@ const LOCALITY_GEO: Record<string, { lat: string; lng: string }> = {
 };
 
 function capMeta(text: string, maxLen: number): string {
-  const clean = text.trim();
+  const clean = text.replace(/\s+/g, ' ').replace(/\.{2,}$/, '.').trim();
   if (clean.length <= maxLen) return clean;
-  const cut = clean.slice(0, maxLen);
+  const cut = clean.slice(0, maxLen - 1);
   const lastSpace = cut.lastIndexOf(' ');
-  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).trim();
+  const trimmed = (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.&\s]+$/, '').trim();
+  return `${trimmed}.`;
 }
 
 export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaLocality): LocalizedSeoData {
@@ -74,7 +75,10 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
       metaTitle = candidateTitle.length <= 63
         ? candidateTitle
         : `Call Girls in ${shortLocName} | Real Photo COD`;
-      metaDescription = `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. Cash on Delivery zero advance. Call 8218125815.`;
+      const candidateDesc = `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. Zero-advance COD. Call 8218125815.`;
+      metaDescription = candidateDesc.length <= 158
+        ? candidateDesc
+        : `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. 100% Cash on Delivery, zero advance.`;
       introText = areaData
         ? areaData.overview[0]
         : `Welcome to the official directory for verified independent call girls in ${locName}. Browse genuine profile photos with 20-minute doorstep outcall delivery and 100% Cash on Delivery settlement.`;
