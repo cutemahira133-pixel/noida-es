@@ -193,7 +193,7 @@ export const NAVIGATION = {
   ],
   locations: NOIDA_LOCATIONS.map((loc) => ({
     name: loc.area,
-    path: `/${loc.slug}`,
+    path: `/call-girls/${loc.slug}/`,
   })),
 } as const;
 

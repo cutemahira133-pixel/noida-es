@@ -82,7 +82,7 @@ const InsightsSection: React.FC = () => {
                         >
                           <div className="px-6 pb-6 pt-4 text-[#a3a3a3] leading-relaxed">
                             <p className="mb-6">{article.desc}</p>
-                            <Link to={`/blog/${article.slug}`} className="inline-flex items-center gap-2 text-[#e11d48] font-bold text-sm uppercase tracking-wide hover:text-white transition-colors">
+                            <Link to={`/blog/${article.slug}/`} className="inline-flex items-center gap-2 text-[#e11d48] font-bold text-sm uppercase tracking-wide hover:text-white transition-colors">
                               Read Full Article
                               <ArrowRight size={16} />
                             </Link>

@@ -17,10 +17,52 @@
 /services/couple-massage/ /call-girls/       301
 /services/full-body-massage  /call-girls/    301
 /services/full-body-massage/ /call-girls/    301
+/services               /call-girls/         301
+/services/              /call-girls/         301
 /services/*             /call-girls/         301
 
-# 301 Permanent Redirects for Old /location/ Routes
-/location/*             /area/:splat         301
+# 301 Permanent Redirects for Old /location/ Routes (direct 1-hop trailing-slash targets)
+/location               /noida-areas/        301
+/location/              /noida-areas/        301
+/location/sector-18     /area/sector-18/     301
+/location/sector-18/    /area/sector-18/     301
+/location/sector-62     /area/sector-62/     301
+/location/sector-62/    /area/sector-62/     301
+/location/sector-50     /area/sector-50/     301
+/location/sector-50/    /area/sector-50/     301
+/location/sector-137    /area/sector-137/    301
+/location/sector-137/   /area/sector-137/    301
+/location/sector-18-film-city  /area/sector-18-film-city/ 301
+/location/sector-18-film-city/ /area/sector-18-film-city/ 301
+/location/sector-76-78  /area/sector-76-78/  301
+/location/sector-76-78/ /area/sector-76-78/  301
+/location/sector-128    /area/sector-128/    301
+/location/sector-128/   /area/sector-128/    301
+/location/sector-142    /area/sector-142/    301
+/location/sector-142/   /area/sector-142/    301
+/location/pari-chowk    /area/pari-chowk/    301
+/location/pari-chowk/   /area/pari-chowk/    301
+/location/noida-extension  /area/noida-extension/ 301
+/location/noida-extension/ /area/noida-extension/ 301
+/location/knowledge-park  /area/knowledge-park/ 301
+/location/knowledge-park/ /area/knowledge-park/ 301
+/location/indirapuram   /area/indirapuram/   301
+/location/indirapuram/  /area/indirapuram/   301
+/location/vaishali      /area/vaishali/      301
+/location/vaishali/     /area/vaishali/      301
+/location/vasundhara    /area/vasundhara/    301
+/location/vasundhara/   /area/vasundhara/    301
+/location/crossings-republik  /area/crossings-republik/ 301
+/location/crossings-republik/ /area/crossings-republik/ 301
+/location/kaushambi     /area/kaushambi/     301
+/location/kaushambi/    /area/kaushambi/     301
+/location/mayur-vihar   /area/mayur-vihar/   301
+/location/mayur-vihar/  /area/mayur-vihar/   301
+/location/botanical-garden  /area/botanical-garden/ 301
+/location/botanical-garden/ /area/botanical-garden/ 301
+/location/*             /noida-areas/        301
+/area                   /noida-areas/        301
+/area/                  /noida-areas/        301
 
 # 301 Permanent Redirects for Call Girl in Noida Hierarchy
 /call-girl-in-noida     /call/girl/in/noida/ 301

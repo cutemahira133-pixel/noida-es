@@ -48,7 +48,7 @@ export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false }) => {
       >
         {/* Top Image Box */}
         <div className="relative aspect-[3/4] overflow-hidden bg-slate-100">
-          <Link to={`/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`} className="block w-full h-full">
+          <Link to={`/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`} className="block w-full h-full">
             <img
               src={ad.images[0] || '/ecj-mark.svg'}
               alt={ad.alt || `${ad.title.split(' - ')[0]} ${ad.age} Yrs VIP Escort in ${ad.locality}`}
@@ -105,7 +105,7 @@ export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false }) => {
         <div className="p-2 sm:p-2.5 flex flex-col justify-between flex-1 space-y-1.5 bg-white">
           <div>
             <Link
-              to={`/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`}
+              to={`/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`}
               className="block group-hover:text-amber-700 transition-colors"
             >
               <h3 className="font-bold text-[11px] sm:text-xs text-slate-900 line-clamp-1 leading-snug">

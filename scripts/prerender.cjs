@@ -588,7 +588,7 @@ function buildLocalityHtml(cat, loc) {
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           ${loc.adjacent.map(adj => `
-            <a href="/call-girls/${adj.slug}" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 transition-all text-center block text-xs font-bold text-slate-900 hover:text-amber-700">
+            <a href="/call-girls/${adj.slug}/" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 transition-all text-center block text-xs font-bold text-slate-900 hover:text-amber-700">
               ${adj.name} Escorts →
             </a>
           `).join('')}

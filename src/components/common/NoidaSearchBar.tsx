@@ -61,11 +61,11 @@ export const NoidaSearchBar: React.FC<NoidaSearchBarProps> = ({
     } else {
       let targetPath = '/';
       if (selectedCategory !== 'all' && selectedLocality !== 'all') {
-        targetPath = `/${selectedCategory}/${selectedLocality}`;
+        targetPath = `/${selectedCategory}/${selectedLocality}/`;
       } else if (selectedCategory !== 'all') {
-        targetPath = `/${selectedCategory}`;
+        targetPath = `/${selectedCategory}/`;
       } else if (selectedLocality !== 'all') {
-        targetPath = `/call-girls/${selectedLocality}`;
+        targetPath = `/call-girls/${selectedLocality}/`;
       }
       navigate(targetPath);
     }

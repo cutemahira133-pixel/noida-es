@@ -118,16 +118,13 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;600&display=swap" />
     </noscript>
 
-    <!-- CHROME SPECULATION RULES API (Instant 0ms Page Pre-rendering for Internal Links) -->
+    <!-- CHROME SPECULATION RULES API (Instant 0ms Page Pre-rendering for Internal Links via selector_matches) -->
     <script type="speculationrules">
       {
         "prerender": [
           {
             "where": {
-              "and": [
-                { "href_matches": "/*" },
-                { "not": { "href_matches": "/admin/*" } }
-              ]
+              "selector_matches": "a[href^='/']:not([href^='/admin']):not([href^='/api'])"
             },
             "eagerness": "moderate"
           }

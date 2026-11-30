@@ -207,7 +207,7 @@ export const PricingSection: React.FC = () => {
                           <div className="flex items-center gap-2">
                             <CheckCircle2 size={14} className="text-rose-600 shrink-0" />
                             <Link
-                              to={`/${svc.slug}`}
+                              to={`/${svc.slug}/`}
                               className="text-xs font-medium text-slate-800 hover:text-rose-600 transition-colors"
                             >
                               {svc.name}
