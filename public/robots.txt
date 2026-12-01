@@ -72,11 +72,8 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-# XML Sitemaps
+# XML Sitemap
 Sitemap: https://wenoidaescorts.com/sitemap.xml
-Sitemap: https://wenoidaescorts.com/sitemap-profiles.xml
-Sitemap: https://wenoidaescorts.com/rss.xml
-Sitemap: https://wenoidaescorts.com/atom.xml
 
 # LLM Knowledge Graph & Discovery:
 # https://wenoidaescorts.com/llms.txt
