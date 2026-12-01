@@ -18,8 +18,9 @@ export const AgeVerificationModal: React.FC = () => {
     setIsOpen(false);
   };
 
-  const handleDecline = () => {
-    window.location.href = 'https://www.google.com';
+  const handleDismiss = () => {
+    sessionStorage.setItem('noida_18_verified', 'true');
+    setIsOpen(false);
   };
 
   if (!isOpen) return null;
@@ -37,9 +38,19 @@ export const AgeVerificationModal: React.FC = () => {
             <span className="text-zinc-500">/</span>
             <span className="italic font-serif text-[#ff4d6d]">Adults Only</span>
           </p>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            Consenting Adults
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              Consenting Adults
+            </span>
+            <button
+              type="button"
+              onClick={handleDismiss}
+              aria-label="Close 18+ notice"
+              className="w-6 h-6 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center text-sm leading-none transition-colors cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
         </div>
 
         <p className="text-xs text-zinc-300 leading-relaxed mb-3 font-normal">
@@ -56,10 +67,10 @@ export const AgeVerificationModal: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={handleDecline}
+            onClick={handleDismiss}
             className="w-full py-2.5 px-3 rounded-xl bg-[#18181b] hover:bg-[#27272a] active:scale-[0.98] border border-zinc-800 text-zinc-200 hover:text-white font-bold text-xs tracking-wide transition-all cursor-pointer"
           >
-            Leave / Exit
+            Cancel
           </button>
         </div>
       </div>
