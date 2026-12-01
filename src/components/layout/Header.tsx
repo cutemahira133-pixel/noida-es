@@ -1,32 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, ChevronDown, Phone, MessageCircle, Sparkles, MapPin, Shield, Heart, UserCheck, Users, Flame } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
-import { PORTAL_CATEGORIES, NOIDA_LOCALITIES } from '@/config/portalData';
-import { BRAND, CONTACT } from '@/config/site';
+import { Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CONTACT } from '@/config/site';
 import SecretAdminDashboard from '@/components/admin/SecretAdminDashboard';
 
 interface HeaderProps {
   onOpenPostAd?: () => void;
 }
 
-const getCategoryIcon = (iconName: string) => {
-  switch (iconName) {
-    case 'Heart': return <Heart size={16} className="text-amber-600" />;
-    case 'UserCheck': return <UserCheck size={16} className="text-emerald-600" />;
-    case 'Users': return <Users size={16} className="text-indigo-600" />;
-    case 'Flame': return <Flame size={16} className="text-rose-600" />;
-    default: return <Sparkles size={16} className="text-amber-600" />;
-  }
-};
-
 export const Header: React.FC<HeaderProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [localitiesOpen, setLocalitiesOpen] = useState(false);
   const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
   const lastLogoTapRef = useRef<number>(0);
-  const location = useLocation();
 
   const handleLogoDoubleTap = (e: React.MouseEvent) => {
     const now = Date.now();
@@ -46,59 +31,53 @@ export const Header: React.FC<HeaderProps> = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
-  // Close menus on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setCategoriesOpen(false);
-    setLocalitiesOpen(false);
-  }, [location]);
-
   return (
     <>
-      {/* ── Top Announcement Bar: Noida & NCR ────────────────── */}
-      <div className="fixed top-0 left-0 right-0 z-[60] bg-slate-900 text-slate-200 h-6 sm:h-7 flex items-center border-b border-amber-500/30 text-[10px] sm:text-xs font-semibold">
-        <div className="max-w-7xl mx-auto w-full flex items-center justify-between px-3 md:px-6">
-          <div className="flex items-center gap-2">
-            <span className="bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-wider px-2 py-0.2 rounded-full flex items-center gap-1 shadow-sm">
-              <MapPin size={10} /> Noida & NCR
+      {/* ── Top Announcement Bar: Partner & Listing Desk (Non-snippet) ── */}
+      <div
+        data-nosnippet="true"
+        className="fixed top-0 left-0 right-0 z-[60] bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-amber-50 h-7 sm:h-8 flex items-center justify-between px-2 sm:px-4 md:px-6 border-b border-amber-500/35 shadow-xs tracking-tight"
+      >
+        <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="bg-amber-500 text-slate-950 text-[8px] sm:text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-xs tracking-wider shrink-0 leading-tight">
+              <span className="sm:hidden">PARTNER</span>
+              <span className="hidden sm:inline">PARTNER DESK</span>
             </span>
-            <span className="text-slate-300 truncate max-w-[200px] sm:max-w-none">
-              100% Real Photo Verified Escorts • 24/7 Hotel Outcall Visits
+            <span className="text-[11px] sm:text-[13px] font-bold text-slate-100 tracking-tight truncate flex items-center gap-1">
+              <span className="hidden xs:inline sm:inline text-amber-300">Ad &amp; Listing Desk:</span>
+              <a
+                href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
+                rel="nofollow"
+                className="text-white hover:text-amber-300 underline underline-offset-2 transition-colors font-extrabold"
+              >
+                r28818890@gmail.com
+              </a>
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-300">
-            <Link to="/safety-guide/" className="hover:text-amber-400 flex items-center gap-1 transition-colors">
-              <Shield size={11} className="text-emerald-400" /> Safety Guide
-            </Link>
-            <span className="text-slate-600 hidden sm:inline">•</span>
-            <span className="text-emerald-400 font-bold hidden sm:inline">24/7 Hotel Outcall</span>
+          <div className="flex items-center shrink-0">
+            <a
+              href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
+              rel="nofollow"
+              className="bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold transition-all border border-amber-400/50 shrink-0 whitespace-nowrap shadow-xs"
+            >
+              <span className="sm:hidden">✉ Inquire</span>
+              <span className="hidden sm:inline">Partner Inquiry ✉</span>
+            </a>
           </div>
         </div>
       </div>
 
       {/* ── Main Compact Sticky Header ─────────────────────────────── */}
       <header
-        className={`fixed top-6 sm:top-7 left-0 right-0 z-50 transition-all duration-200 bg-white/95 backdrop-blur-md border-b ${
+        className={`fixed top-7 sm:top-8 left-0 right-0 z-50 transition-all duration-200 bg-white/95 backdrop-blur-md border-b ${
           isScrolled
             ? 'py-2 border-slate-200 shadow-md'
             : 'py-2.5 sm:py-3 border-slate-200/80 shadow-sm'
         }`}
       >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-2 px-3 md:px-6">
-          
           {/* Logo & Brand Name */}
           <Link
             to="/"
@@ -107,15 +86,15 @@ export const Header: React.FC<HeaderProps> = () => {
             title="Double-tap for Secret Admin Mode"
             aria-label="Escorts Hub Noida - Home"
           >
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.55)] transition-all shrink-0 flex items-center justify-center">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.55)] transition-all shrink-0 flex items-center justify-center overflow-hidden">
               <img
                 src="/ecj-mark.svg"
-                alt="Escorts Hub Noida official crest logo"
+                alt="Escorts Hub Noida official logo"
                 width={44}
                 height={44}
                 decoding="async"
                 fetchPriority="high"
-                className="w-full h-full object-contain rounded-full bg-slate-950"
+                className="w-full h-full object-cover rounded-full"
               />
             </div>
             <div className="flex flex-col shrink-0">
@@ -133,97 +112,8 @@ export const Header: React.FC<HeaderProps> = () => {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 text-slate-700 font-semibold text-xs tracking-wide">
-            <Link to="/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-              Home
-            </Link>
-
-            {/* Categories Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setCategoriesOpen(true)}
-              onMouseLeave={() => setCategoriesOpen(false)}
-            >
-              <button className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-1 transition-colors cursor-pointer">
-                <span>Categories</span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${categoriesOpen ? 'rotate-180 text-amber-600' : ''}`} />
-              </button>
-
-              {categoriesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-200 p-2 space-y-1 z-50">
-                  {PORTAL_CATEGORIES.map((c) => (
-                    <Link
-                      key={c.id}
-                      to={`/${c.slug}/`}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-slate-800 hover:bg-amber-50 hover:text-amber-800 transition-colors"
-                      onClick={() => setCategoriesOpen(false)}
-                    >
-                      <div className="w-6 h-6 rounded-md bg-slate-100 flex items-center justify-center">
-                        {getCategoryIcon(c.iconName)}
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="font-bold">{c.name}</span>
-                        <span className="text-[10px] text-slate-500 line-clamp-1">{c.tagline}</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Noida & NCR Areas Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setLocalitiesOpen(true)}
-              onMouseLeave={() => setLocalitiesOpen(false)}
-            >
-              <button className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-1 transition-colors cursor-pointer">
-                <span>Noida & NCR Areas</span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${localitiesOpen ? 'rotate-180 text-amber-600' : ''}`} />
-              </button>
-
-              {localitiesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 max-h-80 overflow-y-auto z-50">
-                  <div className="px-3 py-1.5 text-[10px] font-black text-amber-700 uppercase tracking-wider border-b border-slate-100 flex items-center gap-1">
-                    <MapPin size={11} /> 18 Localities in Noida & NCR
-                  </div>
-                  <div className="py-1 space-y-0.5">
-                    {NOIDA_LOCALITIES.map((loc) => (
-                      <Link
-                        key={loc.id}
-                        to={`/call-girls/${loc.slug}/`}
-                        className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition-colors"
-                        onClick={() => setLocalitiesOpen(false)}
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <MapPin size={11} className="text-amber-600 shrink-0" />
-                          <span>{loc.name}</span>
-                        </div>
-                        <span className="text-[9px] text-slate-400 font-normal">{loc.zone}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link to="/call-girls/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-              Call Girls
-            </Link>
-            <Link to="/russian-escorts/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-              Russian Escorts
-            </Link>
-            <Link to="/adult-meetings/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-              Adult Meetings
-            </Link>
-            <Link to="/booking/" className="text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
-              Book Now
-            </Link>
-          </nav>
-
-          {/* Action Buttons: Call Helpline & Mobile Menu Trigger (WhatsApp removed from Header) */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Direct Call Helpline CTA */}
+          <div className="flex items-center shrink-0">
             <a
               href={`tel:+91${CONTACT.phone}`}
               className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all shadow-sm active:scale-95"
@@ -233,127 +123,9 @@ export const Header: React.FC<HeaderProps> = () => {
               <span className="hidden sm:inline font-black">{CONTACT.phoneDisplay}</span>
               <span className="sm:hidden font-black">Call</span>
             </a>
-
-            {/* RHS Mobile Menu Button */}
-            <button
-              type="button"
-              className="lg:hidden text-slate-800 p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={24} className="text-slate-900" /> : <Menu size={24} className="text-slate-900" />}
-            </button>
           </div>
         </div>
       </header>
-
-      {/* ── Mobile Drawer ─────────────────────────────────────────── */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-end animate-fadeIn">
-          {/* Backdrop click to close */}
-          <div className="absolute inset-0" onClick={() => setMobileMenuOpen(false)} />
-
-          {/* Drawer Content */}
-          <div className="relative w-full max-w-xs sm:max-w-sm h-full bg-white text-slate-900 shadow-2xl p-5 overflow-y-auto flex flex-col justify-between z-10">
-            <div>
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(245,158,11,0.35)] flex items-center justify-center shrink-0">
-                    <img src="/ecj-mark.svg" alt="Escorts Hub Noida logo" width={40} height={40} className="w-full h-full object-contain rounded-full bg-slate-950" />
-                  </div>
-                  <span className="font-black text-sm text-slate-950">Escorts Hub <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-amber-600">Noida</span></span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
-                  aria-label="Close menu"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              {/* Booking Quick CTA */}
-              <div className="grid grid-cols-2 gap-2 mb-4">
-                <Link
-                  to="/booking/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm text-center"
-                >
-                  <Sparkles size={14} /> Book Outcall
-                </Link>
-                <a
-                  href={`https://wa.me/${CONTACT.whatsapp1}?text=${encodeURIComponent('Hello! I am inquiring about verified VIP companions in Noida & NCR.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm text-center"
-                >
-                  <MessageCircle size={14} /> WhatsApp
-                </a>
-              </div>
-
-              {/* Categories */}
-              <div className="space-y-1 mb-5">
-                <div className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-2 mb-2">
-                  Categories
-                </div>
-                {PORTAL_CATEGORIES.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={`/${c.slug}/`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl text-slate-800 font-bold text-xs hover:bg-amber-50 hover:text-amber-800 transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center">
-                      {getCategoryIcon(c.iconName)}
-                    </div>
-                    <span>{c.name}</span>
-                  </Link>
-                ))}
-              </div>
-
-              {/* Top Localities */}
-              <div className="space-y-2">
-                <div className="text-[11px] font-black text-slate-400 uppercase tracking-widest px-2">
-                  Noida & NCR Areas
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {NOIDA_LOCALITIES.slice(0, 10).map((loc) => (
-                    <Link
-                      key={loc.id}
-                      to={`/call-girls/${loc.slug}/`}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="p-2 rounded-lg bg-slate-50 text-[11px] font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200/80 text-center flex items-center justify-center gap-1 truncate"
-                    >
-                      <MapPin size={10} className="text-amber-600 shrink-0" />
-                      <span className="truncate">{loc.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Drawer Footer Actions */}
-            <div className="pt-4 border-t border-slate-200 mt-6 flex gap-2">
-              <a
-                href={`tel:+91${CONTACT.phone}`}
-                className="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5"
-              >
-                <Phone size={13} className="text-emerald-400" /> Call
-              </a>
-              <Link
-                to="/safety-guide/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-200"
-              >
-                <Shield size={13} className="text-emerald-600" /> Safety
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Secret Double-Tap Admin Dashboard Modal */}
       <SecretAdminDashboard
