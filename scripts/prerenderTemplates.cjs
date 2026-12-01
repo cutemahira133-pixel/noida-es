@@ -1019,7 +1019,7 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
     sectionsHtml = `
       <section class="max-w-7xl mx-auto my-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm space-y-4">
         <h2 class="text-lg sm:text-xl font-black text-slate-900">24/7 Dispatch Desk, Sector 18 Headquarters &amp; Direct Support</h2>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Need immediate outcall confirmation, hotel arrival ETA checks, or confidential assistance reporting an advance-payment scammer impersonating our brand? Reach local dispatch coordinators directly 24 hours a day on voice line <strong>${PHONE}</strong>, WhatsApp (<a href="https://wa.me/91${PHONE_CLEAN}" class="text-rose-700 font-bold underline">+91 ${PHONE_CLEAN}</a>), or email <strong>contact@wenoidaescorts.com</strong>. Typical WhatsApp response times average under three minutes across Sector 18, Sector 62 Electronic City, Noida Expressway Sector 137, Pari Chowk Greater Noida, and Indirapuram Ghaziabad.</p>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Need immediate outcall confirmation, hotel arrival ETA checks, or confidential assistance reporting an advance-payment scammer impersonating our brand? Reach local dispatch coordinators directly 24 hours a day on voice line <strong>${PHONE}</strong> or WhatsApp (<a href="https://wa.me/91${PHONE_CLEAN}" class="text-rose-700 font-bold underline">+91 ${PHONE_CLEAN}</a>). Typical WhatsApp response times average under three minutes across Sector 18, Sector 62 Electronic City, Noida Expressway Sector 137, Pari Chowk Greater Noida, and Indirapuram Ghaziabad.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
             <h3 class="font-bold text-emerald-900 mb-1">24/7 WhatsApp Dispatch</h3>
@@ -1031,7 +1031,7 @@ function buildRichInfoOrGuideHtml({ route, localities, ads, routeFaqs, currentDa
           </div>
           <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
             <h3 class="font-bold text-rose-900 mb-1">Abuse &amp; Impersonator Reporting</h3>
-            <p class="text-slate-700">Email <strong>contact@wenoidaescorts.com</strong> immediately if any third-party number demands QR advance tokens or hotel gate passes.</p>
+            <p class="text-slate-700">Contact our 24/7 WhatsApp helpline <strong>+91 ${PHONE_CLEAN}</strong> immediately if any third-party number demands QR advance tokens or hotel gate passes.</p>
           </div>
         </div>
         <h2 class="text-lg font-black text-slate-900 pt-2">Fast Zone Dispatch Corridors Covered by Our Local Desk</h2>

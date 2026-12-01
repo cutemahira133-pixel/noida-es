@@ -145,7 +145,6 @@ export const buildFullPageSchema = (opts: FullPageSchemaOptions): Record<string,
       image: BRAND.ogImage,
       logo: `${BRAND.domain}${BRAND.logo}`,
       telephone: CONTACT.phoneDisplay,
-      email: CONTACT.email,
       description: 'Verified 24/7 independent escorts, VIP models, and discreet 5-star hotel outcall companion directory in Noida & NCR with Cash on Delivery.',
       address: {
         '@type': 'PostalAddress',

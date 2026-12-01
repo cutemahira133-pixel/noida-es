@@ -45,7 +45,6 @@ Message: ${formData.message}`;
               '@id': `${BRAND.domain}/#business`,
               name: BRAND.name,
               telephone: CONTACT.phoneDisplay,
-              email: CONTACT.email,
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: CONTACT.address,

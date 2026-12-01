@@ -1087,7 +1087,7 @@ subRoutes.forEach((route) => {
       'contact': `
         <h2 class="text-xl font-black text-slate-900">24/7 Direct Dispatch &amp; Verification Support</h2>
         <p>Reach our central coordination desk anytime for real-time availability, five-star hotel check-in guidance, and instant outcall scheduling across Noida &amp; NCR.</p>
-        <p>Direct Helpline &amp; WhatsApp: <strong>${PHONE}</strong> • Official Email: <strong>contact@wenoidaescorts.com</strong> • Partner Desk: <strong>r28818890@gmail.com</strong>.</p>`,
+        <p>Direct Helpline &amp; WhatsApp: <strong>${PHONE}</strong> • Partner Desk: <strong>r28818890@gmail.com</strong>.</p>`,
       'gallery': `
         <h2 class="text-xl font-black text-slate-900">Real Photo VIP Models &amp; Verified Companions</h2>
         <p>Browse unedited companion previews stationed across Sector 18, Sector 62, Sector 50, Sector 137, Pari Chowk, and Indirapuram.</p>

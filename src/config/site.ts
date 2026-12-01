@@ -43,7 +43,7 @@ export const CONTACT = {
   whatsapp2Display: '+91 8218125815',
   whatsapp1Href: 'https://wa.me/918218125815',
   whatsapp2Href: 'https://wa.me/918218125815',
-  email: 'contact@wenoidaescorts.com',
+  email: '',
   hours: 'Open 24 Hours, 7 Days a Week',
   address: 'Sector 18, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301',
   addressShort: 'Sector 18, Noida (NCR)',

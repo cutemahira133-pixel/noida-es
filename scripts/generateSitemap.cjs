@@ -155,7 +155,6 @@ const atomXml = `<?xml version="1.0" encoding="UTF-8"?>
   <updated>${nowIso}</updated>
   <author>
     <name>${escXml(BRAND)}</name>
-    <email>contact@wenoidaescorts.com</email>
   </author>
 ${feedEntries.map((e) => `  <entry>
     <title>${escXml(e.title)}</title>

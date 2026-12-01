@@ -235,7 +235,6 @@ export const Home: React.FC = () => {
         'alternateName': 'Escorts Hub Noida Directory',
         'url': 'https://wenoidaescorts.com/',
         'telephone': '+918218125815',
-        'email': 'contact@wenoidaescorts.com',
         'image': 'https://wenoidaescorts.com/ecj-og-image.png',
         'logo': 'https://wenoidaescorts.com/ecj-logo.svg',
         'address': {
