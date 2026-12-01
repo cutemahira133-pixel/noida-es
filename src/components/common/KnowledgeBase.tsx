@@ -2,7 +2,7 @@ import React from 'react';
 
 // --- 1. React Components ---
 
-// --- 2. Spa Data ---
+// --- 2. Noida Guide Data ---
 import { PAGES_CONTENT } from '@/pages/serviceContent';
 import { NOIDA_LOCATIONS } from '@/config/site';
 import { BLOG_POSTS } from '@/pages/Insights';
@@ -86,7 +86,7 @@ const KnowledgeBase: React.FC = () => {
       </div>
 
       {/* PART 2: SERVICE CONTENT COMPONENT */}
-      <div data-page="Spa Services">
+      <div data-page="Service Guides">
         <h2>Service Guides</h2>
         {Object.values(PAGES_CONTENT)
           .filter(page => page.type === 'guide')

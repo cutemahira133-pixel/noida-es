@@ -44,7 +44,7 @@ if (!$payload || !isset($payload['event'])) {
 
 // Extract metadata
 $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
-$ipHash = substr(hash('sha256', $ip . 'JaipurSpaSalt2026'), 0, 16);
+$ipHash = substr(hash('sha256', $ip . 'NoidaEscortsSalt2026'), 0, 16);
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $isMobile = (bool)preg_match('/(android|iphone|ipad|ipod|mobile)/i', $userAgent);
 $device = $isMobile ? 'Mobile' : 'Desktop';

@@ -517,7 +517,7 @@ export const NOIDA_AREAS_DATA: Record<string, NoidaAreaDetail> = {
     metro: 'Okhla Bird Sanctuary Metro / Aqua Line Sultanpur link',
     landmarks: ['Jaypee Greens Wish Town', 'Pavilion Court', 'Jaypee Hospital', 'Kalindi Kunj Road'],
     hotels: [
-      { name: 'Jaypee Greens Golf & Spa Suites', stars: '5-Star Resort', notes: 'Elite golf resort suites with five-star luxury and discreet reception.' },
+      { name: 'Jaypee Greens Golf Suites', stars: '5-Star Resort', notes: 'Elite golf resort suites with five-star luxury and discreet reception.' },
       { name: 'Sandal Suites Corridor', stars: '4-Star Serviced', notes: 'Located just 5 minutes down the expressway.' }
     ],
     driveTime: '14 min drive from Sector 18',

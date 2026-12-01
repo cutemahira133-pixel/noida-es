@@ -23,8 +23,8 @@ import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import { 
   askClaudeAI, 
-  generateSpaBlogWithClaude, 
-  generateSpaReviewWithClaude 
+  generateNoidaBlogWithClaude, 
+  generateNoidaReviewWithClaude 
 } from '@/services/veoClaudeAI';
 
 const ADMIN_PASS_SHA256 = '2da8dd2264140a97403dea8360ebbdd947f1389cfec185ee2afe414c5b30039f';
@@ -155,7 +155,7 @@ export const AdminNotificationPanel: React.FC = () => {
     setIsBlogLoading(true);
     setBlogStatus('Contacting Veo Claude Sonnet 5 Engine...');
     try {
-      const result = await generateSpaBlogWithClaude(blogTopic, blogKeyword);
+      const result = await generateNoidaBlogWithClaude(blogTopic, blogKeyword);
       setBlogStatus(`Successfully Generated & Auto-Published Blog: "${result.title}" (Slug: ${result.slug})`);
     } catch (err: any) {
       setBlogStatus(`Error generating blog: ${err.message || err}`);
@@ -170,7 +170,7 @@ export const AdminNotificationPanel: React.FC = () => {
     setIsReviewLoading(true);
     setCopiedReview(false);
     try {
-      const review = await generateSpaReviewWithClaude(reviewService, reviewArea);
+      const review = await generateNoidaReviewWithClaude(reviewService, reviewArea);
       setGeneratedReview(review);
     } catch (err) {
       setGeneratedReview({

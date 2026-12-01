@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const publicDir = path.join(__dirname, '..', 'public');
-const logoPath = path.join(publicDir, 'jaipur_escorts_club_logo.jpg');
+const logoPath = path.join(publicDir, 'ecj-mark.svg');
 
 async function makeFavicons() {
   if (!fs.existsSync(logoPath)) {

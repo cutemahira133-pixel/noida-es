@@ -4,7 +4,7 @@ import { Clock, Search, ArrowRight, BookOpen, ShieldCheck, Sparkles, Calendar } 
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import { BlogPost } from '@/types';
-import { getLiveBlogs, getBacklinkStats, getPublishingMetrics } from '@/services/autoPublishEngine';
+import { getLiveBlogs } from '@/services/autoPublishEngine';
 
 /**
  * Live Blog Posts Sourced Dynamically from the Automated Publishing Engine
@@ -20,7 +20,6 @@ export const Insights: React.FC = () => {
 
   // Dynamic live blogs list (auto-sorted newest first)
   const livePosts = useMemo(() => getLiveBlogs(), []);
-  const backlinkStats = useMemo(() => getBacklinkStats(), []);
 
   // Extract categories dynamically
   const categories = useMemo(() => {
@@ -67,11 +66,7 @@ export const Insights: React.FC = () => {
             </span>
             <span className="text-slate-600">•</span>
             <span className="flex items-center gap-1 text-amber-400 font-medium">
-              <Sparkles size={12} /> Auto-Live: 6 AM &amp; 7 PM Daily
-            </span>
-            <span className="text-slate-600">•</span>
-            <span className="flex items-center gap-1 text-slate-300">
-              <ShieldCheck size={12} className="text-emerald-400" /> {backlinkStats.liveCount} Active Backlink Citations
+              <Sparkles size={12} /> Verified Noida Guides
             </span>
           </div>
         </div>

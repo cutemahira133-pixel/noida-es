@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Search, ArrowRight, BookOpen, Calendar, Sparkles } from 'lucide-react';
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import { getLiveBlogs, getBacklinkStats } from '@/services/autoPublishEngine';
+import { getLiveBlogs } from '@/services/autoPublishEngine';
 
 const InsightsPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -11,7 +11,6 @@ const InsightsPage: React.FC = () => {
 
   // Dynamic live blogs list (auto-sorted newest first)
   const livePosts = useMemo(() => getLiveBlogs(), []);
-  const backlinkStats = useMemo(() => getBacklinkStats(), []);
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -54,7 +53,7 @@ const InsightsPage: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="font-bold text-slate-700">{livePosts.length} Live Articles</span>
             <span>•</span>
-            <span className="text-slate-600">Daily 15 Auto-Backlinks ({backlinkStats.liveCount} Active)</span>
+            <span className="text-slate-600">Verified Noida City Guides</span>
           </div>
         </div>
       </div>

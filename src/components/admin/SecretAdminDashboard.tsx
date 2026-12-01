@@ -23,7 +23,7 @@ import {
   FileText,
   Link2
 } from 'lucide-react';
-import { getPublishingMetrics, getLiveBacklinks } from '@/services/autoPublishEngine';
+import { getPublishingMetrics } from '@/services/autoPublishEngine';
 
 interface StatsSummary {
   totalVisits: number;
@@ -732,7 +732,6 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
             {/* ── 6. Automated SEO Engine: Blogs & Daily Backlinks Status ── */}
             {(() => {
               const metrics = getPublishingMetrics();
-              const liveBacklinks = getLiveBacklinks().slice(0, 6);
               return (
                 <div className="bg-slate-900/90 border border-amber-500/30 rounded-xl p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
@@ -742,10 +741,10 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
                       </div>
                       <div>
                         <h4 className="font-bold text-xs uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
-                          Automated Content &amp; Backlink Syndication Engine
+                          Noida Content &amp; Editorial Index
                         </h4>
                         <span className="text-[10px] text-slate-400">
-                          Topics: Call Girl Noida &amp; Escorts Service Noida • 2x Daily Auto-Release (6 AM &amp; 7 PM)
+                          Topics: Call Girl Noida &amp; Escorts Service Noida
                         </span>
                       </div>
                     </div>
@@ -753,56 +752,23 @@ export const SecretAdminDashboard: React.FC<SecretAdminDashboardProps> = ({ isOp
                       <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 rounded font-bold">
                         {metrics.liveBlogsCount} Blogs Live
                       </span>
-                      <span className="bg-amber-500/20 text-amber-400 border border-amber-500/40 px-2 py-0.5 rounded font-bold">
-                        {metrics.backlinkStats.liveCount} Backlinks Live
-                      </span>
                     </div>
                   </div>
 
                   {/* Summary Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Total Scheduled</span>
+                      <span className="text-[10px] text-slate-400 block">Total Articles</span>
                       <strong className="text-sm text-white">{metrics.totalScheduledBlogs} Blogs</strong>
-                      <span className="text-[9px] text-emerald-400 block mt-0.5">10 Live Today • 120 Next 60 Days</span>
                     </div>
                     <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Auto-Live Cadence</span>
-                      <strong className="text-sm text-amber-400">2 Blogs / Day</strong>
-                      <span className="text-[9px] text-slate-400 block mt-0.5">Morning 6 AM &amp; Night 7 PM</span>
+                      <span className="text-[10px] text-slate-400 block">Live Indexed Guides</span>
+                      <strong className="text-sm text-amber-400">{metrics.liveBlogsCount} Active</strong>
                     </div>
                     <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Backlinks Schedule</span>
-                      <strong className="text-sm text-indigo-400">{metrics.backlinkStats.scheduledTotal} Total</strong>
-                      <span className="text-[9px] text-slate-400 block mt-0.5">15 Auto-Live Daily (DA ~{metrics.backlinkStats.avgDa})</span>
-                    </div>
-                    <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Next Scheduled Release</span>
-                      <strong className="text-xs text-rose-400 truncate block">{metrics.nextSlot?.slotDate || 'Tomorrow'} 6:00 AM</strong>
-                      <span className="text-[9px] text-slate-400 block truncate">{metrics.nextSlot?.title || 'Next Scheduled Blog'}</span>
-                    </div>
-                  </div>
-
-                  {/* Live Backlink Citations Feed */}
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5 flex items-center gap-1">
-                      <Link2 size={11} className="text-indigo-400" /> Active High-DA Backlink Citations ({metrics.backlinkStats.liveCount} Live Today)
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto custom-scrollbar pr-1">
-                      {liveBacklinks.map((bl) => (
-                        <div key={bl.id} className="text-[10px] p-2 rounded bg-slate-950 border border-slate-800/80 flex items-center justify-between">
-                          <div className="truncate mr-2">
-                            <span className="text-indigo-400 font-mono font-bold">[{bl.domain}]</span>{' '}
-                            <span className="text-slate-200 font-semibold">"{bl.anchorText}"</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="bg-slate-800 text-slate-300 px-1.5 py-0.2 rounded font-mono text-[9px]">
-                              DA {bl.domainAuthority}
-                            </span>
-                            <span className="text-emerald-400 text-[9px] font-bold">LIVE</span>
-                          </div>
-                        </div>
-                      ))}
+                      <span className="text-[10px] text-slate-400 block">Next Release Slot</span>
+                      <strong className="text-xs text-rose-400 truncate block">{metrics.nextSlot?.slotDate || 'Up to Date'}</strong>
+                      <span className="text-[9px] text-slate-400 block truncate">{metrics.nextSlot?.title || 'All current articles published'}</span>
                     </div>
                   </div>
                 </div>

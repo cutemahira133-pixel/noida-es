@@ -151,12 +151,12 @@ const Modal: React.FC = () => {
                        <CheckCircle size={34} />
                    </div>
                      <h3 className="text-2xl font-display font-bold text-white mb-2">Request Received!</h3>
-                     <p className="text-sm text-[#a3a3a3]">Our spa concierge is calling you right now to confirm your appointment.</p>
+                     <p className="text-sm text-[#a3a3a3]">Our Noida coordinator is calling you right now to confirm your booking.</p>
                 </div>
               ) : (
                 <>
                     <h2 className="text-xl font-display font-bold text-white mb-2">Request Appointment</h2>
-                    <p className="text-xs text-[#a3a3a3] mb-6">Fill the details below to reserve your therapy session.</p>
+                    <p className="text-xs text-[#a3a3a3] mb-6">Fill the details below to request your private outcall session.</p>
 
                   <form className="space-y-5" onSubmit={handleSubmit}>
                     <div>

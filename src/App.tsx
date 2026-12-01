@@ -182,17 +182,6 @@ const AppContent: React.FC = () => {
                 <Route path="/callgirl-noida" element={<Navigate to="/call-girls/" replace />} />
                 <Route path="/escorts-noida" element={<Navigate to="/" replace />} />
 
-                {/* Legacy Massage Redirects to Call Girls */}
-                <Route path="/massages" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/massage" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/massages" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/thai-massage" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/swedish-massage" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/deep-tissue" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/balinese-massage" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/couple-massage" element={<Navigate to="/call-girls/" replace />} />
-                <Route path="/services/full-body-massage" element={<Navigate to="/call-girls/" replace />} />
-
                 {/* 404 Catch-all */}
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

@@ -39,16 +39,6 @@ export type PageId =
   | 'dinner-dates'
   | 'celebrity-models'
   | 'full-night-stay'
-  // Spa / Legacy Services (kept for backward-compatible routing)
-  | 'thai-massage'
-  | 'swedish-massage'
-  | 'deep-tissue-massage'
-  | 'aroma-therapy'
-  | 'balinese-massage'
-  | 'couple-massage'
-  | 'body-scrub'
-  | 'full-body-massage'
-  | 'steam-bath'
   // Noida Location Pages
   | 'sector-18'
   | 'sector-62'
@@ -91,23 +81,6 @@ export interface PageData {
   heroGradient?: string;
   heroImage?: string;
   sections: (GuideSection | LegalSection)[];
-}
-
-// ── Spa-Specific Types ────────────────────────────────────────
-export interface SpaService {
-  id: string;
-  title: string;
-  slug: string;
-  heroTitle: string;
-  metaTitle: string;
-  metaDescription: string;
-  intro: string;
-  benefits: string[];
-  techniques: string[];
-  duration: { time: string; price: string }[];
-  faqs: { question: string; answer: string }[];
-  relatedServices: string[];
-  keywords: string[];
 }
 
 export interface LocationPage {

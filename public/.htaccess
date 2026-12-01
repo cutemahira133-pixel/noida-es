@@ -16,20 +16,10 @@ LimitRequestBody 10485760
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # 2. Permanent 301 Redirects for Legacy Massage URLs & Cannibalized Duplicate Pillars
+  # 2. Permanent 301 Redirects for Cannibalized Duplicate Pillars
   RewriteRule ^noida-callgirl/?$ /call-girls [R=301,L]
   RewriteRule ^callgirl-noida/?$ /call-girls [R=301,L]
   RewriteRule ^escorts-noida/?$ / [R=301,L]
-  RewriteRule ^massages/?$ /call-girls [R=301,L]
-  RewriteRule ^massage/?$ /call-girls [R=301,L]
-  RewriteRule ^services/.*massage.*$ /call-girls [R=301,L]
-  RewriteRule ^services/.*spa.*$ /call-girls [R=301,L]
-  RewriteRule ^services/thai-massage/?$ /call-girls [R=301,L]
-  RewriteRule ^services/swedish-massage/?$ /call-girls [R=301,L]
-  RewriteRule ^services/deep-tissue/?$ /call-girls [R=301,L]
-  RewriteRule ^services/balinese-massage/?$ /call-girls [R=301,L]
-  RewriteRule ^services/couple-massage/?$ /call-girls [R=301,L]
-  RewriteRule ^services/full-body-massage/?$ /call-girls [R=301,L]
 
   # 3. Block Malicious Vulnerability Scanners, DoS Scripts & Scrapers
   # (Allow legitimate search engine crawlers: Googlebot, Bingbot, DuckDuckBot, WhatsApp, Twitterbot)
@@ -46,7 +36,7 @@ LimitRequestBody 10485760
   RewriteCond %{REQUEST_URI} !manifest\.json$ [NC]
   RewriteRule \.(env|git|json|lock|bak|config|sql|tar|gz|zip|sh|log|md)$ - [F,L]
 
-  # 5. SPA Client-Side Routing
+  # 5. Client-Side Routing
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

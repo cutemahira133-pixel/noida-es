@@ -193,7 +193,7 @@ export const TRENDING_KEYWORDS = {
 
 // ── SECTION 5: BLOG WRITING PATTERN ─────────────────────────────────────────
 // This is the EXACT structure Gemini must follow for every blog.
-// Pattern learned from the best-performing local spa content worldwide.
+// Pattern learned from high-converting local hospitality guides.
 
 export const BLOG_WRITING_PATTERN = `
 BLOG WRITING PATTERN FOR Escorts Hub Noida:
@@ -210,11 +210,10 @@ STRUCTURE (Follow in exact order):
    - Use "I" voice — personal narrative
    - Create immediate connection with the reader
    - Examples of good hooks:
-     * "My neck had been stiff for three weeks..."
-     * "I typed 'spa near me noida' at 11 PM and..."
+     * "I checked verified hotel outcall profiles near Sector 18 at 11 PM and..."
      * "Raat ke 2 baje mujhe suddenly realize hua..."
-     * "My doctor said something that surprised me..."
-   - BAD hook: "Escorts Hub Noida is the best spa in Noida..."
+     * "My colleague shared something that surprised me..."
+   - BAD hook: "Escorts Hub Noida is the best directory in Noida..."
 
 2. PROBLEM DEEPENING (1 paragraph)
    - Expand on the problem or situation

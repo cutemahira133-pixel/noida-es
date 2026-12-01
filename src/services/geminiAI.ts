@@ -7,7 +7,7 @@
 import { BlogPost } from '@/types';
 import { saveBlogToStorage, getStoredBlogs } from '@/services/blogStorage';
 import { buildMasterGeminiPrompt, selectKeywordForDay, SERVICES } from '@/services/noidaHubBrain';
-import { generateSpaBlogWithClaude, queryVeoClaude } from '@/services/veoClaudeAI';
+import { generateNoidaBlogWithClaude, queryVeoClaude } from '@/services/veoClaudeAI';
 
 // ── Smart API Key Rotation System ─────────────────────────────────────────
 // Two keys available. System tries Key 1 first.
@@ -193,7 +193,7 @@ export const generateAndSaveBlogWithGemini = async (
   if (!rawContent) {
     try {
       console.log(`[GeminiAI -> VeoClaude] Generating Day ${dayIndex + 1} blog with Claude Sonnet 5...`);
-      const claudeBlog = await generateSpaBlogWithClaude(entry.topic, entry.keyword);
+      const claudeBlog = await generateNoidaBlogWithClaude(entry.topic, entry.keyword);
       rawContent = claudeBlog.content;
       console.log(`[GeminiAI -> VeoClaude] Claude Sonnet 5 generation succeeded!`);
     } catch (claudeErr) {
@@ -213,8 +213,8 @@ export const generateAndSaveBlogWithGemini = async (
     const regex = new RegExp(`(?<!<a[^>]*>)(${service.name})(?![^<]*</a>)`, 'i');
     linkedContent = linkedContent.replace(regex, `<a href="/services/${service.slug}/" class="text-rose-600 hover:underline font-semibold">$1</a>`);
     
-    // Also try without "Massage" or "Therapy" for natural variations (e.g. "Thai Massage" -> "Thai")
-    const shortName = service.name.replace(/ Massage| Therapy/ig, '');
+    // Match shortened title variations cleanly
+    const shortName = service.name.replace(/ Service| Companion/ig, '');
     if (shortName.length > 4 && shortName !== service.name) {
        const shortRegex = new RegExp(`(?<!<a[^>]*>)(${shortName})(?![^<]*</a>)`, 'i');
        linkedContent = linkedContent.replace(shortRegex, `<a href="/services/${service.slug}/" class="text-rose-600 hover:underline font-semibold">$1</a>`);

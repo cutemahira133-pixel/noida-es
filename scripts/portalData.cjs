@@ -1817,7 +1817,7 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "VIP Privacy Lock",
       "Deep Pillow-Talk Stay"
     ],
@@ -1997,11 +1997,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "In-Suite Aperitif",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "Right around Sector 137 Aqua Line, Akanksha (26, 5ft 5in) stands out among Sector 137 escorts—dusky velvet beauty in a rose lace wrap dress, effortlessly Hindi/English/Bengali-fluent, someone who keeps minimalist monochrome aesthetics.\n\nRegularly visiting suites inside Felix Plaza Guest Suites or Exotica Fresco Residences within 20 mins, Akanksha centers appointments around candlelit suite night plus soothing warm oil massage.\n\nConfirm Akanksha on +91 8218125815 for evenings & late nights (6:30 pm – 4:30 am); honest tariffs stay ₹4,000 to ₹16,000, payable strictly inside your suite.",
+    "description": "Right around Sector 137 Aqua Line, Akanksha (26, 5ft 5in) stands out among Sector 137 escorts—dusky velvet beauty in a rose lace wrap dress, effortlessly Hindi/English/Bengali-fluent, someone who keeps minimalist monochrome aesthetics.\n\nRegularly visiting suites inside Felix Plaza Guest Suites or Exotica Fresco Residences within 20 mins, Akanksha centers appointments around candlelit suite night plus soothing in-room relaxation.\n\nConfirm Akanksha on +91 8218125815 for evenings & late nights (6:30 pm – 4:30 am); honest tariffs stay ₹4,000 to ₹16,000, payable strictly inside your suite.",
     "postedAt": "25 mins ago",
     "views": 2051,
     "rates": {
@@ -2038,7 +2038,7 @@ const CLASSIFIED_ADS = [
         "date": "Nov 15, 2026",
         "rating": 5,
         "stayVenue": "Exotica Fresco Residences",
-        "comment": "Hands-down best Sector 137 dinner-to-suite match inside Exotica Fresco Residences: Akanksha's Varanasi warmth paired smoothly with warm oil massage."
+        "comment": "Hands-down best Sector 137 dinner-to-suite match inside Exotica Fresco Residences: Akanksha's Varanasi warmth paired smoothly with in-room relaxation."
       },
       {
         "author": "Karan T.",
@@ -2059,7 +2059,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "What sets Akanksha (Tender GFE Partner) apart around Sector 137?",
-        "answer": "Expect Akanksha in a rose lace wrap dress, offering Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
+        "answer": "Expect Akanksha in a rose lace wrap dress, offering Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
       }
     ]
   },
@@ -2177,11 +2177,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "Shoulder Tension Melt",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "A genuine Romantic GFE raised in Patna, Chhavi (25) wears her 5ft 4in natural petite figure effortlessly—rich honey glow, fluent Hindi/English/Bengali, and a charm that loves dry sarcasm and wit.\n\nHosts staying around Rajnigandha Link Suites (or condos near DND Flyway Stay) expect 12 mins lobby arrivals and Chhavi's signature warm oil massage.\n\nMeet Chhavi face-to-face inside Rajnigandha Link Suites first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (afternoon executive & overnight slots).",
+    "description": "A genuine Romantic GFE raised in Patna, Chhavi (25) wears her 5ft 4in natural petite figure effortlessly—rich honey glow, fluent Hindi/English/Bengali, and a charm that loves dry sarcasm and wit.\n\nHosts staying around Rajnigandha Link Suites (or condos near DND Flyway Stay) expect 12 mins lobby arrivals and Chhavi's signature in-room relaxation.\n\nMeet Chhavi face-to-face inside Rajnigandha Link Suites first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (afternoon executive & overnight slots).",
     "postedAt": "27 mins ago",
     "views": 2125,
     "rates": {
@@ -2239,7 +2239,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "Can Chhavi join private dinners around media guest houses?",
-        "answer": "At 25 (5ft 4in), Patna-bred Chhavi fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage while she loves dry sarcasm and wit."
+        "answer": "At 25 (5ft 4in), Patna-bred Chhavi fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation while she loves dry sarcasm and wit."
       }
     ]
   },
@@ -4333,7 +4333,7 @@ const CLASSIFIED_ADS = [
       "Late Express Arrival",
       "Weekend Travel Escort"
     ],
-    "description": "Picture 20-year-old Ekta walking up at Pari Chowk wearing her signature velvet choker & midi: 5ft 4in, creamy wheatish complexion, Meerut roots, plus she genuinely reads tech startup biographies.\n\nHosts staying around Jaypee Greens Spa Resort (or condos near Crowne Plaza Greater Noida) expect 18 mins lobby arrivals and Ekta's signature sensory touch session.\n\nMeet Ekta face-to-face inside Jaypee Greens Spa Resort first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (midday check-ins to 2:00 am).",
+    "description": "Picture 20-year-old Ekta walking up at Pari Chowk wearing her signature velvet choker & midi: 5ft 4in, creamy wheatish complexion, Meerut roots, plus she genuinely reads tech startup biographies.\n\nHosts staying around Jaypee Greens Golf Resort (or condos near Crowne Plaza Greater Noida) expect 18 mins lobby arrivals and Ekta's signature sensory touch session.\n\nMeet Ekta face-to-face inside Jaypee Greens Golf Resort first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (midday check-ins to 2:00 am).",
     "postedAt": "51 mins ago",
     "views": 3013,
     "rates": {
@@ -4357,7 +4357,7 @@ const CLASSIFIED_ADS = [
       "availability": "Midday Check-Ins to 2:00 AM",
       "dressStyle": "Velvet choker & midi",
       "preferredHotels": [
-        "Jaypee Greens Spa Resort",
+        "Jaypee Greens Golf Resort",
         "Crowne Plaza Greater Noida"
       ],
       "metroAccess": "Pari Chowk Aqua Line",
@@ -4368,8 +4368,8 @@ const CLASSIFIED_ADS = [
         "author": "Piyush G.",
         "date": "Oct 10, 2026",
         "rating": 5,
-        "stayVenue": "Jaypee Greens Spa Resort",
-        "comment": "Staying at Jaypee Greens Spa Resort, I loved how Ekta walked in wearing her velvet choker & midi—we clicked instantly since she reads tech startup biographies. Zero advance nonsense."
+        "stayVenue": "Jaypee Greens Golf Resort",
+        "comment": "Staying at Jaypee Greens Golf Resort, I loved how Ekta walked in wearing her velvet choker & midi—we clicked instantly since she reads tech startup biographies. Zero advance nonsense."
       },
       {
         "author": "Siddharth P.",
@@ -4381,8 +4381,8 @@ const CLASSIFIED_ADS = [
     ],
     "faqs": [
       {
-        "question": "How fast does Ekta reach Jaypee Greens Spa Resort or Pari Chowk?",
-        "answer": "Guests around Jaypee Greens Spa Resort and condos by Crowne Plaza Greater Noida receive Ekta within 18 mins via Pari Chowk Aqua Line corridors—discreet lobby entrance guaranteed."
+        "question": "How fast does Ekta reach Jaypee Greens Golf Resort or Pari Chowk?",
+        "answer": "Guests around Jaypee Greens Golf Resort and condos by Crowne Plaza Greater Noida receive Ekta within 18 mins via Pari Chowk Aqua Line corridors—discreet lobby entrance guaranteed."
       },
       {
         "question": "How are Ekta's ₹3,000–₹12,000 fees cleared in Pari Chowk?",
@@ -4508,11 +4508,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "Shoulder Tension Melt",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "Gauri (26) brings 5ft 3in elegance—Kolkata, soft curvy, soft beige tone—into Pari Chowk, pairing her rose lace wrap dress with a muse who prefers slow piano instrumentals.\n\nStationed beside Pari Chowk Aqua Line, Gauri handles front-desk ID checks at Crowne Plaza Greater Noida effortlessly in 22 mins, focusing on authentic gfe intimacy and warm oil massage.\n\nStrict hygiene, mutual respect, and ₹4,000 / ₹6,000 / ₹16,000 transparent cash rates guide Gauri's full-day priority reservations outcall calendar.",
+    "description": "Gauri (26) brings 5ft 3in elegance—Kolkata, soft curvy, soft beige tone—into Pari Chowk, pairing her rose lace wrap dress with a muse who prefers slow piano instrumentals.\n\nStationed beside Pari Chowk Aqua Line, Gauri handles front-desk ID checks at Crowne Plaza Greater Noida effortlessly in 22 mins, focusing on authentic gfe intimacy and in-room relaxation.\n\nStrict hygiene, mutual respect, and ₹4,000 / ₹6,000 / ₹16,000 transparent cash rates guide Gauri's full-day priority reservations outcall calendar.",
     "postedAt": "3 mins ago",
     "views": 3087,
     "rates": {
@@ -4628,7 +4628,7 @@ const CLASSIFIED_ADS = [
       "dressStyle": "Emerald wrap silhouette",
       "preferredHotels": [
         "Radisson Blu Greater Noida",
-        "Jaypee Greens Spa Resort"
+        "Jaypee Greens Golf Resort"
       ],
       "metroAccess": "Pari Chowk Aqua Line",
       "arrivalEta": "25 mins"
@@ -4645,14 +4645,14 @@ const CLASSIFIED_ADS = [
         "author": "Aditya C.",
         "date": "Nov 04, 2026",
         "rating": 4.8,
-        "stayVenue": "Jaypee Greens Spa Resort",
-        "comment": "Late 25 mins cab straight to Jaypee Greens Spa Resort; thrilled to discover a genuine corporate hostess who actually enjoys breezy convertible highways."
+        "stayVenue": "Jaypee Greens Golf Resort",
+        "comment": "Late 25 mins cab straight to Jaypee Greens Golf Resort; thrilled to discover a genuine corporate hostess who actually enjoys breezy convertible highways."
       }
     ],
     "faqs": [
       {
         "question": "How fast does Hina reach Radisson Blu Greater Noida or Pari Chowk?",
-        "answer": "Guests around Radisson Blu Greater Noida and condos by Jaypee Greens Spa Resort receive Hina within 25 mins via Pari Chowk Aqua Line corridors—discreet lobby entrance guaranteed."
+        "answer": "Guests around Radisson Blu Greater Noida and condos by Jaypee Greens Golf Resort receive Hina within 25 mins via Pari Chowk Aqua Line corridors—discreet lobby entrance guaranteed."
       },
       {
         "question": "How are Hina's ₹2,500–₹10,000 fees cleared in Pari Chowk?",
@@ -4688,7 +4688,7 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "VIP Privacy Lock",
       "Deep Pillow-Talk Stay"
     ],
@@ -4729,7 +4729,7 @@ const CLASSIFIED_ADS = [
         "date": "Nov 15, 2026",
         "rating": 5,
         "stayVenue": "Expo Mart Official Suites",
-        "comment": "Hands-down best Pari Chowk dinner-to-suite match inside Expo Mart Official Suites: Inaya's Bhopal warmth paired smoothly with warm oil massage."
+        "comment": "Hands-down best Pari Chowk dinner-to-suite match inside Expo Mart Official Suites: Inaya's Bhopal warmth paired smoothly with in-room relaxation."
       },
       {
         "author": "Tarun H.",
@@ -4750,7 +4750,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "What sets Inaya (Tender GFE Partner) apart around Pari Chowk?",
-        "answer": "Expect Inaya in a floral georgette kurta, offering Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
+        "answer": "Expect Inaya in a floral georgette kurta, offering Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
       }
     ]
   },
@@ -4782,7 +4782,7 @@ const CLASSIFIED_ADS = [
       "Unrushed Conversation",
       "All-Night Comfort"
     ],
-    "description": "Skip generic agency scripts with Juhi: this 21-yr Mathura Discreet VIP (5ft 4in, balanced medium) turns Pari Chowk dates personal, dressed in a pastel embroidered kurta while she loves timeless Audrey Hepburn style.\n\nFrom quiet dinners by Crowne Plaza Greater Noida to room dining date in Jaypee Greens Spa Resort, Juhi's 20 mins cabs focus squarely on comfort around 5-star convention hotel dates near India Expo Mart.\n\nOriginal ID rides in Juhi's purse for smooth Pari Chowk hotel entry; clear ₹3,500–₹14,000 only post-arrival (afternoon executive & overnight slots).",
+    "description": "Skip generic agency scripts with Juhi: this 21-yr Mathura Discreet VIP (5ft 4in, balanced medium) turns Pari Chowk dates personal, dressed in a pastel embroidered kurta while she loves timeless Audrey Hepburn style.\n\nFrom quiet dinners by Crowne Plaza Greater Noida to room dining date in Jaypee Greens Golf Resort, Juhi's 20 mins cabs focus squarely on comfort around 5-star convention hotel dates near India Expo Mart.\n\nOriginal ID rides in Juhi's purse for smooth Pari Chowk hotel entry; clear ₹3,500–₹14,000 only post-arrival (afternoon executive & overnight slots).",
     "postedAt": "6 mins ago",
     "views": 3198,
     "rates": {
@@ -4807,7 +4807,7 @@ const CLASSIFIED_ADS = [
       "availability": "Afternoon Executive & Overnight Slots",
       "dressStyle": "Pastel embroidered kurta",
       "preferredHotels": [
-        "Jaypee Greens Spa Resort",
+        "Jaypee Greens Golf Resort",
         "Crowne Plaza Greater Noida"
       ],
       "metroAccess": "Pari Chowk Aqua Line",
@@ -4818,8 +4818,8 @@ const CLASSIFIED_ADS = [
         "author": "Yashwant B.",
         "date": "Nov 11, 2026",
         "rating": 4.9,
-        "stayVenue": "Jaypee Greens Spa Resort",
-        "comment": "Appreciated Juhi never rushing at Jaypee Greens Spa Resort; clean presentation, fluent English/Hindi/Urdu, punctual via Pari Chowk Aqua Line."
+        "stayVenue": "Jaypee Greens Golf Resort",
+        "comment": "Appreciated Juhi never rushing at Jaypee Greens Golf Resort; clean presentation, fluent English/Hindi/Urdu, punctual via Pari Chowk Aqua Line."
       },
       {
         "author": "Varun Z.",
@@ -4832,7 +4832,7 @@ const CLASSIFIED_ADS = [
     "faqs": [
       {
         "question": "Can Juhi dispatch directly to Crowne Plaza Greater Noida tonight?",
-        "answer": "Positioned near Pari Chowk Aqua Line, Juhi drives directly to Jaypee Greens Spa Resort or Crowne Plaza Greater Noida inside 20 mins, carrying valid original ID."
+        "answer": "Positioned near Pari Chowk Aqua Line, Juhi drives directly to Jaypee Greens Golf Resort or Crowne Plaza Greater Noida inside 20 mins, carrying valid original ID."
       },
       {
         "question": "Must guests pay any advance UPI before meeting Juhi?",
@@ -4868,11 +4868,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "In-Suite Aperitif",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "A genuine Romantic GFE raised in Indore, Kritika (24) wears her 5ft 4in natural petite figure effortlessly—rich honey glow, fluent Hindi/English/Bengali, and a charm that prefers calm acoustic café corners.\n\nRegularly visiting suites inside Char Murti Luxury Flats or Golden I Boutique Suites within 25 mins, Kritika centers appointments around candlelit suite night plus soothing warm oil massage.\n\nConfirm Kritika on +91 8218125815 for late evening dispatch (8:00 pm – dawn); honest tariffs stay ₹4,000 to ₹16,000, payable strictly inside your suite.",
+    "description": "A genuine Romantic GFE raised in Indore, Kritika (24) wears her 5ft 4in natural petite figure effortlessly—rich honey glow, fluent Hindi/English/Bengali, and a charm that prefers calm acoustic café corners.\n\nRegularly visiting suites inside Char Murti Luxury Flats or Golden I Boutique Suites within 25 mins, Kritika centers appointments around candlelit suite night plus soothing in-room relaxation.\n\nConfirm Kritika on +91 8218125815 for late evening dispatch (8:00 pm – dawn); honest tariffs stay ₹4,000 to ₹16,000, payable strictly inside your suite.",
     "postedAt": "7 mins ago",
     "views": 3235,
     "rates": {
@@ -4930,7 +4930,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "Can Kritika join private dinners around modern high-rise apartment stays around Char Murti?",
-        "answer": "At 24 (5ft 4in), Indore-bred Kritika fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage while she prefers calm acoustic café corners."
+        "answer": "At 24 (5ft 4in), Indore-bred Kritika fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation while she prefers calm acoustic café corners."
       }
     ]
   },
@@ -7199,11 +7199,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "Late Express Arrival",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "Swati (25) brings 5ft 3in elegance—Varanasi, soft curvy, soft beige tone—into Crossings, pairing her floral georgette kurta with a muse who watches architectural home tours.\n\nHosts staying around Crossings Galleria Suites (or condos near Paramount Symphony Flats) expect 19 mins lobby arrivals and Swati's signature warm oil massage.\n\nMeet Swati face-to-face inside Crossings Galleria Suites first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (evenings & late nights (6:30 pm – 4:30 am)).",
+    "description": "Swati (25) brings 5ft 3in elegance—Varanasi, soft curvy, soft beige tone—into Crossings, pairing her floral georgette kurta with a muse who watches architectural home tours.\n\nHosts staying around Crossings Galleria Suites (or condos near Paramount Symphony Flats) expect 19 mins lobby arrivals and Swati's signature in-room relaxation.\n\nMeet Swati face-to-face inside Crossings Galleria Suites first; verify real looks, then pay ₹3,000/₹5,000/₹12,000 on spot (evenings & late nights (6:30 pm – 4:30 am)).",
     "postedAt": "33 mins ago",
     "views": 4197,
     "rates": {
@@ -7379,11 +7379,11 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "Shoulder Tension Melt",
       "Deep Pillow-Talk Stay"
     ],
-    "description": "Right around Electronic City Link, Upasana (24, 5ft 5in) stands out among Crossings escorts—dusky velvet beauty in a rose lace wrap dress, effortlessly Hindi/English/Bengali-fluent, someone who enjoys soft lavender pillow mists.\n\nStationed beside Electronic City Link, Upasana handles front-desk ID checks at Paramount Symphony Flats effortlessly in 24 mins, focusing on authentic gfe intimacy and warm oil massage.\n\nStrict hygiene, mutual respect, and ₹4,000 / ₹6,000 / ₹16,000 transparent cash rates guide Upasana's afternoon executive & overnight slots outcall calendar.",
+    "description": "Right around Electronic City Link, Upasana (24, 5ft 5in) stands out among Crossings escorts—dusky velvet beauty in a rose lace wrap dress, effortlessly Hindi/English/Bengali-fluent, someone who enjoys soft lavender pillow mists.\n\nStationed beside Electronic City Link, Upasana handles front-desk ID checks at Paramount Symphony Flats effortlessly in 24 mins, focusing on authentic gfe intimacy and in-room relaxation.\n\nStrict hygiene, mutual respect, and ₹4,000 / ₹6,000 / ₹16,000 transparent cash rates guide Upasana's afternoon executive & overnight slots outcall calendar.",
     "postedAt": "35 mins ago",
     "views": 4271,
     "rates": {
@@ -7420,7 +7420,7 @@ const CLASSIFIED_ADS = [
         "date": "Nov 15, 2026",
         "rating": 5,
         "stayVenue": "Paramount Symphony Flats",
-        "comment": "Hands-down best Crossings dinner-to-suite match inside Paramount Symphony Flats: Upasana's Patna warmth paired smoothly with warm oil massage."
+        "comment": "Hands-down best Crossings dinner-to-suite match inside Paramount Symphony Flats: Upasana's Patna warmth paired smoothly with in-room relaxation."
       },
       {
         "author": "Naveen T.",
@@ -7441,7 +7441,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "What sets Upasana (Tender GFE Partner) apart around Crossings?",
-        "answer": "Expect Upasana in a rose lace wrap dress, offering Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
+        "answer": "Expect Upasana in a rose lace wrap dress, offering Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation, Deep Pillow-Talk Stay, Quiet Flat Outcall—with 100% free refusal rights if photos don't match."
       }
     ]
   },
@@ -7559,7 +7559,7 @@ const CLASSIFIED_ADS = [
     "services": [
       "Authentic GFE Intimacy",
       "Candlelit Suite Night",
-      "Warm Oil Massage",
+      "In-Room Relaxation",
       "VIP Privacy Lock",
       "Deep Pillow-Talk Stay"
     ],
@@ -7621,7 +7621,7 @@ const CLASSIFIED_ADS = [
       },
       {
         "question": "Can Yashika join private dinners around gated golf-township suites linking NH-24 to Noida Sec 62?",
-        "answer": "At 23 (5ft 4in), Kolkata-bred Yashika fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, Warm Oil Massage while she loves sharp macroeconomic banter."
+        "answer": "At 23 (5ft 4in), Kolkata-bred Yashika fluent in Hindi/English/Bengali focuses on Authentic GFE Intimacy, Candlelit Suite Night, In-Room Relaxation while she loves sharp macroeconomic banter."
       }
     ]
   },

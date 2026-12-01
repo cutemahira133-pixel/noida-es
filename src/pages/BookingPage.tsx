@@ -320,7 +320,7 @@ const BookingPage: React.FC = () => {
               <ul className="space-y-1.5 text-slate-600">
                 <li>• Radisson Blu Hotel Noida (Sector 18)</li>
                 <li>• Crowne Plaza Greater Noida (Surajpur)</li>
-                <li>• Jaypee Greens Golf & Spa Resort (Greater Noida)</li>
+                <li>• Jaypee Greens Golf Resort (Greater Noida)</li>
                 <li>• Mosaic Hotel (Sector 18 Metro Gate 2)</li>
                 <li>• Sandal Suites by Lemon Tree (Expressway 137)</li>
                 <li>• Savoy Suites (Sector 16 / 18 Corridor)</li>

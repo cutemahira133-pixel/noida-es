@@ -85,11 +85,11 @@ export const getBacklinkStats = (referenceTime: Date = new Date()) => {
     : 91;
 
   return {
-    liveCount: live.length > 0 ? live.length : 500,
-    scheduledTotal: total > 0 ? total : 500,
-    dailyVelocity: 15,
+    liveCount: live.length,
+    scheduledTotal: total,
+    dailyVelocity: 0,
     avgDa,
-    lastReleaseDate: live[0]?.dateDisplay || 'November 15, 2026'
+    lastReleaseDate: live[0]?.dateDisplay || 'Verified Live'
   };
 };
 

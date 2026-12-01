@@ -305,7 +305,7 @@ Provide a courteous, accurate, and helpful response for Escorts Hub Noida:`;
 /**
  * Generate high-ranking SEO directory guide with Claude Sonnet 5
  */
-export async function generateSpaBlogWithClaude(
+export async function generateNoidaBlogWithClaude(
   topic: string,
   targetKeyword: string
 ): Promise<{ title: string; slug: string; excerpt: string; content: string; metaDescription: string; tags: string[] }> {
@@ -362,7 +362,7 @@ Return ONLY the JSON object.`;
 /**
  * Generate authentic customer review with Claude
  */
-export async function generateSpaReviewWithClaude(
+export async function generateNoidaReviewWithClaude(
   serviceName: string = 'VIP Companion',
   areaName: string = 'Sector 18'
 ): Promise<{ reviewerName: string; rating: number; reviewText: string; date: string }> {

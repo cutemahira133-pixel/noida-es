@@ -26,11 +26,6 @@ export default {
           600: '#dfd1b9',
           500: '#cbb99b',
           400: '#a89372',
-        },
-        spa: {
-          ivory: '#faf9f6',
-          cream: '#f5f0e8',
-          sage: '#7c9a7a',
         }
       },
       fontFamily: {

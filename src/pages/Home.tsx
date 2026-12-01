@@ -196,7 +196,7 @@ export const Home: React.FC = () => {
     },
     {
       q: 'What is the average outcall arrival time to 5-star hotels in Noida Sector 18 and Expressway?',
-      a: 'For major luxury hotels in Sector 18 (such as Radisson Blu, Mosaic Hotel, and Savoy Suites), outcall arrival time is typically 15 to 25 minutes. For properties along the Noida-Greater Noida Expressway (including Sandal Suites by Lemon Tree, Jaypee Greens Golf & Spa Resort, and Crowne Plaza Greater Noida), average travel time is 20 to 35 minutes depending on traffic on the DND Flyway or expressway.'
+      a: 'For major luxury hotels in Sector 18 (such as Radisson Blu, Mosaic Hotel, and Savoy Suites), outcall arrival time is typically 15 to 25 minutes. For properties along the Noida-Greater Noida Expressway (including Sandal Suites by Lemon Tree, Jaypee Greens Golf Resort, and Crowne Plaza Greater Noida), average travel time is 20 to 35 minutes depending on traffic on the DND Flyway or expressway.'
     },
     {
       q: 'Are all companion profiles on Escorts Hub Noida 100% photo verified?',
@@ -204,7 +204,7 @@ export const Home: React.FC = () => {
     },
     {
       q: 'Which hotels in Noida and NCR allow private guest visits and outcall companions?',
-      a: 'Reputed luxury and 4-star/5-star business hotels across Noida—including Radisson Blu Sector 18, Crowne Plaza Greater Noida, Jaypee Greens Golf & Spa Resort, Fortune Sector 27, Mosaic Hotel Sector 18, and Savoy Suites—routinely accommodate registered adult guests provided visitors present a valid government-issued photo ID (Aadhaar Card, Passport, or Driving Licence) at the hotel reception in accordance with local hospitality regulations.'
+      a: 'Reputed luxury and 4-star/5-star business hotels across Noida—including Radisson Blu Sector 18, Crowne Plaza Greater Noida, Jaypee Greens Golf Resort, Fortune Sector 27, Mosaic Hotel Sector 18, and Savoy Suites—routinely accommodate registered adult guests provided visitors present a valid government-issued photo ID (Aadhaar Card, Passport, or Driving Licence) at the hotel reception in accordance with local hospitality regulations.'
     },
     {
       q: 'What sectors and areas across Noida and NCR are covered for 24/7 outcalls?',
@@ -645,7 +645,7 @@ export const Home: React.FC = () => {
                   <strong>Crowne Plaza Greater Noida:</strong> A sprawling 5-star luxury retreat near Surajpur and Knowledge Park, ideal for attendees of international expos and exhibitions at the India Expo Mart.
                 </li>
                 <li>
-                  <strong>Jaypee Greens Golf & Spa Resort (Greater Noida):</strong> An opulent golf-facing sanctuary surrounded by lush greens, offering unmatched privacy and peaceful rendezvous suites.
+                  <strong>Jaypee Greens Golf Resort (Greater Noida):</strong> An opulent golf-facing sanctuary surrounded by lush greens, offering unmatched privacy and peaceful rendezvous suites.
                 </li>
                 <li>
                   <strong>Mosaic Hotel (Sector 18):</strong> A boutique luxury hotel in close proximity to the Sector 18 Metro Station Gate 2 and Atta Market, favored for rapid outcall dispatch and central convenience.

@@ -161,7 +161,7 @@ const NOIDA_LOCALITIES = [
     metro: 'Okhla Bird Sanctuary / Kalindi Kunj Metro Gate 1 (Magenta Line)',
     landmarks: ['Jaypee Wish Town', 'Jaypee Multi-Specialty Hospital', 'Sultanpur Expressway Belt'],
     hotels: [
-      { name: 'Jaypee Greens Golf & Spa Resort', stars: '5-Star Golf Retreat' },
+      { name: 'Jaypee Greens Golf Resort', stars: '5-Star Golf Retreat' },
       { name: 'Treebo Trend Sector 128', stars: '3-Star Deluxe' },
     ],
     driveTime: '18–25 mins',
