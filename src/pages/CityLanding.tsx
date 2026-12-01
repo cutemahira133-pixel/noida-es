@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   MapPin, 
   Clock, 
@@ -25,7 +25,6 @@ import { INITIAL_CLASSIFIED_ADS } from '@/config/portalData';
 import AdCard from '@/components/common/AdCard';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
-import NotFoundPage from '@/pages/NotFoundPage';
 
 export const CityLanding: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -33,7 +32,7 @@ export const CityLanding: React.FC = () => {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   if (!area) {
-    return <NotFoundPage />;
+    return <Navigate to="/" replace />;
   }
 
   // Filter verified classified ads for this locality

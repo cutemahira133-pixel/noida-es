@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Phone, MessageCircle, Calendar } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import NotFoundPage from '@/pages/NotFoundPage';
 import { getLiveBlogBySlug, getLiveBlogs } from '@/services/autoPublishEngine';
 
 const PostDetail: React.FC = () => {
@@ -20,7 +19,7 @@ const PostDetail: React.FC = () => {
   }, [id]);
 
   if (!post) {
-    return <NotFoundPage />;
+    return <Navigate to="/" replace />;
   }
 
   const canonicalPostUrl = `${BRAND.domain}/blog/${post.slug}/`;

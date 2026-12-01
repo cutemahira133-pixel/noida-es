@@ -33,7 +33,6 @@ const InsightsPage = lazy(() => import('@/pages/InsightsPage'));
 const PostDetail = lazy(() => import('@/pages/PostDetail'));
 const AdminNotificationPanel = lazy(() => import('@/pages/AdminNotificationPanel'));
 const CityLanding = lazy(() => import('@/pages/CityLanding'));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const MasterSeoPillarPage = lazy(() => import('@/pages/MasterSeoPillarPage'));
 import { PAGES_CONTENT } from '@/pages/serviceContent';
 
@@ -182,8 +181,8 @@ const AppContent: React.FC = () => {
                 <Route path="/callgirl-noida" element={<Navigate to="/call-girls/" replace />} />
                 <Route path="/escorts-noida" element={<Navigate to="/" replace />} />
 
-                {/* 404 Catch-all */}
-                <Route path="*" element={<NotFoundPage />} />
+                {/* Unknown URL fallback -> Open Home Page */}
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
           </main>

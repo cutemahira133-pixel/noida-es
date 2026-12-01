@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   Phone, 
   MessageCircle, 
@@ -17,7 +17,6 @@ import { INITIAL_CLASSIFIED_ADS, ClassifiedAd, SAFETY_TIPS } from '@/config/port
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
-import NotFoundPage from '@/pages/NotFoundPage';
 import { trackCallClick, trackWhatsAppClick } from '@/services/analytics';
 
 export const AdDetailPage: React.FC = () => {
@@ -45,7 +44,7 @@ export const AdDetailPage: React.FC = () => {
   }, [ad.slug]);
 
   if (!matchedAd) {
-    return <NotFoundPage />;
+    return <Navigate to="/" replace />;
   }
 
   const profileTitle = (ad as { metaTitle?: string }).metaTitle || ad.title;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate } from 'react-router-dom';
 
 // Data Import
 import { PAGES_CONTENT } from '@/pages/serviceContent'; 
@@ -10,7 +10,6 @@ import ServiceGuidePage from '@/pages/ServiceGuidePage';
 import ServiceLegalPage from '@/pages/ServiceLegalPage';
 import CityLanding from '@/pages/CityLanding';
 import SEO from '@/components/common/SEO';
-import NotFoundPage from '@/pages/NotFoundPage';
 
 const DynamicPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -29,9 +28,9 @@ const DynamicPage: React.FC = () => {
   // 2. Check if it's a service/legal page
   const data = slug ? PAGES_CONTENT[slug] : undefined;
   
-  // If slug missing or page not found, show 404
+  // If slug missing or page not found, redirect cleanly to Home
   if (!slug || !data) {
-    return <NotFoundPage />;
+    return <Navigate to="/" replace />;
   }
 
   // Function to handle back navigation

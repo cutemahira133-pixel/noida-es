@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   MapPin, 
   ChevronRight, 
@@ -37,7 +37,6 @@ import NoidaSearchBar from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
 import PostAdModal from '@/components/common/PostAdModal';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
-import NotFoundPage from '@/pages/NotFoundPage';
 import { BRAND, CONTACT } from '@/config/site';
 
 const getCategoryIcon = (iconName: string) => {
@@ -132,7 +131,7 @@ export const CategoryListingPage: React.FC = () => {
   const seoData = generateLocalizedSeo(currentCategory, currentLocality);
 
   if (!isValidRoute) {
-    return <NotFoundPage />;
+    return <Navigate to="/" replace />;
   }
 
   const toggleFaq = (idx: number) => {
