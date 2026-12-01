@@ -9,7 +9,7 @@ export interface ContentFreshnessReport {
   status: string;
 }
 
-const LAST_FRESHNESS_KEY = 'noidahub_last_freshness_update';
+const LAST_FRESHNESS_KEY = 'purebliss_last_freshness_update';
 
 /**
  * 11. Content Freshness & 30-Day Auto-Update Engine

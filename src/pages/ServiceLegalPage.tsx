@@ -2,9 +2,7 @@ import React, { useEffect } from 'react';
 import { PageData, PageId } from '@/types';
 import { ArrowLeft, Shield, FileText } from 'lucide-react';
 import SEO from '@/components/common/SEO';
-import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import { BRAND } from '@/config/site';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 interface LegalPageProps {
   data: PageData;
@@ -16,48 +14,29 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
     window.scrollTo(0, 0);
   }, [data]);
 
-  const slugPath = data.title.toLowerCase().includes('privacy')
-    ? '/privacy/'
+  const legalTitleMap: Record<string, string> = {
+    privacy: 'Client Confidentiality & Privacy Policy — Escorts Hub',
+    terms: 'Terms of Service (18+ Adults Only) — Escorts Hub',
+    refund: 'Doorstep Verification & Cancellation Policy — Noida',
+  };
+  const legalKey = data.title.toLowerCase().includes('privacy')
+    ? 'privacy'
     : data.title.toLowerCase().includes('refund')
-    ? '/refund/'
-    : '/terms/';
-
-  const legalFaqs = [
-    {
-      question: `How does ${BRAND.name} enforce its ${data.title} in Noida?`,
-      answer: `${data.subtitle} Strict consenting-adult compliance, photo authenticity, and zero-advance settlement govern all outcall requests across Noida.`,
-    },
-    {
-      question: 'Are personal chat transcripts stored under these policies?',
-      answer: 'No. Client booking metadata is purged immediately after completion to ensure zero digital trace and complete discretion.',
-    },
-  ];
+    ? 'refund'
+    : 'terms';
 
   return (
     <div className="w-full font-body text-[#0f172a] bg-[#f8fafc] min-h-screen pb-24">
       <SEO
-        title={`${data.title} | ${BRAND.name}`}
+        title={legalTitleMap[legalKey] || `${data.title} — Escorts Hub`}
         description={`${data.subtitle} Official policies and terms of service for ${BRAND.name}.`}
         noIndex={true}
-        schema={buildFullPageSchema({
-          pagePath: slugPath,
-          pageName: `${data.title} | ${BRAND.name}`,
-          pageDescription: `${data.subtitle} Official policies and terms of service for ${BRAND.name}.`,
-          pageType: 'WebPage',
-          serviceName: `${BRAND.name} Verified Companion Policy`,
-          serviceDescription: data.subtitle,
-          breadcrumbs: [
-            { name: 'Home', path: '/' },
-            { name: data.title, path: slugPath },
-          ],
-          faqs: legalFaqs,
-        })}
       />
       {/* Hero Section */}
-      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
+      <div className="pt-10 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
         <div className="container mx-auto max-w-4xl relative z-10">
           {onBack && (
-            <div className="flex justify-center mb-3">
+            <div className="flex justify-center mb-6">
               <button
                 type="button"
                 onClick={() => onBack('home')}
@@ -67,10 +46,10 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
               </button>
             </div>
           )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2 shadow-sm">
-            <FileText size={13} className="text-rose-600" /> Legal Information
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
+            <FileText size={14} className="text-rose-600" /> Legal Information
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
             {data.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -79,13 +58,7 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
         </div>
       </div>
 
-      <FeaturedHomeCompanions
-        placement="top"
-        title="Verified Noida Girls (100% Real Photos)"
-        subtitle="Explore verified profiles active across Sector 18, Sector 62, and Expressway."
-      />
-
-      <div className="container mx-auto px-3 sm:px-6 py-6 sm:py-10 max-w-4xl">
+      <div className="container mx-auto px-4 sm:px-6 py-12 max-w-4xl">
         <div className="space-y-8">
           {data.sections.map((section, index) => {
             const SectionIcon = (section as any).icon;
@@ -113,19 +86,6 @@ const ServiceLegalPage: React.FC<LegalPageProps> = ({ data, onBack }) => {
               </div>
             );
           })}
-        </div>
-
-        {/* Policy FAQs (Visibly Rendered) */}
-        <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
-          <h2 className="text-lg font-black text-slate-900 mb-4">{data.title} — Key Clarifications</h2>
-          <div className="space-y-3">
-            {legalFaqs.map((faq, i) => (
-              <div key={i} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1">{faq.question}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>

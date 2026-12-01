@@ -5,7 +5,7 @@
 import { PORTAL_CATEGORIES, NOIDA_LOCALITIES, PortalCategory, NoidaLocality } from './portalData';
 import { BRAND, CONTACT } from './site';
 import { NOIDA_AREAS_DATA, generateSimilarKeywordGroups, getAllAreaKeywords, SimilarKeywordGroup } from '@/data/noidaAreasData';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
+import uniqueSeoCatalog from '@/data/uniqueSeoCatalog.json';
 
 export interface LocalizedSeoData {
   h1: string;
@@ -45,18 +45,8 @@ const LOCALITY_GEO: Record<string, { lat: string; lng: string }> = {
   'botanical-garden': { lat: '28.5645', lng: '77.3340' },
 };
 
-function capMeta(text: string, maxLen: number): string {
-  const clean = text.replace(/\s+/g, ' ').replace(/\.{2,}$/, '.').trim();
-  if (clean.length <= maxLen) return clean;
-  const cut = clean.slice(0, maxLen - 1);
-  const lastSpace = cut.lastIndexOf(' ');
-  const trimmed = (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.&\s]+$/, '').trim();
-  return `${trimmed}.`;
-}
-
 export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaLocality): LocalizedSeoData {
   const locName = locality ? locality.name : 'Noida';
-  const shortLocName = locName.replace(' (Gr Noida West)', '').replace(' (Sector 37)', '');
   const landmark = locality ? locality.landmark : 'Sector 18, Sector 62 & Expressway';
   const geo = locality ? (LOCALITY_GEO[locality.slug] || { lat: '28.5708', lng: '77.3261' }) : { lat: '28.5708', lng: '77.3261' };
   const areaData = locality ? NOIDA_AREAS_DATA[locality.slug] : undefined;
@@ -68,59 +58,58 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
   let landmarkHighlights = '';
 
   if (category.slug === 'call-girls') {
-    if (locality) {
-      const candidateTitle = `Call Girls in ${shortLocName} | 100% Real Photo COD`;
-      const leadLandmark = areaData?.landmarks[0] || landmark;
-      h1 = `Call Girls in ${locName}`;
-      metaTitle = candidateTitle.length <= 63
-        ? candidateTitle
-        : `Call Girls in ${shortLocName} | Real Photo COD`;
-      const candidateDesc = `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. Zero-advance COD. Call 8218125815.`;
-      metaDescription = candidateDesc.length <= 158
-        ? candidateDesc
-        : `Book verified call girls in ${shortLocName} with 100% real photos. 20-min hotel outcall near ${leadLandmark}. 100% Cash on Delivery, zero advance.`;
-      introText = areaData
-        ? areaData.overview[0]
-        : `Welcome to the official directory for verified independent call girls in ${locName}. Browse genuine profile photos with 20-minute doorstep outcall delivery and 100% Cash on Delivery settlement.`;
-      landmarkHighlights = areaData
-        ? `Stationed near ${areaData.metro} and ${areaData.landmarks.join(', ')}. Doorstep outcalls arrive in ${areaData.eta} to ${areaData.hotels.map(h => h.name).join(', ')}.`
-        : `Verified independent call girls in ${locName} provide swift 15 to 25-minute outcall service across major landmarks including ${landmark}, as well as private sanitized suites.`;
+    if (areaData) {
+      h1 = `Call Girls in ${areaData.name}`;
+      metaTitle = (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`call-girls/${locality!.slug}`] || areaData.metaTitle;
+      metaDescription = `Book verified call girls in ${locName} near ${areaData.landmarks[0]}. Real photos, ${areaData.eta} outcall & Cash on Delivery. Call 8218125815.`;
+      introText = areaData.overview[0];
+      landmarkHighlights = `Stationed near ${areaData.metro} and ${areaData.landmarks.join(', ')}. Doorstep outcalls arrive in ${areaData.eta} to ${areaData.hotels.map(h => h.name).join(', ')}.`;
     } else {
-      h1 = `Call Girls Directory in Noida — All 18 Sectors`;
-      metaTitle = `Call Girls Directory Noida | 18 Sectors Real Photo COD`;
-      metaDescription = `Browse the verified Call Girls Directory across 18 Noida & NCR sectors. 100% real photos, 20-min 5-star hotel outcall & zero advance COD.`;
-      introText = `Explore our sector-wise Call Girls Directory covering 18 prime corridors across Central Noida, Expressway, Greater Noida, and Indirapuram. Every verified listing operates on strict photo authenticity and Cash on Delivery terms.`;
-      landmarkHighlights = `Verified call girl models across all 18 Noida & NCR sectors provide swift 15 to 25-minute outcall service near Sector 18, Sector 62, Botanical Garden, and Noida Expressway.`;
+      h1 = locality
+        ? `Call Girls in ${locName} — Verified Hotel Outcall`
+        : `Call Girls Directory in Noida — All 18 Sectors`;
+
+      metaTitle = locality
+        ? (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`call-girls/${locality.slug}`] || `Call Girls in ${locName}`
+        : (uniqueSeoCatalog.categoryTitles as Record<string, string>)['call-girls'];
+
+      metaDescription = locality
+        ? `Looking for verified call girls in ${locName}? Genuine independent models near ${landmark}. Real photo verification, 24/7 hotel outcall & COD.`
+        : `Discover verified call girls across 18 Noida & NCR sectors. Real photo verified independent companions, VIP models & 24/7 hotel outcall.`;
+
+      introText = `Welcome to the official directory for verified independent call girls in ${locName}. Whether you are a business traveler staying at luxury hotels, an IT corporate professional, or a resident looking for sophisticated companionship, our verified models offer discreet 24/7 outcall hospitality with direct WhatsApp confirmation.`;
+
+      landmarkHighlights = `Verified independent models in ${locName} provide swift 15 to 30-minute outcall service across major landmarks including ${landmark}, as well as private sanitized in-call suites.`;
     }
   } else if (category.slug === 'vip-escorts') {
     h1 = locality
-      ? `VIP Escorts in ${locName} - Elite Models & 5-Star Hotel Outcall`
-      : `VIP Escorts in Noida - Elite Models & 5-Star Hotel Companions`;
+      ? `VIP Escorts in ${locName} — Elite Models & 5-Star Hotel Outcall`
+      : `VIP Escorts in Noida — Elite Models & 5-Star Hotel Companions`;
 
     metaTitle = locality
-      ? `VIP Escorts in ${shortLocName} | Real Photo Elite COD`
-      : `VIP Escorts in Noida | Elite Models & 5-Star Outcall COD`;
+      ? (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`vip-escorts/${locality.slug}`] || `VIP Escorts in ${locName}`
+      : (uniqueSeoCatalog.categoryTitles as Record<string, string>)['vip-escorts'];
 
     metaDescription = locality
-      ? `Book elite VIP escorts in ${shortLocName} near ${landmark}. Verified models, 20-min 5-star hotel arrival, zero advance COD. Call +91 8218125815.`
-      : `Verified VIP escorts and luxury models in Noida. Doorstep 24/7 hotel outcall, 100% real photo verification, Cash on Delivery. Call +91 8218125815.`;
+      ? `Book elite VIP escorts in ${locName} near ${landmark}. Verified runway & cabin crew models, 20-min hotel outcall & COD. Call 8218125815.`
+      : `Verified VIP escorts, air hostesses & luxury models in Noida. Doorstep 24/7 5-star hotel outcall, real photos & Cash on Delivery.`;
 
-    introText = `Experience high-profile VIP escorts, air hostesses, and elite companions in ${locName}. Verified real photo galleries with direct 20-minute 5-star hotel outcall and zero advance deposit.`;
+    introText = `Experience high-profile VIP escorts, cabin crew companions, and runway models in ${locName}. Verified real photo galleries with direct 20-minute 5-star hotel outcall and zero advance deposit.`;
 
     landmarkHighlights = areaData
       ? `VIP companions in ${locName} arrive in ${areaData.eta} to hotels including ${areaData.hotels.map(h => h.name).join(', ')} near ${areaData.metro}.`
       : `Elite VIP models in ${locName} are available 24/7 near ${landmark} with complete discretion and verified identity.`;
   } else if (category.slug === 'adult-meetings') {
     h1 = locality
-      ? `Adult Meetings in ${locName} - Casual Dating & Verified Singles`
-      : `Adult Meetings in Noida - Casual Dating & Verified Independent Companions`;
+      ? `Adult Meetings in ${locName} — Casual Dating & Verified Singles`
+      : `Adult Meetings in Noida — Casual Dating & Verified Independent Companions`;
 
     metaTitle = locality
-      ? `Adult Meetings in ${shortLocName} | Real Photo COD`
-      : `Adult Meetings in Noida | Verified Dating & Singles COD`;
+      ? (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`adult-meetings/${locality.slug}`] || `Adult Meetings in ${locName}`
+      : (uniqueSeoCatalog.categoryTitles as Record<string, string>)['adult-meetings'];
 
     metaDescription = locality
-      ? `Connect with verified singles for adult meetings in ${shortLocName} near ${landmark}. 100% genuine photos, discreet hotel outcall. Call 8218125815.`
+      ? `Connect with verified singles for adult meetings in ${locName} near ${landmark}. Genuine photos and discreet private outcall. Call 8218125815.`
       : `Verified adult meetings, casual dating, and independent companions in Noida. Connect directly in Sector 18, Sector 62 & Expressway.`;
 
     introText = `Discover verified adult meetings, casual dating, and private companionship in ${locName}. Meet charming local singles and independent companions for relaxed dinners, corporate travel accompaniment, and private suite rendezvous.`;
@@ -130,60 +119,41 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
       : `Our verified companions in ${locName} are available near ${landmark}, offering complete discretion, professional etiquette, and prompt 20-30 minute hotel outcall visits.`;
   } else if (category.slug === 'russian-escorts') {
     h1 = locality
-      ? `Russian Escorts in ${locName} - Elite VIP Foreign Models & Companions`
-      : `Russian Escorts in Noida - Elite VIP Foreign Models & Companions`;
+      ? `Russian Escorts in ${locName} — Elite Foreign Models & Companions`
+      : `Russian Escorts in Noida — Elite Foreign Models & Companions`;
 
     metaTitle = locality
-      ? `Russian Escorts in ${shortLocName} | Foreign Models COD`
-      : `Russian Escorts in Noida | VIP Foreign Models COD`;
+      ? (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`russian-escorts/${locality.slug}`] || `Russian Escorts in ${locName}`
+      : (uniqueSeoCatalog.categoryTitles as Record<string, string>)['russian-escorts'];
 
     metaDescription = locality
-      ? `Book verified Russian & foreign escorts in ${shortLocName} near ${landmark}. 100% real photos, stunning international models, 20-min hotel outcall.`
+      ? `Book verified Russian & foreign escorts in ${locName} near ${landmark}. 100% real photos, international models & 20-min hotel outcall.`
       : `Verified Russian escort services in Noida & NCR. Stunning international models and VIP foreign companions in Sector 18, Sector 62 & Expressway.`;
 
-    introText = `Discover elite, breathtaking Russian escorts and international models in ${locName}. Offering world-class companionship, refined etiquette, and unforgettable luxury for high-profile gentlemen and 5-star hotel visits.`;
+    introText = `Discover elite Russian escorts and international models in ${locName}. Offering world-class companionship, refined etiquette, and luxury hospitality for 5-star hotel visits.`;
 
     landmarkHighlights = areaData
       ? `VIP Russian models in ${locName} arrive in ${areaData.eta} to 5-star hotels like ${areaData.hotels.map(h => h.name).join(', ')} with complete confidentiality.`
       : `Russian VIP models in ${locName} are available for 24/7 private hotel outcalls near ${landmark}, offering complete confidentiality and 20-minute arrival.`;
-  } else if (category.slug === 'transsexual') {
+  } else {
     h1 = locality
-      ? `Transsexual & TS Escorts in ${locName} - Shemale & Ladyboy Dating`
-      : `Transsexual in Noida - Verified TS Escorts & Shemale Dating`;
+      ? `Transsexual & TS Escorts in ${locName} — Verified Discreet Visits`
+      : `Transsexual in Noida — Verified TS Escorts & Companions`;
 
     metaTitle = locality
-      ? `TS Escorts in ${shortLocName} | 100% Real Photo COD`
-      : `Transsexual Escorts in Noida | Verified TS Models COD`;
+      ? (uniqueSeoCatalog.catLocTitles as Record<string, string>)[`transsexual/${locality.slug}`] || `TS Escorts in ${locName}`
+      : (uniqueSeoCatalog.categoryTitles as Record<string, string>)['transsexual'];
 
     metaDescription = locality
-      ? `Discover verified transsexual & TS companions in ${shortLocName}. Real photos, private suites near ${landmark}, direct WhatsApp. Call 8218125815.`
-      : `Meet verified transsexual escorts and TS companions in Noida. Beautiful shemales and ladyboys available for 24/7 outcall across Noida & NCR.`;
+      ? `Discover verified transsexual & TS companions in ${locName}. Real photos, private suites near ${landmark} & direct WhatsApp. Call 8218125815.`
+      : `Meet verified transsexual escorts and TS companions in Noida. Verified profiles available for private meetings across prime Noida & NCR localities.`;
 
-    introText = `Explore verified transsexual, ladyboy, and TS escort listings in ${locName}. Meet charming, open-minded, and passionate trans models who provide warm hospitality, private in-call suites, and hotel outcalls with zero judgment.`;
+    introText = `Explore verified transsexual and TS escort listings in ${locName}. Meet confident, respectful trans models who provide warm hospitality, private stays, and hotel outcalls with zero judgment.`;
 
     landmarkHighlights = areaData
       ? `TS companions in ${locName} are stationed near ${areaData.metro} and provide discreet outcalls to hotels near ${areaData.landmarks[0]}.`
-      : `TS companions in ${locName} welcome clients with clean private accommodations located near ${landmark}, ensuring full discretion.`;
-  } else {
-    h1 = locality
-      ? `Adult Meetings & Casual Dating in ${locName} - Local Singles (NSA)`
-      : `Adult Meetings in Noida - Casual Dating, Local Singles & Meetups`;
-
-    metaTitle = locality
-      ? `Adult Dating in ${shortLocName} | Real Photo Verified`
-      : `Adult Meetings in Noida | Casual Dating & Singles COD`;
-
-    metaDescription = locality
-      ? `Meet verified singles for casual dating in ${shortLocName} near ${landmark}. Safe outcalls and late-night romance in Noida & NCR.`
-      : `Connect with local Noida singles and casual dating companions for discreet hotel outcalls across Sector 18, 62 & Expressway.`;
-
-    introText = `Join the most active adult community in ${locName}. Meet genuine local singles, college students, working professionals, and mature companions for casual dating, coffee dates, and no-strings-attached (NSA) romance.`;
-
-    landmarkHighlights = `Find singles residing in ${locName} near ${landmark} ready for quick chats, evening drinks, and memorable private dates.`;
+      : `TS companions in ${locName} welcome clients with discreet outcall visits near ${landmark}, ensuring full privacy.`;
   }
-
-  metaTitle = capMeta(metaTitle, 64);
-  metaDescription = capMeta(metaDescription, 158);
 
   // Localized Services Breakdown
   const servicesBreakdown = [
@@ -260,26 +230,87 @@ export function generateLocalizedSeo(category: PortalCategory, locality?: NoidaL
           distance: l.zone === (locality?.zone || 'Central Noida') ? '5-10 min drive' : '15-25 min drive',
         }));
 
-  // JSON-LD Unified Multi-Schema (LocalBusiness + Service + BreadcrumbList + FAQPage + Review + AggregateRating)
-  const pagePath = `/${category.slug}${locality ? `/${locality.slug}` : ''}/`;
-  const breadcrumbs = [
-    { name: 'Home', path: '/' },
-    { name: category.name, path: `/${category.slug}/` },
-    ...(locality ? [{ name: locality.name, path: pagePath }] : []),
-  ];
-  const schema = buildFullPageSchema({
-    pagePath,
-    pageName: `${category.name} in ${locName} | ${BRAND.name}`,
-    pageDescription: metaDescription,
-    pageType: 'CollectionPage',
-    serviceName: `${category.name} in ${locName}`,
-    serviceDescription: metaDescription,
-    areaServed: `${locName}, Noida NCR`,
-    breadcrumbs,
-    faqs,
-    ratingValue: '4.9',
-    reviewCount: '164',
-  });
+  // JSON-LD Multi-Schema (FAQPage + LocalBusiness + BreadcrumbList)
+  const schemaCanonical = `${BRAND.domain}/${category.slug}${locality ? `/${locality.slug}` : ''}/`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${schemaCanonical}#business`,
+        name: `${BRAND.name} - ${category.name} in ${locName}`,
+        description: metaDescription,
+        url: schemaCanonical,
+        telephone: `+${CONTACT.whatsapp1}`,
+        image: BRAND.ogImage,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: landmark,
+          addressLocality: locName,
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '201301',
+          addressCountry: 'IN',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: geo.lat,
+          longitude: geo.lng,
+        },
+        currenciesAccepted: 'INR',
+        paymentAccepted: 'Cash, UPI',
+        areaServed: {
+          '@type': 'City',
+          name: `${locName}, Noida NCR`,
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${schemaCanonical}#faq`,
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${schemaCanonical}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${BRAND.domain}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: category.name,
+            item: `${BRAND.domain}/${category.slug}/`,
+          },
+          ...(locality
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: locality.name,
+                  item: `${BRAND.domain}/${category.slug}/${locality.slug}/`,
+                },
+              ]
+            : []),
+        ],
+      },
+    ],
+  };
 
   // Similar Keyword Groups & Targeted Keyword Cloud
   let similarKeywordGroups: SimilarKeywordGroup[] = [];

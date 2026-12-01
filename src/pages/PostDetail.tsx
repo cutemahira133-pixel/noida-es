@@ -1,19 +1,14 @@
 import React, { useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate, Navigate, useLocation } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Tag, Share2, Facebook, Twitter, Linkedin, Phone, MessageCircle, Calendar } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { isScannerJunkPath } from '@/utils/smartNotFound';
-import { getBlogVisual } from '@/config/routeVisuals';
 import { getLiveBlogBySlug, getLiveBlogs } from '@/services/autoPublishEngine';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const PostDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   
   const post = useMemo(() => {
     if (!id) return undefined;
@@ -25,16 +20,11 @@ const PostDetail: React.FC = () => {
   }, [id]);
 
   if (!post) {
-    if (isScannerJunkPath(pathname)) {
-      return <NotFoundPage />;
-    }
-    return <Navigate to="/" replace />;
+    return <NotFoundPage />;
   }
 
-  const currentUrl = `${BRAND.domain}/blog/${post.slug}/`;
-  const cleanMetaTitle = (post.metaTitle || post.title).length <= 45
-    ? `${post.metaTitle || post.title} | ${BRAND.name}`
-    : (post.metaTitle || post.title);
+  const canonicalPostUrl = `${BRAND.domain}/blog/${post.slug}/`;
+  const currentUrl = canonicalPostUrl;
 
   const getRelatedPosts = () => {
     const live = getLiveBlogs();
@@ -44,75 +34,51 @@ const PostDetail: React.FC = () => {
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-24">
       <SEO 
-        title={cleanMetaTitle}
+        title={post.metaTitle || post.title}
         description={post.metaDescription || post.excerpt}
-        url={currentUrl}
+        url={canonicalPostUrl}
         type="article"
-        schema={buildFullPageSchema({
-          pagePath: `/blog/${post.slug}/`,
-          pageName: post.title,
-          pageDescription: post.metaDescription || post.excerpt,
-          serviceName: post.category || 'Noida Escorts City Guides',
-          serviceDescription: post.excerpt,
-          breadcrumbs: [
-            { name: 'Home', path: '/' },
-            { name: 'Blog Guides', path: '/blog/' },
-            { name: post.title, path: `/blog/${post.slug}/` },
-          ],
-          faqs: [
-            {
-              question: 'How can I book verified escorts covered in this Noida guide?',
-              answer: 'Message our 24/7 dispatch desk on +91 8218125815 for real catalog photos and 20-minute doorstep arrival in Noida & Greater Noida.',
+        schema={{
+          '@type': 'Article',
+          '@id': `${canonicalPostUrl}#article`,
+          headline: post.title,
+          description: post.metaDescription || post.excerpt,
+          image: post.image || BRAND.ogImage,
+          datePublished: post.date,
+          author: {
+            '@type': 'Person',
+            name: 'Noida Hospitality & Nightlife Reviewer',
+            jobTitle: 'Senior Hospitality & Nightlife Reviewer',
+            url: `${BRAND.domain}/about/`,
+          },
+          dateModified: '2026-12-01T10:00:00+05:30',
+          publisher: {
+            '@type': 'Organization',
+            name: BRAND.name,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${BRAND.domain}/ecj-logo.svg`,
             },
-            {
-              question: 'Do you accept Cash on Delivery without advance token payment?',
-              answer: 'Yes, 100% Cash on Delivery applies to every verified hotel outcall across Sector 18, Sector 62, and Expressway suites.',
-            },
-          ],
-          extraNodes: [
-            {
-              '@type': 'Article',
-              '@id': `${BRAND.domain}/blog/${post.slug}/#article`,
-              headline: post.title,
-              description: post.metaDescription || post.excerpt,
-              image: post.image || BRAND.ogImage,
-              datePublished: post.scheduledPublishTime || post.date,
-              dateModified: post.scheduledPublishTime || '2026-11-26T10:00:00+05:30',
-              author: {
-                '@type': 'Person',
-                name: 'Noida Hospitality & Nightlife Reviewer',
-                jobTitle: 'Senior Hospitality & Nightlife Reviewer',
-                url: `${BRAND.domain}/about/`,
-              },
-              publisher: {
-                '@type': 'Organization',
-                name: BRAND.name,
-                logo: {
-                  '@type': 'ImageObject',
-                  url: `${BRAND.domain}/ecj-logo.svg`,
-                },
-              },
-              mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': `${BRAND.domain}/blog/${post.slug}/`,
-              },
-            },
-          ],
-        })}
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalPostUrl,
+          },
+        }}
       />
 
       {/* Hero Section */}
-      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
+      <div className="pt-10 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
         <div className="container mx-auto max-w-4xl">
           <button 
             onClick={() => navigate('/blog/')}
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-rose-600 uppercase tracking-wider transition-colors mb-3 cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-rose-600 uppercase tracking-wider transition-colors mb-6 cursor-pointer"
           >
-            <ArrowLeft size={15} /> Back to City Guides
+            <ArrowLeft size={16} /> Back to City Guides
           </button>
 
-          <div className="flex flex-wrap items-center gap-2 mb-2.5">
-            <span className="text-[10px] font-black tracking-widest text-rose-900 bg-rose-50 border border-rose-300 px-2.5 py-0.5 rounded-full uppercase">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-[10px] font-black tracking-widest text-rose-900 bg-rose-50 border border-rose-300 px-3 py-1 rounded-full uppercase">
               {post.category}
             </span>
             <span className="flex items-center text-xs text-slate-500 font-medium">
@@ -125,13 +91,13 @@ const PostDetail: React.FC = () => {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-3 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-6 tracking-tight">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap gap-1.5 mb-1">
+          <div className="flex flex-wrap gap-2 mb-2">
             {post.keywords?.map((keyword, index) => (
-              <span key={index} className="text-[11px] sm:text-xs text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full flex items-center gap-1 font-medium shadow-2xs">
+              <span key={index} className="text-xs text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full flex items-center gap-1 font-medium shadow-2xs">
                 <Tag size={10} className="text-rose-600" />
                 {keyword}
               </span>
@@ -140,13 +106,7 @@ const PostDetail: React.FC = () => {
         </div>
       </div>
 
-      <FeaturedHomeCompanions
-        placement="top"
-        title="Verified Noida Girls — Available for Hotel Outcall"
-        subtitle="Select a verified model below for 20-minute arrival while reading this guide."
-      />
-
-      <div className="container mx-auto px-3 sm:px-6 py-5 sm:py-8 max-w-4xl">
+      <div className="container mx-auto px-4 sm:px-6 py-10 max-w-4xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Social Share Sidebar (Desktop) */}
@@ -204,23 +164,10 @@ const PostDetail: React.FC = () => {
                   Specialist in Gautam Buddha Nagar luxury hotel standards, visitor policies across Sector 18 and Greater Noida Expressway, discreet hospitality protocols, and verified adult companionship safety.
                 </p>
                 <div className="pt-1 text-[11px] text-slate-500 flex items-center justify-center sm:justify-start gap-3">
-                  <span>Last verified &amp; updated: {post.date}</span>
+                  <span>Last verified &amp; updated: November 14, 2026</span>
                   <span>•</span>
-                  <Link to="/safety-guide/#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
+                  <Link to="/safety-guide#editorial-policy" className="text-amber-700 font-bold hover:underline">Editorial Policy</Link>
                 </div>
-              </div>
-            </div>
-
-            {/* Quick Article FAQs (Visibly Rendered in HTML) */}
-            <div className="mt-8 pt-6 border-t border-slate-100 space-y-3">
-              <h2 className="text-base font-black text-slate-900">Quick Booking &amp; Safety FAQs</h2>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1">How can I book verified escorts covered in this Noida guide?</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">Message our 24/7 dispatch desk on +91 8218125815 for real catalog photos and 20-minute doorstep arrival in Noida &amp; Greater Noida.</p>
-              </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1">Do you accept Cash on Delivery without advance token payment?</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">Yes, 100% Cash on Delivery applies to every verified hotel outcall across Sector 18, Sector 62, and Expressway suites.</p>
               </div>
             </div>
 
@@ -244,37 +191,24 @@ const PostDetail: React.FC = () => {
 
         {/* Related Posts */}
         {getRelatedPosts().length > 0 && (
-          <div className="mt-10 pt-6 border-t border-slate-200">
-            <h3 className="text-lg sm:text-xl font-black text-slate-900 mb-4">Read More Guides</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-12 pt-8 border-t border-slate-200">
+            <h3 className="text-xl font-black text-slate-900 mb-6">Read More Guides</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {getRelatedPosts().map(related => (
                 <Link 
                   key={related.id} 
                   to={`/blog/${related.slug}/`}
-                  className="group flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-rose-400 transition-all shadow-sm"
+                  className="group block bg-white border border-slate-200 rounded-2xl p-5 hover:border-rose-400 transition-all shadow-sm"
                 >
-                  <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
-                    <img
-                      src={getBlogVisual(related.slug, related.image)}
-                      alt={related.title}
-                      width={360}
-                      height={225}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <span className="text-[10px] font-black tracking-widest text-rose-900 bg-rose-50 border border-rose-300 px-2 py-0.5 rounded-full uppercase mb-2 inline-block">
-                      {related.category}
-                    </span>
-                    <h4 className="text-sm font-black text-slate-900 mb-1.5 group-hover:text-rose-600 transition-colors line-clamp-2">
-                      {related.title}
-                    </h4>
-                    <p className="text-slate-500 text-xs line-clamp-2">
-                      {related.excerpt}
-                    </p>
-                  </div>
+                  <span className="text-[10px] font-black tracking-widest text-rose-900 bg-rose-50 border border-rose-300 px-2 py-0.5 rounded-full uppercase mb-2 inline-block">
+                    {related.category}
+                  </span>
+                  <h4 className="text-sm sm:text-base font-black text-slate-900 mb-1.5 group-hover:text-rose-600 transition-colors line-clamp-2">
+                    {related.title}
+                  </h4>
+                  <p className="text-slate-500 text-xs line-clamp-2">
+                    {related.excerpt}
+                  </p>
                 </Link>
               ))}
             </div>

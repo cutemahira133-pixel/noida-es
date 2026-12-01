@@ -51,7 +51,7 @@ export const CONTACT = {
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   directReviewLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   embedMapSrc: 'https://www.google.com/maps?q=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301&output=embed',
-  geo: { lat: '28.5355', lng: '77.3910' },
+  geo: { lat: '28.5708', lng: '77.3211' },
 } as const;
 
 // ── 3. VIP Companion Services List ───────────────────────────
@@ -157,7 +157,7 @@ export const NAVIGATION = {
   ],
   services: SERVICES_LIST.map((svc) => ({
     name: svc.title,
-    path: `/services/${svc.slug}/`,
+    path: `/call-girls/`,
   })),
   footer: [
     {
@@ -183,25 +183,25 @@ export const NAVIGATION = {
     {
       title: 'NCR Areas',
       items: [
-        { name: 'Sector 18 Noida', path: '/call-girls/sector-18/' },
-        { name: 'Sector 62 Noida', path: '/call-girls/sector-62/' },
-        { name: 'Greater Noida Pari Chowk', path: '/call-girls/pari-chowk/' },
-        { name: 'Indirapuram Ghaziabad', path: '/call-girls/indirapuram/' },
-        { name: 'Noida Expressway (137)', path: '/call-girls/sector-137/' },
+        { name: 'Sector 18 Noida', path: '/area/sector-18/' },
+        { name: 'Sector 62 Noida', path: '/area/sector-62/' },
+        { name: 'Greater Noida Pari Chowk', path: '/area/pari-chowk/' },
+        { name: 'Indirapuram Ghaziabad', path: '/area/indirapuram/' },
+        { name: 'Noida Expressway (137)', path: '/area/sector-137/' },
       ],
     },
   ],
   locations: NOIDA_LOCATIONS.map((loc) => ({
     name: loc.area,
-    path: `/call-girls/${loc.slug}/`,
+    path: `/area/${loc.slug}/`,
   })),
 } as const;
 
 // ── 8. SEO Metadata Defaults ──────────────────────────────────
 export const SEO_DEFAULTS = {
-  title: "Call Girl Noida | Escorts Service Noida — Real Photo COD",
-  description: "Verified Call Girl Noida & Escorts Service Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!",
-  keywords: "Call Girl Noida, Escorts Service Noida, Call Girl in Noida, Noida Call Girl, Escorts in Noida, Sector 18 escorts, Sector 62 call girls, Greater Noida escorts, Pari Chowk call girls, Noida Extension escorts, Indirapuram escorts, VIP companions Noida, 24 hour hotel outcall Noida",
+  title: "Call Girl Noida & Escorts Service Noida — Real Photo COD",
+  description: "Escorts Hub Noida — 100% Real photo verified companions & independent call girls in Noida Sector 18, Sector 62, Greater Noida, Expressway & Indirapuram. 24/7 hotel outcall visits.",
+  keywords: "Escorts in Noida, call girls Noida, Noida Sector 18 escorts, Sector 62 call girls, Greater Noida escorts, Pari Chowk call girls, Noida Extension escorts, Indirapuram escorts, Vaishali call girls, VIP companions Noida, 24 hour hotel outcall Noida",
 } as const;
 
 export default {

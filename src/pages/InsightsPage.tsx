@@ -3,21 +3,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Search, ArrowRight, BookOpen, Calendar, Sparkles } from 'lucide-react';
 import { BRAND } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
-import { getBlogVisual } from '@/config/routeVisuals';
 import { getLiveBlogs, getBacklinkStats } from '@/services/autoPublishEngine';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
-
-const BLOG_HUB_FAQS = [
-  {
-    question: 'How often are new Noida escorts safety & hotel guides published?',
-    answer: 'New hyperlocal guides covering Noida sectors, verified hotel check-in rules, and anti-scam advice go live automatically at 6:00 AM and 7:00 PM IST daily.'
-  },
-  {
-    question: 'Do these city guides include Cash on Delivery verification tips?',
-    answer: 'Yes. Every Noida city guide explains how to confirm 100% genuine photos on WhatsApp (+91 8218125815) and avoid fake UPI deposit demands.'
-  }
-];
 
 const InsightsPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -47,45 +33,33 @@ const InsightsPage: React.FC = () => {
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-24">
       <SEO
-        title={`Call Girl Noida & Escorts Service Noida City Guides | ${BRAND.name}`}
+        title="Noida Hospitality, Hotel & Nightlife Companion Guides"
         description={`Verified daily guides on call girl noida, escorts service noida, 5-star hotel outcalls, and safe booking protocols across Noida & NCR.`}
-        schema={buildFullPageSchema({
-          pagePath: '/blog/',
-          pageName: `Noida Escorts City Guides & Editorial Blog | ${BRAND.name}`,
-          pageDescription: 'Verified daily guides on call girl noida, escorts service noida, 5-star hotel outcalls, and safe booking protocols across Noida & NCR.',
-          pageType: 'CollectionPage',
-          serviceName: 'Noida VIP Hospitality & Companion City Guides',
-          serviceDescription: 'Editorial safety reviews, luxury hotel outcall etiquettes, and Noida sector guides updated twice daily.',
-          breadcrumbs: [
-            { name: 'Home', path: '/' },
-            { name: 'Blog & City Guides', path: '/blog/' },
-          ],
-          faqs: BLOG_HUB_FAQS,
-        })}
       />
 
       {/* Hero Section */}
-      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
+      <div className="pt-10 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200 text-center">
         <div className="max-w-4xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2 shadow-sm">
-            <BookOpen size={13} className="text-rose-600" /> VIP Journal &amp; City Guides
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
+            <BookOpen size={14} className="text-rose-600" /> VIP Journal &amp; City Guides
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
             Call Girl Noida &amp; <span className="text-amber-600">Escorts Service Noida</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Hotel outcall advice, Cash on Delivery verification tips &amp; sector guides ({livePosts.length} Articles).
+            Authentic city insights, hotel outcall recommendations, safety advice, and companion guides updated 2x daily (6:00 AM &amp; 7:00 PM).
           </p>
+
+          <div className="mt-4 inline-flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-full px-4 py-1.5 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-bold text-slate-700">{livePosts.length} Live Articles</span>
+            <span>•</span>
+            <span className="text-slate-600">Daily 15 Auto-Backlinks ({backlinkStats.liveCount} Active)</span>
+          </div>
         </div>
       </div>
 
-      <FeaturedHomeCompanions
-        placement="top"
-        title="Verified Noida Companions — Live Photos"
-        subtitle="Check verified models right here while reading our hotel & sector guides."
-      />
-
-      <div className="container mx-auto px-3 sm:px-6 py-5 sm:py-8 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 py-10 max-w-7xl">
         {/* Search & Filter Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-10">
           <div className="relative w-full md:w-96">
@@ -135,42 +109,33 @@ const InsightsPage: React.FC = () => {
                 to={`/blog/${post.slug}/`}
                 className="group flex flex-col bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:border-rose-400 transition-all duration-200 shadow-sm hover:shadow-md"
               >
-                <div className="aspect-[16/10] bg-slate-100 overflow-hidden relative">
-                  <img
-                    src={getBlogVisual(post.slug, post.image)}
-                    alt={post.title}
-                    width={480}
-                    height={300}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                  {index === 0 && (
-                    <span className="absolute top-2.5 right-2.5 text-[9px] font-black uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded-full shadow">
-                      Latest
-                    </span>
-                  )}
-                </div>
-                <div className="p-4 sm:p-5 flex flex-col flex-1 relative z-10">
-                  <div className="flex justify-between items-start mb-2.5">
-                    <span className="text-[10px] font-black tracking-widest text-rose-900 uppercase bg-rose-50 border border-rose-300 px-2.5 py-0.5 rounded-full">
-                      {post.category}
-                    </span>
-                    <span className="flex items-center text-[11px] text-slate-400 font-medium">
+                <div className="p-6 flex flex-col h-full relative z-10">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-black tracking-widest text-rose-900 uppercase bg-rose-50 border border-rose-300 px-2.5 py-0.5 rounded-full">
+                        {post.category}
+                      </span>
+                      {index === 0 && (
+                        <span className="text-[9px] font-black uppercase tracking-wider bg-rose-600 text-white px-2 py-0.5 rounded-full">
+                          Latest
+                        </span>
+                      )}
+                    </div>
+                    <span className="flex items-center text-xs text-slate-400 font-medium">
                       <Clock size={12} className="mr-1" />
                       {post.readTime}
                     </span>
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2 group-hover:text-rose-600 transition-colors line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 group-hover:text-rose-600 transition-colors line-clamp-2">
                     {post.title}
                   </h3>
 
-                  <p className="text-xs text-slate-600 line-clamp-3 mb-4 flex-grow leading-relaxed">
+                  <p className="text-xs text-slate-600 line-clamp-3 mb-6 flex-grow leading-relaxed">
                     {post.excerpt}
                   </p>
 
-                  <div className="flex items-center justify-between text-xs pt-3 border-t border-slate-100 mt-auto">
+                  <div className="flex items-center justify-between text-xs pt-4 border-t border-slate-100 mt-auto">
                     <span className="text-slate-500 font-medium flex items-center gap-1 text-[11px]">
                       <Calendar size={12} className="text-slate-400" />
                       {post.date}
@@ -188,19 +153,6 @@ const InsightsPage: React.FC = () => {
             <p className="text-slate-500 text-sm">No articles found matching your criteria.</p>
           </div>
         )}
-
-        {/* Editorial Journal FAQs (Visibly Rendered in HTML) */}
-        <section className="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <h2 className="text-lg font-black text-slate-900 mb-4">About Our Noida Editorial City Guides</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {BLOG_HUB_FAQS.map((faq, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   );

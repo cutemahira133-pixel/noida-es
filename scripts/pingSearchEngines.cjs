@@ -7,10 +7,6 @@ const HOST = 'wenoidaescorts.com';
 
 const priorityUrls = [
   'https://wenoidaescorts.com/',
-  'https://wenoidaescorts.com/escorts-in-noida/',
-  'https://wenoidaescorts.com/call/girl/in/noida/',
-  'https://wenoidaescorts.com/blog/escorts-in-noida-vip-hotel-outcall-booking-guide-rates-safety/',
-  'https://wenoidaescorts.com/blog/call-girl-in-noida-verified-hotel-doorstep-service-localities-cod-rates/',
   'https://wenoidaescorts.com/call-girls/',
   'https://wenoidaescorts.com/vip-escorts/',
   'https://wenoidaescorts.com/russian-escorts/',
@@ -44,13 +40,7 @@ const priorityUrls = [
   'https://wenoidaescorts.com/area/botanical-garden/',
   'https://wenoidaescorts.com/call-girls/sector-18/',
   'https://wenoidaescorts.com/call-girls/sector-62/',
-  'https://wenoidaescorts.com/call-girls/sector-50/',
-  'https://wenoidaescorts.com/call-girls/sector-137/',
-  'https://wenoidaescorts.com/call-girls/indirapuram/',
-  'https://wenoidaescorts.com/call-girls/vaishali/',
-  'https://wenoidaescorts.com/call-girls/vasundhara/',
-  'https://wenoidaescorts.com/call-girls/botanical-garden/',
-  'https://wenoidaescorts.com/russian-escorts/indirapuram/'
+  'https://wenoidaescorts.com/call-girls/sector-50/'
 ];
 
 const indexNowPayload = JSON.stringify({

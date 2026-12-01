@@ -56,7 +56,7 @@ export const requestAdminPushPermission = async (): Promise<boolean> => {
     setAdminPushEnabledOnDevice(true);
     
     // Fire test notification
-    new Notification('Escorts Hub Noida Admin Alerts Active!', {
+    new Notification(' Noida Skokka Admin Alerts Active!', {
       body: 'You will now receive live push notification alerts whenever a new visitor opens the website!',
       icon: '/ecj-mark.svg',
     });

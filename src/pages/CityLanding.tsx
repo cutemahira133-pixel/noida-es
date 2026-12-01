@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   MapPin, 
   Clock, 
@@ -23,71 +23,111 @@ import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_AREAS_DATA, getNoidaAreaDetail, getAllAreaKeywords } from '@/data/noidaAreasData';
 import { INITIAL_CLASSIFIED_ADS } from '@/config/portalData';
 import AdCard from '@/components/common/AdCard';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { isScannerJunkPath } from '@/utils/smartNotFound';
-import { getSectorVisual } from '@/config/routeVisuals';
 
 export const CityLanding: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { pathname } = useLocation();
   const area = slug ? getNoidaAreaDetail(slug) : undefined;
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   if (!area) {
-    if (isScannerJunkPath(pathname)) {
-      return <NotFoundPage />;
-    }
-    return <Navigate to="/" replace />;
+    return <NotFoundPage />;
   }
 
   // Filter verified classified ads for this locality
   const localAds = INITIAL_CLASSIFIED_ADS.filter(ad => ad.localitySlug === area.slug);
 
-  const shortAreaName = area.name
-    .replace(/\s*\(Gr Noida West\)/i, '')
-    .replace(/\s*\(Sector 37\)/i, '')
-    .trim();
-  const rawAreaTitle = `${shortAreaName} Escorts Guide | Hotels & COD Manual`;
-  const areaMetaTitle = rawAreaTitle.length > 63
-    ? `${shortAreaName} Escorts Guide | Hotels & COD`
-    : rawAreaTitle;
-  const areaH1 = `${area.name} Escorts Guide`;
-  const shortMetro = area.metro.split('(')[0].trim();
-  const areaDescCandidates = [
-    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, ${shortMetro}, local tariffs & 20-min COD outcall. Call 8218125815.`,
-    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, ${shortMetro}, local tariffs & 20-min zero-advance COD outcall.`,
-    `Complete ${shortAreaName} escorts guide covering ${area.hotels[0]?.name || area.landmarks[0]}, hotel check-in rules, rates & 20-min COD outcall. Call 8218125815.`,
-  ];
-  const areaMetaDescription =
-    areaDescCandidates.find((d) => d.length <= 158) ||
-    `${areaDescCandidates[areaDescCandidates.length - 1].slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;:.&\s]+$/, '')}.`;
+  const toggleFaq = (idx: number) => {
+    setOpenFaqIdx(openFaqIdx === idx ? null : idx);
+  };
 
-  const schema = buildFullPageSchema({
-    pagePath: `/area/${area.slug}/`,
-    pageName: areaMetaTitle,
-    pageDescription: areaMetaDescription,
-    pageType: 'CollectionPage',
-    serviceName: areaH1,
-    serviceDescription: areaMetaDescription,
-    areaServed: [area.name, 'Noida NCR'],
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Noida Areas', path: '/noida-areas/' },
-      { name: area.name, path: `/area/${area.slug}/` },
-    ],
-    faqs: area.faqs,
-    ratingValue: '4.9',
-    reviewCount: '128',
-  });
+  // Structured Data (FAQPage + LocalBusiness + BreadcrumbList)
+  const canonicalUrl = `${BRAND.domain}/area/${area.slug}/`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'EntertainmentBusiness',
+        '@id': `${canonicalUrl}#business`,
+        name: `${BRAND.name} - ${area.name}`,
+        description: area.metaDescription,
+        url: canonicalUrl,
+        telephone: `+91${CONTACT.phone}`,
+        image: BRAND.ogImage,
+        priceRange: '₹2,500 - ₹20,000',
+        paymentAccepted: 'Cash, UPI',
+        currenciesAccepted: 'INR',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: area.landmarks.join(', '),
+          addressLocality: area.name,
+          addressRegion: 'Uttar Pradesh',
+          postalCode: '201301',
+          addressCountry: 'IN'
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: area.geo.lat,
+          longitude: area.geo.lng
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59'
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.95',
+          reviewCount: '128'
+        }
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        mainEntity: area.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${BRAND.domain}/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Noida Areas',
+            item: `${BRAND.domain}/noida-areas/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: area.name,
+            item: canonicalUrl
+          }
+        ]
+      }
+    ]
+  };
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] font-sans pb-20">
       <SEO
-        title={areaMetaTitle}
-        description={areaMetaDescription}
+        title={area.metaTitle}
+        description={area.metaDescription}
         schema={schema}
         keywords={getAllAreaKeywords(area).join(', ')}
       />
@@ -106,49 +146,49 @@ export const CityLanding: React.FC = () => {
       </div>
 
       {/* Hero Header */}
-      <div className="relative pt-4 pb-6 sm:pt-8 sm:pb-10 px-3 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-[#f8fafc] border-b border-slate-200">
+      <div className="relative pt-10 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-[#f8fafc] border-b border-slate-200">
         <div className="max-w-6xl mx-auto relative z-10">
           
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-4">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-              <MapPin size={12} className="text-rose-600" /> {area.zone} • {area.name}
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold uppercase tracking-wider">
+              <MapPin size={13} className="text-rose-600" /> {area.zone} • {area.name}
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-xs font-bold">
-              <ShieldCheck size={12} className="text-emerald-600" /> Real Photos
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+              <ShieldCheck size={13} className="text-emerald-600" /> 100% Real Photo Verified
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] sm:text-xs font-bold">
-              <Clock size={12} className="text-amber-600" /> {area.eta}
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              <Clock size={13} className="text-amber-600" /> Fast {area.eta} Arrival
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-2 sm:mb-4 leading-tight tracking-tight">
-            {areaH1}
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-4 leading-tight tracking-tight">
+            {area.h1}
           </h1>
 
-          <p className="text-xs sm:text-base text-slate-600 max-w-3xl mb-3 sm:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-none">
+          <p className="text-sm sm:text-base text-slate-600 max-w-3xl mb-6 leading-relaxed">
             {area.overview[0]}
           </p>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap gap-3">
             <a
               href={`${CONTACT.whatsapp1Href}?text=${encodeURIComponent(`Hello ${BRAND.name}, I want to book a verified companion in ${area.name}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-2.5 sm:px-6 sm:py-3 min-h-[42px] bg-gradient-to-r from-rose-600 via-rose-700 to-indigo-700 text-white font-bold uppercase tracking-wider text-[11px] sm:text-xs rounded-xl shadow-md hover:brightness-110 transition-transform flex items-center justify-center gap-1.5 cursor-pointer"
+              className="px-6 py-3 bg-gradient-to-r from-rose-600 via-rose-700 to-indigo-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl shadow-md hover:brightness-110 transition-transform flex items-center gap-2 cursor-pointer"
             >
-              <MessageCircle size={15} /> <span>WhatsApp ({area.eta})</span>
+              <MessageCircle size={16} /> WhatsApp Inquiry ({area.eta})
             </a>
             <a
               href={CONTACT.phoneHref}
-              className="px-3 py-2.5 sm:px-6 sm:py-3 min-h-[42px] bg-white border border-slate-300 text-slate-900 font-bold uppercase tracking-wider text-[11px] sm:text-xs rounded-xl flex items-center justify-center gap-1.5 hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
+              className="px-6 py-3 bg-white border border-slate-300 text-slate-900 font-bold uppercase tracking-wider text-xs rounded-xl flex items-center gap-2 hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
             >
-              <Phone size={15} className="text-rose-600" />
-              <span>Call Hotline</span>
+              <Phone size={16} className="text-rose-600" />
+              Call Hotline: {CONTACT.phoneDisplay}
             </a>
           </div>
 
           {/* Quick Metrics Strip */}
-          <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mt-5 pt-4 border-t border-slate-200/80">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-200/80">
             <div className="p-3 bg-white border border-slate-200 rounded-xl">
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Outcall Speed</span>
               <span className="text-sm sm:text-base font-black text-slate-900">{area.eta}</span>
@@ -359,12 +399,26 @@ export const CityLanding: React.FC = () => {
             {area.faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-colors"
               >
-                <h3 className="p-5 pb-3 font-bold text-sm text-slate-900 bg-slate-50/60">
-                  {faq.question}
-                </h3>
-                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 block">
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-rose-600 transition-colors cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    size={18}
+                    className={`shrink-0 text-rose-600 transition-transform duration-200 ${
+                      openFaqIdx === idx ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <div
+                  className={`px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 ${
+                    openFaqIdx === idx ? 'block' : 'hidden'
+                  }`}
+                >
                   {faq.answer}
                 </div>
               </div>
@@ -373,36 +427,24 @@ export const CityLanding: React.FC = () => {
         </section>
 
         {/* 7. Nearby Noida Areas Cross-Linking Mesh */}
-        <section className="p-4 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-            <MapPin size={16} className="text-rose-600 shrink-0" />
-            Explore Neighboring Noida &amp; NCR Escorts Guides:
+        <section className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <h3 className="text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <MapPin size={16} className="text-rose-600" />
+            Explore Verified Escorts in Neighboring Noida &amp; NCR Sectors:
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
-            {area.adjacentSectors.map((adj, idx) => {
-              const adjVis = getSectorVisual(adj.slug);
-              return (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            {area.adjacentSectors.map((adj, idx) => (
               <Link
                 key={idx}
                 to={`/area/${adj.slug}/`}
-                className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between gap-2 font-semibold min-h-[52px]"
+                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between font-medium"
               >
-                <span className="flex items-center gap-2 min-w-0">
-                  <img
-                    src={adjVis.image}
-                    alt={`${adj.name} companions`}
-                    width={36}
-                    height={44}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-9 h-11 rounded-lg object-cover object-top shrink-0 border border-slate-200"
-                  />
-                  <span className="truncate">{adj.name}</span>
+                <span className="flex items-center gap-1.5 truncate">
+                  <MapPin size={11} className="text-rose-600 shrink-0" /> {adj.name}
                 </span>
                 <ArrowRight size={12} className="text-slate-400 group-hover:text-rose-600 shrink-0" />
               </Link>
-              );
-            })}
+            ))}
           </div>
         </section>
 

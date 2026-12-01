@@ -2,24 +2,25 @@ import http from 'http';
 
 const routesToTest = [
   '/',
-  '/call-girls/',
-  '/call-girls/sector-18/',
-  '/vip-escorts/',
-  '/russian-escorts/',
-  '/transsexual/',
-  '/adult-meetings/',
-  '/escorts-in-noida/',
-  '/call/girl/in/noida/',
-  '/noida-escorts/',
-  '/area/sector-18/',
-  '/safety-guide/',
-  '/noida-areas/',
-  '/about/',
-  '/contact/',
-  '/gallery/',
-  '/faq/',
-  '/blog/',
-  '/booking/'
+  '/call-girls',
+  '/call-girls/vaishali-nagar',
+  '/vip-escorts',
+  '/russian-escorts',
+  '/college-call-girls',
+  '/independent-escorts',
+  '/hotel-outcall',
+  '/safety-guide',
+  '/jaipur-areas',
+  '/about',
+  '/contact',
+  '/gallery',
+  '/faq',
+  '/blog',
+  '/privacy',
+  '/terms',
+  '/refund',
+  '/services/thai-massage',
+  '/location/sindhi-camp'
 ];
 
 async function fetchRoute(path) {

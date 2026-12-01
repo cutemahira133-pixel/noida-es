@@ -67,45 +67,31 @@ export const Header: React.FC<HeaderProps> = () => {
 
   return (
     <>
-      {/* ── Top Announcement Bar: Partner & Listing Desk (Non-snippet) ── */}
-      <div
-        data-nosnippet="true"
-        className="fixed top-0 left-0 right-0 z-[60] bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-amber-50 h-7 sm:h-8 flex items-center justify-between px-2 sm:px-4 md:px-6 border-b border-amber-500/35 shadow-xs tracking-tight"
-      >
-        <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="bg-amber-500 text-slate-950 text-[8px] sm:text-[9px] font-black uppercase px-1.5 py-0.5 rounded shadow-xs tracking-wider shrink-0 leading-tight">
-              <span className="sm:hidden">PARTNER</span>
-              <span className="hidden sm:inline">PARTNER DESK</span>
+      {/* ── Top Announcement Bar: Noida & NCR ────────────────── */}
+      <div className="fixed top-0 left-0 right-0 z-[60] bg-slate-900 text-slate-200 h-6 sm:h-7 flex items-center border-b border-amber-500/30 text-[10px] sm:text-xs font-semibold">
+        <div className="max-w-7xl mx-auto w-full flex items-center justify-between px-3 md:px-6">
+          <div className="flex items-center gap-2">
+            <span className="bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-wider px-2 py-0.2 rounded-full flex items-center gap-1 shadow-sm">
+              <MapPin size={10} /> Noida & NCR
             </span>
-            <span className="text-[11px] sm:text-[13px] font-bold text-slate-100 tracking-tight truncate flex items-center gap-1">
-              <span className="hidden xs:inline sm:inline text-amber-300">Ad &amp; Listing Desk:</span>
-              <a
-                href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
-                rel="nofollow"
-                className="text-white hover:text-amber-300 underline underline-offset-2 transition-colors font-extrabold"
-              >
-                r28818890@gmail.com
-              </a>
+            <span className="text-slate-300 truncate max-w-[200px] sm:max-w-none">
+              100% Real Photo Verified Escorts • 24/7 Hotel Outcall Visits
             </span>
           </div>
 
-          <div className="flex items-center shrink-0">
-            <a
-              href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
-              rel="nofollow"
-              className="bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold transition-all border border-amber-400/50 shrink-0 whitespace-nowrap shadow-xs"
-            >
-              <span className="sm:hidden">✉ Inquire</span>
-              <span className="hidden sm:inline">Partner Inquiry ✉</span>
-            </a>
+          <div className="flex items-center gap-3 text-slate-300">
+            <Link to="/safety-guide/" className="hover:text-amber-400 flex items-center gap-1 transition-colors">
+              <Shield size={11} className="text-emerald-400" /> Safety Guide
+            </Link>
+            <span className="text-slate-600 hidden sm:inline">•</span>
+            <span className="text-emerald-400 font-bold hidden sm:inline">24/7 Hotel Outcall</span>
           </div>
         </div>
       </div>
 
       {/* ── Main Compact Sticky Header ─────────────────────────────── */}
       <header
-        className={`fixed top-7 sm:top-8 left-0 right-0 z-50 transition-all duration-200 bg-white/95 backdrop-blur-md border-b ${
+        className={`fixed top-6 sm:top-7 left-0 right-0 z-50 transition-all duration-200 bg-white/95 backdrop-blur-md border-b ${
           isScrolled
             ? 'py-2 border-slate-200 shadow-md'
             : 'py-2.5 sm:py-3 border-slate-200/80 shadow-sm'
@@ -118,7 +104,7 @@ export const Header: React.FC<HeaderProps> = () => {
             to="/"
             onClick={handleLogoDoubleTap}
             className="flex items-center gap-2.5 z-50 group min-w-0 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg p-0.5"
-            title="Escorts Hub Noida - Home"
+            title="Double-tap for Secret Admin Mode"
             aria-label="Escorts Hub Noida - Home"
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.55)] transition-all shrink-0 flex items-center justify-center">
@@ -228,8 +214,8 @@ export const Header: React.FC<HeaderProps> = () => {
             <Link to="/russian-escorts/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
               Russian Escorts
             </Link>
-            <Link to="/escorts-in-noida/" className="text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
-              Escorts in Noida
+            <Link to="/adult-meetings/" className="hover:text-amber-600 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+              Adult Meetings
             </Link>
             <Link to="/booking/" className="text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg font-bold transition-colors">
               Book Now
@@ -289,7 +275,7 @@ export const Header: React.FC<HeaderProps> = () => {
               </div>
 
               {/* Booking Quick CTA */}
-              <div className="grid grid-cols-2 gap-2 mb-2">
+              <div className="grid grid-cols-2 gap-2 mb-4">
                 <Link
                   to="/booking/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -307,16 +293,6 @@ export const Header: React.FC<HeaderProps> = () => {
                   <MessageCircle size={14} /> WhatsApp
                 </a>
               </div>
-
-              {/* Master Noida Authority Hub Link */}
-              <Link
-                to="/escorts-in-noida/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-3 mb-4 rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 text-rose-800 hover:bg-rose-100 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 text-center transition-colors shadow-xs"
-              >
-                <MapPin size={13} className="text-rose-600" />
-                <span>Escorts in Noida — All 18 Sectors Hub →</span>
-              </Link>
 
               {/* Categories */}
               <div className="space-y-1 mb-5">

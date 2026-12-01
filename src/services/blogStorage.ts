@@ -6,8 +6,8 @@
 
 import { BlogPost } from '@/types';
 
-const STORAGE_KEY = 'noidahub_blog_posts';
-const LAST_BLOG_DATE_KEY = 'noidahub_last_blog_date';
+const STORAGE_KEY = 'purebliss_blog_posts';
+const LAST_BLOG_DATE_KEY = 'purebliss_last_blog_date';
 
 /** Save a new blog post to localStorage */
 export const saveBlogToStorage = (post: BlogPost): void => {

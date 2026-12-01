@@ -62,7 +62,7 @@ const LeadCaptureModal: React.FC = () => {
   };
 
   const handleWhatsApp = () => {
-    window.open(`https://wa.me/${CONTACT.whatsapp1}?text=Hi, I am interested in booking a verified VIP outcall in Noida.`, '_blank');
+    window.open(`https://wa.me/${CONTACT.whatsapp1}?text=Hi, I am interested in booking a spa session.`, '_blank');
   };
 
   return (
@@ -101,7 +101,7 @@ const LeadCaptureModal: React.FC = () => {
                 Special Welcome Offer
               </h2>
               <p className="text-xs md:text-sm text-[#a3a3a3] mt-1 relative z-10">
-                Direct <span className="text-[#e11d48] font-bold">Zero Advance COD</span> VIP Outcall Booking!
+                Get <span className="text-[#e11d48] font-bold">10% OFF</span> on your first Spa Therapy!
               </p>
             </div>
 

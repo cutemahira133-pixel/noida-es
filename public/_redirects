@@ -64,17 +64,21 @@
 /area                   /noida-areas/        301
 /area/                  /noida-areas/        301
 
-# 301 Permanent Redirects for Call Girl in Noida Hierarchy
-/call-girl-in-noida     /call/girl/in/noida/ 301
-/call-girl-in-noida/    /call/girl/in/noida/ 301
-/call                   /call/girl/in/noida/ 301
-/call/                  /call/girl/in/noida/ 301
-/call/girl              /call/girl/in/noida/ 301
-/call/girl/             /call/girl/in/noida/ 301
-/call/girl/in           /call/girl/in/noida/ 301
-/call/girl/in/          /call/girl/in/noida/ 301
-/noida                  /escorts-in-noida/   301
-/noida/                 /escorts-in-noida/   301
+# 301 Permanent Redirects for Rolled-Back Noida Hub Variants -> Homepage (Zero Cannibalization)
+/escorts-in-noida       /                    301
+/escorts-in-noida/      /                    301
+/call/girl/in/noida     /                    301
+/call/girl/in/noida/    /                    301
+/call-girl-in-noida     /                    301
+/call-girl-in-noida/    /                    301
+/call                   /                    301
+/call/                  /                    301
+/call/girl              /                    301
+/call/girl/             /                    301
+/call/girl/in           /                    301
+/call/girl/in/          /                    301
+/noida                  /                    301
+/noida/                 /                    301
 
 # 301 Permanent Redirects for Head-Keyword & Relative Variants -> Homepage (Zero Cannibalization)
 /escorts-service-in-noida /                  301
@@ -109,13 +113,3 @@
 /noida-escort/          /                    301
 /escorts                /                    301
 /escorts/               /                    301
-
-# True 404 status for automated scanner / admin probes
-/admin/*                /404.html            404
-/api/*                  /404.html            404
-/wp-admin/*             /404.html            404
-/wp-content/*           /404.html            404
-/wp-includes/*          /404.html            404
-
-# SPA fallback (unknown non-junk paths are cleanly redirected by React router)
-/*                      /index.html          200

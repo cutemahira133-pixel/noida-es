@@ -19,7 +19,7 @@ interface SEOProps {
 const defaultImage = BRAND.ogImage;
 
 function trimAtWord(text: string, maxLen: number): string {
-  const clean = text.trim();
+  const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
   const cut = clean.slice(0, maxLen);
   const lastSpace = cut.lastIndexOf(' ');
@@ -39,8 +39,9 @@ const SEO: React.FC<SEOProps> = ({
 }) => {
   const location = useLocation();
   const cleanPath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
-  const canonical = (url ? url.split('#')[0].split('?')[0] : `${BRAND.domain}${cleanPath}`);
-  const fullTitle = trimAtWord(title || 'Call Girl Noida | Escorts Service Noida — Real Photo COD', 65);
+  const rawCanonical = url ? url.split('#')[0].split('?')[0] : `${BRAND.domain}${cleanPath}`;
+  const canonical = rawCanonical.endsWith('/') ? rawCanonical : `${rawCanonical}/`;
+  const fullTitle = trimAtWord(title || 'Call Girl Noida & Escorts Service Noida — Real Photo COD', 65);
   const fullDesc = trimAtWord(
     description ||
       'Verified Call Girl Noida & Escorts Service Noida with real photos. 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery COD. Zero advance!',
@@ -95,7 +96,7 @@ const SEO: React.FC<SEOProps> = ({
     setMeta('twitter:description', fullDesc);
     setMeta('twitter:image', image);
 
-    // ── Schema Helpers (Always clean stale route schemas) ──────
+    // ── Breadcrumb Schema ─────────────────────────────────────
     const removeSchema = (id: string) => {
       const existing = document.getElementById(id);
       if (existing) existing.remove();
@@ -103,17 +104,18 @@ const SEO: React.FC<SEOProps> = ({
 
     removeSchema('seo-breadcrumb-schema');
     if (breadcrumbs && breadcrumbs.length > 0) {
-      // Filter out redundant 'Home' entry if already passed in breadcrumbs
       const filteredBreadcrumbs = breadcrumbs.filter(
-        b => b.name.toLowerCase() !== 'home' && b.url !== '/' && b.url !== `${BRAND.domain}/` && b.url !== BRAND.domain
+        (b) => b.name.toLowerCase() !== 'home' && b.url !== '/' && b.url !== `${BRAND.domain}/` && b.url !== BRAND.domain
       );
       const bcList = [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${BRAND.domain}/` },
         ...filteredBreadcrumbs.map((b, i) => {
           let itemUrl = b.url;
           if (!itemUrl.startsWith('http')) {
-            const cleanSubPath = itemUrl.startsWith('/') ? itemUrl : `/${itemUrl}`;
-            itemUrl = `${BRAND.domain}${cleanSubPath.endsWith('/') ? cleanSubPath : cleanSubPath + '/'}`;
+            const sub = itemUrl.startsWith('/') ? itemUrl : `/${itemUrl}`;
+            itemUrl = `${BRAND.domain}${sub.endsWith('/') ? sub : `${sub}/`}`;
+          } else if (!itemUrl.endsWith('/')) {
+            itemUrl = `${itemUrl}/`;
           }
           return {
             '@type': 'ListItem',
@@ -135,6 +137,7 @@ const SEO: React.FC<SEOProps> = ({
       document.head.appendChild(script);
     }
 
+    // ── Custom Schema ─────────────────────────────────────────
     removeSchema('seo-page-schema');
     if (schema) {
       removeSchema('static-page-schema');
@@ -160,7 +163,7 @@ const SEO: React.FC<SEOProps> = ({
 
   return (
     <>
-      <SchemaReviewMarkup enabled={!schema} />
+      <SchemaReviewMarkup />
       <GeoSeoEngine />
     </>
   );

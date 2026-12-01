@@ -17,8 +17,6 @@ import {
 import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_LOCALITIES, PORTAL_CATEGORIES } from '@/config/portalData';
 import SEO from '@/components/common/SEO';
-import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
 
 const BookingPage: React.FC = () => {
   const [selectedSector, setSelectedSector] = useState(NOIDA_LOCALITIES[0].slug);
@@ -36,75 +34,72 @@ const BookingPage: React.FC = () => {
     );
   };
 
-  const bookingSchema = buildFullPageSchema({
-    pagePath: '/booking/',
-    pageName: '24/7 Outcall Companion Booking in Noida',
-    pageDescription: 'Direct outcall booking desk for verified escorts and call girls across all 18 Noida & NCR sectors with verified companion service.',
-    pageType: 'WebPage',
-    serviceName: '24/7 Discreet Noida Hotel Outcall Dispatch',
-    serviceDescription: 'Book verified independent call girls and VIP models across Noida hotels with zero advance fee and 20-minute doorstep delivery.',
-    breadcrumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Booking', path: '/booking/' },
-    ],
-    faqs: [
-      {
-        question: 'How fast does hotel outcall delivery reach Noida properties?',
-        answer: 'Local companion hubs near Sector 18, Sector 62, and Expressway Metro enable 15 to 25-minute arrival windows across Noida luxury hotels.',
-      },
-      {
-        question: 'Do companions carry valid ID for overnight hotel check-in?',
-        answer: 'Yes, all verified companions carry valid original government photo identification for seamless front-desk hotel registration.',
-      },
-    ],
-  });
+  const bookingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://wenoidaescorts.com/booking#webpage',
+    'url': 'https://wenoidaescorts.com/booking',
+    'name': '24/7 Outcall Companion Booking in Noida',
+    'description': 'Direct outcall booking desk for verified escorts and call girls across all 18 Noida & NCR sectors with verified companion service.',
+    'breadcrumb': {
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Home',
+          'item': 'https://wenoidaescorts.com/'
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'Booking',
+          'item': 'https://wenoidaescorts.com/booking'
+        }
+      ]
+    }
+  };
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-20">
       
       {/* Technical SEO */}
       <SEO
-        title="Fast 24/7 Outcall Booking in Noida | Escorts Hub"
+        title="24/7 Noida Hotel Outcall Booking & Arrival Timing"
         description="Book verified outcall escorts in Noida with verified hotel outcall. Fast 20-min hotel arrival in Sector 18, 62 & Expressway. Call or WhatsApp +91 8218125815 now."
         url="https://wenoidaescorts.com/booking/"
         schema={bookingSchema}
       />
 
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-4 pb-6 sm:pt-6 sm:pb-10 px-3 sm:px-6 border-b border-amber-500/20 text-center relative overflow-hidden">
+      <section className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-6 pb-12 px-4 sm:px-6 border-b border-amber-500/20 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           
-          <nav className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-3 font-medium">
+          <nav className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
             <ChevronRight size={13} />
             <span className="text-amber-400 font-bold">Booking</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 mb-2 px-3 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 shadow-inner">
+          <div className="inline-flex items-center gap-2 mb-3 px-3.5 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 shadow-inner">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-300">
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-300">
               Direct Outcall Dispatch Desk
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-3">
             Fast 24/7 Companion Booking in Noida
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Instant 20-minute hotel outcall delivery across Sector 18, Sector 62, Expressway &amp; Greater Noida. Cash on Delivery, zero advance.
+            Instant 20-minute hotel outcall delivery across Sector 18, Sector 62, Noida Expressway, Greater Noida & Ghaziabad borders. 100% Direct hotel outcall with verified companion service.
           </p>
         </div>
       </section>
 
-      <FeaturedHomeCompanions
-        placement="top"
-        title="Select a Verified Model for Instant Hotel Outcall"
-        subtitle="Pick any real-photo girl below or fill the quick dispatch form beneath."
-      />
-
       {/* Main Booking Container */}
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
@@ -242,11 +237,11 @@ const BookingPage: React.FC = () => {
               </a>
 
               <a
-                href={CONTACT.phoneHref}
+                href="tel:+918218125815"
                 className="w-full py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all min-h-[48px]"
               >
                 <Phone size={18} />
-                Direct Call Dispatch: {CONTACT.phoneDisplay}
+                Direct Call Dispatch: +91 8218125815
               </a>
             </div>
 
@@ -335,21 +330,6 @@ const BookingPage: React.FC = () => {
           </div>
 
         </div>
-
-        {/* Booking FAQs (Visibly Rendered in HTML) */}
-        <section className="mt-10 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-          <h2 className="text-lg font-black text-slate-900 mb-4">Booking &amp; Outcall Dispatch FAQs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">How fast does hotel outcall delivery reach Noida properties?</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">Local companion hubs near Sector 18, Sector 62, and Expressway Metro enable 15 to 25-minute arrival windows across Noida luxury hotels.</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">Do companions carry valid ID for overnight hotel check-in?</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">Yes, all verified companions carry valid original government photo identification for seamless front-desk hotel registration.</p>
-            </div>
-          </div>
-        </section>
 
       </div>
 

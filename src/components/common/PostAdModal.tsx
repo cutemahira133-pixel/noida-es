@@ -119,7 +119,7 @@ export const PostAdModal: React.FC<PostAdModalProps> = ({ isOpen, onClose, onAdS
 
   const handleNavigateToAd = () => {
     if (createdAd) {
-      const targetUrl = `/${createdAd.categorySlug}/${createdAd.localitySlug}/${createdAd.slug}/`;
+      const targetUrl = `/${createdAd.categorySlug}/${createdAd.localitySlug}/${createdAd.slug}`;
       handleClose();
       navigate(targetUrl);
     }
@@ -127,7 +127,7 @@ export const PostAdModal: React.FC<PostAdModalProps> = ({ isOpen, onClose, onAdS
 
   const handleNavigateToArea = () => {
     if (createdAd) {
-      const targetUrl = `/${createdAd.categorySlug}/${createdAd.localitySlug}/`;
+      const targetUrl = `/${createdAd.categorySlug}/${createdAd.localitySlug}`;
       handleClose();
       navigate(targetUrl);
     }

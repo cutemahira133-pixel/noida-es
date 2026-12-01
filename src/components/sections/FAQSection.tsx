@@ -1,13 +1,9 @@
-import React from 'react';
-import { MessageCircle, HelpCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown, MessageCircle, HelpCircle } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 
-export interface FAQItemProp {
-  question: string;
-  answer: string;
-}
-
-export const DEFAULT_FAQ_ITEMS: FAQItemProp[] = [
+const faqs = [
   {
     question: 'How do I book a verified escort or companion in Noida & NCR?',
     answer: `Booking is straightforward and discreet. Browse our verified categories (VIP Models, Russian Companions, College Models, Independent Escorts), choose your preferred companion or sector, and message our coordinator directly on WhatsApp at ${CONTACT.phoneDisplay}. We confirm real-time availability and send authentic photos.`
@@ -34,12 +30,8 @@ export const DEFAULT_FAQ_ITEMS: FAQItemProp[] = [
   }
 ];
 
-interface FAQSectionProps {
-  customFaqs?: FAQItemProp[];
-}
-
-const FAQSection: React.FC<FAQSectionProps> = ({ customFaqs }) => {
-  const faqs = customFaqs && customFaqs.length > 0 ? customFaqs : DEFAULT_FAQ_ITEMS;
+const FAQSection: React.FC = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section className="py-16 bg-[#f8fafc] relative overflow-hidden text-[#0f172a]">
@@ -69,19 +61,35 @@ const FAQSection: React.FC<FAQSectionProps> = ({ customFaqs }) => {
           </div>
 
           <div className="lg:col-span-7 space-y-3">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
-              >
-                <h3 className="py-4 px-6 pb-3 font-bold text-sm text-slate-900 bg-slate-50/70">
-                  {faq.question}
-                </h3>
-                <div className="px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed block">
-                  {faq.answer}
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <div 
+                  key={index} 
+                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition-all duration-200"
+                >
+                  <button
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="w-full py-4 px-6 text-left flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors"
+                  >
+                    <span className="font-bold text-sm text-slate-900">
+                      {faq.question}
+                    </span>
+                    <ChevronDown 
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-amber-600' : ''}`} 
+                    />
+                  </button>
+
+                  <div
+                    className={`px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed ${
+                      isOpen ? 'block' : 'hidden'
+                    }`}
+                  >
+                    {faq.answer}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

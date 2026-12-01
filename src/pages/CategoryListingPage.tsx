@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   MapPin, 
   ChevronRight, 
@@ -31,7 +31,6 @@ import {
 } from '@/config/portalData';
 import { getNoidaAreaDetail } from '@/data/noidaAreasData';
 import { generateLocalizedSeo } from '@/config/seoContentGenerator';
-import { getSectorVisual } from '@/config/routeVisuals';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
 import NoidaSearchBar from '@/components/common/NoidaSearchBar';
@@ -39,7 +38,6 @@ import AdCard from '@/components/common/AdCard';
 import PostAdModal from '@/components/common/PostAdModal';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { isScannerJunkPath } from '@/utils/smartNotFound';
 import { BRAND, CONTACT } from '@/config/site';
 
 const getCategoryIcon = (iconName: string) => {
@@ -54,13 +52,11 @@ const getCategoryIcon = (iconName: string) => {
 
 export const CategoryListingPage: React.FC = () => {
   const { category, locality } = useParams<{ category: string; locality?: string }>();
-
-  const matchedCategory = category ? getCategoryBySlug(category) : PORTAL_CATEGORIES[0];
-  const matchedLocality = locality ? getLocalityBySlug(locality) : undefined;
-  const candidatePath = '/' + [category, locality].filter(Boolean).join('/');
-  const isInvalidRoute = !matchedCategory || Boolean(locality && !matchedLocality);
+  
+  const matchedCategory = category ? getCategoryBySlug(category) : undefined;
+  const currentLocality = locality ? getLocalityBySlug(locality) : undefined;
+  const isValidRoute = !!matchedCategory && (!locality || !!currentLocality);
   const currentCategory = matchedCategory || PORTAL_CATEGORIES[0];
-  const currentLocality = matchedLocality;
   const areaDetail = currentLocality ? getNoidaAreaDetail(currentLocality.slug) : undefined;
 
   const [allAds, setAllAds] = useState<ClassifiedAd[]>(INITIAL_CLASSIFIED_ADS);
@@ -80,60 +76,26 @@ export const CategoryListingPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (isInvalidRoute) return;
     let result = [...allAds];
 
+    // Filter by category
     if (currentCategory && currentCategory.slug !== 'all') {
-      if (currentCategory.slug === 'vip-escorts') {
-        result = result.filter((ad) => ad.isVip || ad.categorySlug === 'vip-escorts');
-      } else if (currentCategory.slug === 'russian-escorts') {
-        const russianMatches = result.filter((ad) =>
-          ad.categorySlug === 'russian-escorts' ||
-          /russian|foreign|international|caucasian/i.test(`${ad.title} ${ad.description} ${(ad.services || []).join(' ')}`)
-        );
-        result = russianMatches.length > 0 ? russianMatches : result.filter((ad) => ad.isVip);
-      } else {
-        result = result.filter((ad) => ad.categorySlug === currentCategory.slug);
-      }
+      result = result.filter((ad) => ad.categorySlug === currentCategory.slug);
     }
 
+    // Filter by locality
     if (currentLocality) {
-      const localMatches = result.filter((ad) => ad.localitySlug === currentLocality.slug);
-      result = localMatches.length > 0
-        ? localMatches
-        : allAds.filter((ad) => ad.localitySlug === currentLocality.slug);
-    }
-
-    // Fallback to featured verified listings if specialized category has zero local rows
-    if (result.length === 0) {
-      result = allAds.filter((ad) => ad.isVip).slice(0, 12);
+      result = result.filter((ad) => ad.localitySlug === currentLocality.slug);
     }
 
     setFilteredAds(result);
-  }, [category, locality, currentCategory, currentLocality, allAds, isInvalidRoute]);
-
-  if (isInvalidRoute) {
-    if (isScannerJunkPath(candidatePath)) {
-      return <NotFoundPage />;
-    }
-    return <Navigate to="/" replace />;
-  }
+  }, [category, locality, allAds]);
 
   const handleFilterChange = (cat: string, loc: string, query: string, activeChips: string[] = []) => {
     let result = [...allAds];
 
     if (cat && cat !== 'all') {
-      if (cat === 'vip-escorts') {
-        result = result.filter((ad) => ad.isVip || ad.categorySlug === 'vip-escorts');
-      } else if (cat === 'russian-escorts') {
-        result = result.filter((ad) =>
-          ad.categorySlug === 'russian-escorts' ||
-          ad.isVip ||
-          /russian|foreign|international|caucasian/i.test(`${ad.title} ${ad.description}`)
-        );
-      } else {
-        result = result.filter((ad) => ad.categorySlug === cat);
-      }
+      result = result.filter((ad) => ad.categorySlug === cat);
     }
     if (loc && loc !== 'all') {
       result = result.filter((ad) => ad.localitySlug === loc);
@@ -168,6 +130,10 @@ export const CategoryListingPage: React.FC = () => {
   };
 
   const seoData = generateLocalizedSeo(currentCategory, currentLocality);
+
+  if (!isValidRoute) {
+    return <NotFoundPage />;
+  }
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIdx(openFaqIdx === idx ? null : idx);
@@ -204,45 +170,45 @@ export const CategoryListingPage: React.FC = () => {
         </nav>
 
         {/* Top Hero Header */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-8 mb-4 sm:mb-6 relative overflow-hidden shadow-sm">
+        <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden shadow-sm">
           <div className="relative z-10 max-w-4xl">
             
-            <div className="flex items-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-3 flex-wrap">
-              <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center">
+            <div className="flex items-center gap-2 mb-4 flex-wrap">
+              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
                 {getCategoryIcon(currentCategory.iconName)}
               </div>
-              <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 sm:py-1 rounded-full shadow-sm">
-                NOIDA &amp; NCR • {currentLocality ? currentLocality.name.toUpperCase() : 'ALL SECTORS'}
+              <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+                NOIDA & NCR • {currentLocality ? currentLocality.name.toUpperCase() : 'ALL SECTORS'}
               </span>
-              <span className="bg-emerald-50 text-emerald-800 border border-emerald-300 text-[10px] font-black uppercase px-2 py-0.5 sm:py-1 rounded-full flex items-center gap-1">
-                <ShieldCheck size={11} className="text-emerald-600" /> Real Photos
+              <span className="bg-emerald-50 text-emerald-800 border border-emerald-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+                <ShieldCheck size={12} className="text-emerald-600" /> 100% Real Phone Verified
               </span>
               {areaDetail && (
-                <span className="bg-rose-50 text-rose-800 border border-rose-300 text-[10px] font-black uppercase px-2 py-0.5 sm:py-1 rounded-full flex items-center gap-1">
-                  <Clock size={11} className="text-rose-600" /> {areaDetail.eta}
+                <span className="bg-rose-50 text-rose-800 border border-rose-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Clock size={12} className="text-rose-600" /> Fast {areaDetail.eta} Arrival
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-2 sm:mb-3 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
               {seoData.h1}
             </h1>
 
-            <p className="text-xs sm:text-base text-slate-600 leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-none">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
               {seoData.introText}
             </p>
 
-            <p className="hidden sm:block text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
               {seoData.landmarkHighlights}
             </p>
 
-            <div className="hidden sm:flex flex-wrap gap-1.5 sm:gap-2 pt-2 border-t border-slate-100">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
               {currentCategory.subcategories.map((sub, idx) => (
                 <span
                   key={idx}
-                  className="text-[11px] sm:text-xs bg-slate-50 text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 flex items-center gap-1 font-medium"
+                  className="text-xs bg-slate-50 text-slate-800 px-3 py-1 rounded-lg border border-slate-200 flex items-center gap-1 font-medium"
                 >
-                  <CheckCircle size={10} className="text-amber-600" />
+                  <CheckCircle size={11} className="text-amber-600" />
                   {sub}
                 </span>
               ))}
@@ -251,56 +217,56 @@ export const CategoryListingPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Search & Filter Controls */}
+        <div className="mb-8">
+          <NoidaSearchBar
+            initialCategory={currentCategory.slug}
+            initialLocality={currentLocality?.slug || 'all'}
+          />
+        </div>
+
         {/* Localities Quick Switcher Matrix */}
-        <div className="mb-4 sm:mb-6">
-          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <MapPin size={13} className="text-amber-600" />
-            Switch Sector for {currentCategory.name}:
+        <div className="mb-10">
+          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+            <MapPin size={14} className="text-amber-600" />
+            Switch Noida & NCR Area for {currentCategory.name}:
           </div>
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             <Link
               to={`/${currentCategory.slug}/`}
-              className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all min-h-[38px] flex items-center ${
+              className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 !currentLocality
                   ? 'bg-amber-600 text-white shadow-md'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
               }`}
             >
-              All Noida &amp; NCR
+              All Noida & NCR
             </Link>
             {NOIDA_LOCALITIES.map((loc) => (
               <Link
                 key={loc.id}
                 to={`/${currentCategory.slug}/${loc.slug}/`}
-                className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 min-h-[38px] ${
+                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                   currentLocality?.slug === loc.slug
                     ? 'bg-amber-600 text-white shadow-md'
-                    : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                 }`}
               >
-                <img
-                  src={getSectorVisual(loc.slug).image}
-                  alt={loc.name}
-                  width={20}
-                  height={20}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-5 h-5 rounded-full object-cover object-top shrink-0"
-                />
+                <MapPin size={11} className={currentLocality?.slug === loc.slug ? 'text-white' : 'text-amber-600'} />
                 <span>{loc.name}</span>
               </Link>
             ))}
           </div>
         </div>
 
-        {/* Live Classifieds Listings (Right at Start Above Search Controls on Mobile) */}
-        <div className="mb-8 sm:mb-12">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        {/* Live Classifieds Listings */}
+        <div className="mb-16">
+          <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
-                <Flame size={17} />
+                <Flame size={18} />
               </div>
-              <h2 className="text-base sm:text-2xl font-black text-slate-900">
+              <h2 className="text-lg sm:text-2xl font-black text-slate-900">
                 Active Listings in {currentLocality ? `${currentLocality.name}` : 'Noida & NCR'}
               </h2>
             </div>
@@ -309,9 +275,9 @@ export const CategoryListingPage: React.FC = () => {
               href={`${CONTACT.whatsapp1Href}?text=${encodeURIComponent(`Hello ${BRAND.name}! I am checking verified ${currentCategory.name} listings in ${currentLocality ? currentLocality.name : 'Noida'}.` )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2 px-3 rounded-xl bg-[#25D366] text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="py-2 px-3.5 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center gap-1.5 cursor-pointer shadow-md"
             >
-              <MessageCircle size={13} /> WhatsApp
+              <MessageCircle size={14} /> WhatsApp Support
             </a>
           </div>
 
@@ -320,14 +286,6 @@ export const CategoryListingPage: React.FC = () => {
               <AdCard key={ad.id} ad={ad} featured={idx < 4} />
             ))}
           </div>
-        </div>
-
-        {/* Search & Filter Controls */}
-        <div className="mb-10">
-          <NoidaSearchBar
-            initialCategory={currentCategory.slug}
-            initialLocality={currentLocality?.slug || 'all'}
-          />
         </div>
 
         {/* Service Highlights (4 Pillars) */}
@@ -468,12 +426,26 @@ export const CategoryListingPage: React.FC = () => {
             {seoData.faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-colors"
               >
-                <h3 className="p-5 pb-3 font-bold text-sm text-slate-900 bg-slate-50/60">
-                  {faq.question}
-                </h3>
-                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 block">
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-rose-600 transition-colors cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    size={18}
+                    className={`shrink-0 text-rose-600 transition-transform duration-200 ${
+                      openFaqIdx === idx ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <div
+                  className={`px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 ${
+                    openFaqIdx === idx ? 'block' : 'hidden'
+                  }`}
+                >
                   {faq.answer}
                 </div>
               </div>
@@ -482,31 +454,22 @@ export const CategoryListingPage: React.FC = () => {
         </div>
 
         {/* Nearby Noida Areas Cross-Linking Mesh */}
-        <div className="p-4 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-            <MapPin size={16} className="text-rose-600 shrink-0" />
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <h3 className="text-base font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <MapPin size={16} className="text-rose-600" />
             Explore {currentCategory.name} in Neighboring Noida Localities:
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             {seoData.nearbyLocalities.map((near, idx) => (
               <Link
                 key={idx}
                 to={`/${currentCategory.slug}/${near.slug}/`}
-                className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between gap-2 font-medium min-h-[52px]"
+                className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-400 text-slate-700 hover:text-rose-600 transition-colors group flex items-center justify-between font-medium"
               >
-                <span className="flex items-center gap-2 min-w-0">
-                  <img
-                    src={getSectorVisual(near.slug).image}
-                    alt={near.name}
-                    width={36}
-                    height={44}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-9 h-11 rounded-lg object-cover object-top shrink-0 border border-slate-200"
-                  />
-                  <span className="truncate font-semibold">{near.name}</span>
+                <span className="flex items-center gap-1">
+                  <MapPin size={11} className="text-rose-600" /> {near.name}
                 </span>
-                <span className="text-[10px] text-slate-400 group-hover:text-rose-600 shrink-0">{near.distance}</span>
+                <span className="text-[10px] text-slate-400 group-hover:text-rose-600">{near.distance}</span>
               </Link>
             ))}
           </div>

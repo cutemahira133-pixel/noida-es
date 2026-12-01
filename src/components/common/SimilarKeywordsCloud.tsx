@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Sparkles, ShieldCheck, Hotel, Tag, ArrowUpRight } from 'lucide-react';
 import { NoidaAreaDetail, SimilarKeywordGroup, generateSimilarKeywordGroups } from '@/data/noidaAreasData';
-import { getRouteVisual } from '@/config/routeVisuals';
 
 interface SimilarKeywordsCloudProps {
   area?: NoidaAreaDetail;
@@ -32,27 +31,21 @@ const resolveKeywordLink = (keyword: string, areaSlug?: string, defaultCategory:
   const slug = areaSlug ? `/${areaSlug}` : '';
 
   if (kw.includes('russian') || kw.includes('foreign') || kw.includes('european')) {
-    return `/russian-escorts${slug}/`;
+    return `/russian-escorts${slug}`;
   }
   if (kw.includes('trans') || kw.includes('shemale') || kw.includes('ts ')) {
-    return `/transsexual${slug}/`;
+    return `/transsexual${slug}`;
   }
   if (kw.includes('advance') || kw.includes('cod') || kw.includes('cash on delivery') || kw.includes('scam') || kw.includes('genuine')) {
-    return '/safety-guide/';
+    return '/safety-guide';
   }
   if (kw.includes('room service') || kw.includes('booking') || kw.includes('whatsapp') || kw.includes('number')) {
-    return '/booking/';
-  }
-  if (kw === 'call girl in noida' && !areaSlug) {
-    return '/call/girl/in/noida/';
-  }
-  if ((kw === 'call girl noida' || kw === 'noida call girl' || kw === 'escorts service noida' || kw === 'noida escort service' || kw === 'escort service in noida') && !areaSlug) {
-    return '/';
+    return '/booking';
   }
   if (kw.includes('escort') || kw.includes('call girl')) {
-    return `/${defaultCategory}${slug}/`.replace(/\/\/$/, '/');
+    return `/${defaultCategory}${slug}`;
   }
-  return areaSlug ? `/area/${areaSlug}/` : `/${defaultCategory}/`;
+  return areaSlug ? `/area/${areaSlug}` : `/${defaultCategory}`;
 };
 
 export const SimilarKeywordsCloud: React.FC<SimilarKeywordsCloudProps> = ({
@@ -110,9 +103,9 @@ export const SimilarKeywordsCloud: React.FC<SimilarKeywordsCloudProps> = ({
                       key={kIdx}
                       to={targetHref}
                       title={`Explore ${kw}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 bg-white hover:bg-amber-50 hover:text-amber-900 border border-slate-200 hover:border-amber-400 px-2.5 py-1 rounded-lg transition-all shadow-2xs hover:shadow-sm group"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700 bg-white hover:bg-amber-50 hover:text-amber-900 border border-slate-200 hover:border-amber-400 px-2.5 py-1 rounded-lg transition-all shadow-2xs hover:shadow-sm group"
                     >
-                      <img src={getRouteVisual(targetHref).image} alt={kw} width={16} height={16} loading="lazy" decoding="async" className="w-4 h-4 rounded-full object-cover object-top shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-amber-500 transition-colors shrink-0" />
                       <span className="capitalize">{kw}</span>
                       <ArrowUpRight size={10} className="text-slate-400 group-hover:text-amber-600 opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
                     </Link>
@@ -130,9 +123,8 @@ export const SimilarKeywordsCloud: React.FC<SimilarKeywordsCloudProps> = ({
           <ShieldCheck size={13} className="text-emerald-600 shrink-0" />
           <span>All search variations reflect 100% verified independent companions with zero online advance deposit.</span>
         </span>
-        <Link to="/booking/" className="inline-flex items-center gap-1.5 font-bold text-amber-700 hover:text-amber-800 shrink-0">
-          <img src={getRouteVisual('/booking/').image} alt="Booking Noida" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5 rounded-full object-cover object-top" />
-          <span>Instant 20-Min Hotel Booking →</span>
+        <Link to="/booking/" className="font-bold text-amber-700 hover:text-amber-800 shrink-0">
+          Instant 20-Min Hotel Booking →
         </Link>
       </div>
     </section>

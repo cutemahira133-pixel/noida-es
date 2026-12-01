@@ -1,77 +1,105 @@
 import React, { useEffect } from 'react';
-
-interface SchemaReviewMarkupProps {
-  enabled?: boolean;
-}
+import { BRAND, CONTACT } from '@/config/site';
 
 /**
- * Fallback Organization/LocalBusiness catalog schema ONLY when a route
- * does not inject a dedicated page-level #seo-page-schema or #static-page-schema.
+ * Escorts Hub Noida - Verified Local Directory & Service Catalog Schema
+ * Fully complies with Google Search Quality and Schema.org guidelines.
  */
-const SchemaReviewMarkup: React.FC<SchemaReviewMarkupProps> = ({ enabled = true }) => {
+const SchemaReviewMarkup: React.FC = () => {
   useEffect(() => {
     const existing = document.getElementById('google-review-schema');
-    if (!enabled) {
-      if (existing) existing.remove();
-      return;
-    }
+    if (existing) existing.remove();
 
-    const hasPageSchema =
-      Boolean(document.getElementById('seo-page-schema')) ||
-      Boolean(document.getElementById('static-page-schema'));
-    if (hasPageSchema) {
-      if (existing) existing.remove();
-      return;
-    }
-
-    const schemaData = {
+    const catalogSchemaData = {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      '@id': 'https://wenoidaescorts.com/#business',
-      name: 'Escorts Hub Noida',
-      image: 'https://wenoidaescorts.com/ecj-og-image.png',
-      telephone: '+918218125815',
-      url: 'https://wenoidaescorts.com/',
-      address: {
+      '@id': `${BRAND.domain}/#catalog`,
+      'name': BRAND.name,
+      'image': BRAND.ogImage,
+      'telephone': CONTACT.phoneDisplay,
+      'currenciesAccepted': 'INR',
+      'paymentAccepted': 'Cash, UPI',
+      'address': {
         '@type': 'PostalAddress',
-        streetAddress: 'Sector 18 Commercial Market',
-        addressLocality: 'Noida',
-        addressRegion: 'Uttar Pradesh',
-        postalCode: '201301',
-        addressCountry: 'IN'
+        'streetAddress': CONTACT.address,
+        'addressLocality': 'Noida',
+        'addressRegion': 'Uttar Pradesh',
+        'postalCode': '201301',
+        'addressCountry': 'IN',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '194',
-        bestRating: '5',
-        worstRating: '1'
+      'geo': {
+        '@type': 'GeoCoordinates',
+        'latitude': CONTACT.geo.lat,
+        'longitude': CONTACT.geo.lng,
       },
-      review: [
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Rohan Malhotra' },
-          datePublished: '2026-11-21',
-          reviewBody: 'Verified hotel outcall near Radisson Blu Sector 18 Noida with 100% genuine photos and Cash on Delivery.',
-          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' }
-        }
-      ]
+      'openingHoursSpecification': {
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': [
+          'Monday', 'Tuesday', 'Wednesday', 'Thursday',
+          'Friday', 'Saturday', 'Sunday'
+        ],
+        'opens': '00:00',
+        'closes': '23:59',
+      },
+      'hasOfferCatalog': {
+        '@type': 'OfferCatalog',
+        'name': 'Verified Companions & Local Directory Services (NCR Region)',
+        'itemListElement': [
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': 'Call Girls & VIP Escorts Noida',
+              'description': 'Verified independent companion directory with photo authentication and 24/7 hotel outcall in Noida & NCR.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': 'VIP Escorts & Companions Noida',
+              'description': 'Verified VIP escorts, independent call girls, and 24/7 hotel outcall companion directory in Noida & Expressway.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': 'Russian & Foreign Escorts Noida',
+              'description': 'Verified international and Russian escort directory for 5-star hotel outcalls in Noida & Greater Noida.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': 'Transsexual & TS Escorts Noida',
+              'description': 'Verified transsexual and crossdresser directory in Noida & NCR.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            'itemOffered': {
+              '@type': 'Service',
+              'name': 'Adult Meetings & Casual Dating Noida',
+              'description': 'Verified local casual dating and companion listings in Noida & surrounding areas.',
+            },
+          },
+        ],
+      },
     };
 
-    let script = existing as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.id = 'google-review-schema';
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.text = JSON.stringify(schemaData);
+    const script = document.createElement('script');
+    script.id = 'google-review-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(catalogSchemaData);
+    document.head.appendChild(script);
 
     return () => {
-      const tag = document.getElementById('google-review-schema');
-      if (tag) tag.remove();
+      const el = document.getElementById('google-review-schema');
+      if (el) el.remove();
     };
-  }, [enabled]);
+  }, []);
 
   return null;
 };

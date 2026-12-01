@@ -3,19 +3,6 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, MessageSquare, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import SEO from '@/components/common/SEO';
-import FeaturedHomeCompanions from '@/components/common/FeaturedHomeCompanions';
-import { buildFullPageSchema } from '@/utils/schemaBuilder';
-
-const CONTACT_FAQS = [
-  {
-    question: 'What is the fastest way to reach the Noida dispatch desk?',
-    answer: `Message our 24/7 WhatsApp helpline on +91 ${CONTACT.phone} with your Noida sector or hotel name for live photo verification and 20-minute arrival ETA.`
-  },
-  {
-    question: 'Do I need to pay any booking fee when messaging on WhatsApp?',
-    answer: 'Never. All companion bookings confirmed through our contact desk follow strict 100% Cash on Delivery settlement inside your suite.'
-  }
-];
 
 const ServiceContactPage: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -44,52 +31,82 @@ Message: ${formData.message}`;
   return (
     <div className="bg-[#f8fafc] min-h-screen text-[#0f172a] pb-24">
       <SEO 
-        title={`Contact Us | ${BRAND.name}`} 
+        title="24/7 Noida Dispatch Helpline & WhatsApp Desk" 
         description={`Get in touch with ${BRAND.name} for verified companion bookings, inquiries, and hotel outcall coordination.`} 
-        schema={buildFullPageSchema({
-          pagePath: '/contact/',
-          pageName: `Contact ${BRAND.name}`,
-          pageDescription: `Official 24/7 contact directory and concierge helpline for ${BRAND.name} in Noida & NCR.`,
-          pageType: 'ContactPage',
-          serviceName: `${BRAND.name} 24/7 Concierge Helpline`,
-          serviceDescription: 'Round-the-clock Noida companion coordination, real photo verification, and 5-star hotel outcall dispatch.',
-          breadcrumbs: [
-            { name: 'Home', path: '/' },
-            { name: 'Contact', path: '/contact/' },
-          ],
-          faqs: CONTACT_FAQS,
-        })}
+        schema={[
+          {
+            '@type': 'ContactPage',
+            '@id': `${BRAND.domain}/contact#webpage`,
+            url: `${BRAND.domain}/contact`,
+            name: `Contact ${BRAND.name}`,
+            description: `Official 24/7 contact directory and concierge helpline for ${BRAND.name} in Noida & NCR.`,
+            mainEntity: {
+              '@type': 'LocalBusiness',
+              '@id': `${BRAND.domain}/#business`,
+              name: BRAND.name,
+              telephone: CONTACT.phoneDisplay,
+              email: CONTACT.email,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: CONTACT.address,
+                addressLocality: 'Noida',
+                addressRegion: 'Uttar Pradesh',
+                postalCode: '201301',
+                addressCountry: 'IN',
+              },
+              contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: CONTACT.phoneDisplay,
+                contactType: 'customer service',
+                areaServed: 'IN',
+                availableLanguage: ['en', 'hi'],
+              },
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${BRAND.domain}/contact#breadcrumb`,
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${BRAND.domain}/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Contact',
+                item: `${BRAND.domain}/contact`,
+              },
+            ],
+          },
+        ]}
       />
 
       {/* Hero */}
-      <div className="pt-4 pb-6 px-3 sm:px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
+      <div className="pt-6 pb-12 px-4 bg-gradient-to-b from-slate-100 to-[#f8fafc] border-b border-slate-200">
         <div className="max-w-4xl mx-auto">
-          <nav className="flex items-center gap-2 text-xs text-slate-500 mb-3 font-medium">
+          <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
             <Link to="/" className="hover:text-amber-600 transition-colors">Home</Link>
             <ChevronRight size={13} />
             <span className="text-amber-600 font-bold">Contact</span>
           </nav>
           <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2 shadow-sm">
-              <Sparkles size={13} className="text-rose-600" /> 24/7 VIP Support
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-rose-300 bg-rose-50 text-rose-900 text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
+              <Sparkles size={14} className="text-rose-600" /> 24/7 VIP Support
             </span>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-2 leading-tight tracking-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-3 leading-tight tracking-tight">
               Contact <span className="text-rose-600">{BRAND.name}</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              24/7 verified companion bookings, hotel outcalls, and live real-photo confirmation in Noida &amp; NCR.
+              We are here to assist with verified profile bookings, hotel outcalls, and companion coordination 24 hours a day, 7 days a week.
             </p>
           </div>
         </div>
       </div>
 
-      <FeaturedHomeCompanions
-        placement="top"
-        title="Active Verified Girls Ready for Instant Booking"
-        subtitle="Choose a companion below or send your inquiry through our 24/7 concierge desk."
-      />
-
-      <div className="container mx-auto px-3 sm:px-6 py-6 sm:py-10 max-w-6xl">
+      <div className="container mx-auto px-4 sm:px-6 py-12 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           
           {/* Contact Info */}
@@ -214,19 +231,6 @@ Message: ${formData.message}`;
             </form>
           </div>
 
-        </div>
-
-        {/* Contact FAQs (Visibly Rendered in HTML) */}
-        <div className="mt-10 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-          <h2 className="text-lg font-black text-slate-900 mb-4">Quick Contact &amp; Booking FAQs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CONTACT_FAQS.map((faq, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 mb-1.5">{faq.question}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
