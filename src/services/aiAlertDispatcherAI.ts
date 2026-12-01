@@ -8,7 +8,7 @@ export interface AiAlertMessage {
 
 // Private destination phone number for alert notifications
 // STRICT PRIVACY: This number is kept strictly private in utility logic and is NEVER rendered on any public website UI.
-const PRIVATE_ALERT_PHONE = '9887246240';
+const PRIVATE_ALERT_PHONE = '8218125815';
 
 /**
  * 16. AI Alert System & Manager Notification Dispatcher
@@ -97,7 +97,7 @@ export const checkSystemAccessStatus = (): {
   const summaryText = `️ SYSTEM ACCESS & HEALTH DIAGNOSTIC REPORT:\n\n` +
     ` Internet Connectivity: ${online ? ' ACTIVE (Connected)' : '️ OFFLINE'}\n` +
     ` Mobile Push Notification Permission: ${pushPerm === 'granted' ? ' GRANTED (Active)' : pushPerm === 'default' ? '️ PENDING PERMISSION (Click Allow)' : ' DENIED'}\n` +
-    ` Target WhatsApp Alert Dispatcher (9887246240):  READY & OPERATIONAL\n` +
+    ` Target WhatsApp Alert Dispatcher (8218125815):  READY & OPERATIONAL\n` +
     ` Client LocalStorage Memory: ${lsOk ? ' ACTIVE' : '️ DISABLED'}\n\n` +
     ` Permission Status: No extra access needed. System is operating at 100% capacity!`;
 

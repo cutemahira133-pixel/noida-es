@@ -907,6 +907,14 @@ subRoutes.forEach((route) => {
       </main>`;
   } else if (route.isCategoryHub) {
     const catAds = CLASSIFIED_ADS.filter((a) => a.categorySlug === route.catObj.slug);
+    const hubDisplayAds = catAds.length > 0 ? catAds : CLASSIFIED_ADS.slice(0, 6);
+    const hubCopy = {
+      'call-girls': 'Independent call girls across Noida & NCR undergo fresh photo checks and confirm appointments directly without agency middlemen. Standard hotel outcalls arrive within 15–25 minutes across Sector 18, Sector 62, Expressway, and Greater Noida.',
+      'vip-escorts': 'Curated aviation cabin crew, fashion runway models, and multilingual corporate hostesses available for 5-star hotel suites, fine dining at DLF Mall of India & Gardens Galleria, and executive companionship.',
+      'russian-escorts': 'Vetted Russian and Eastern European companions available for luxury suites across Noida & Greater Noida. Allow 35–45 minutes NCR cab transfer and enjoy unhurried two-hour or full-night hotel visits.',
+      'transsexual': 'Discreet, LGBTQ+-affirming TS companions offering private apartment and boutique hotel outcalls across all 18 Noida sectors with clear mutual boundaries and Cash on Delivery terms.',
+      'adult-meetings': 'Verified consenting adult dates and casual evening meetups without dating-app delays, paid subscriptions, or advance fees. Arrange lounge drinks or relaxed suite evenings across Noida.'
+    }[route.catObj.slug] || route.desc;
     rootInnerHtml = `
       <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
         <header class="max-w-6xl mx-auto mb-6 border-b border-slate-200 pb-5">
@@ -914,9 +922,14 @@ subRoutes.forEach((route) => {
           <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2">${escHtml(route.h1)}</h1>
           <p class="text-sm md:text-base text-slate-600">${escHtml(route.h2)}</p>
         </header>
+        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6 space-y-3 text-sm text-slate-700">
+          <h2 class="text-xl font-black text-slate-900">${escHtml(route.catName)} Verification &amp; Outcall Protocol</h2>
+          <p>${escHtml(hubCopy)}</p>
+          <p>Every booking includes real-photo inspection at your room door prior to Cash on Delivery settlement. Direct WhatsApp coordination operates 24/7 on <strong>${PHONE}</strong>.</p>
+        </section>
         <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6">
           <h2 class="text-lg font-black text-slate-900 mb-2">Verified ${escHtml(route.catName)} Profiles Across Noida &amp; NCR</h2>
-          ${renderProfileCardsGrid(catAds)}
+          ${renderProfileCardsGrid(hubDisplayAds)}
         </section>
         <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6">
           <h2 class="text-lg font-black text-slate-900 mb-3">Browse ${escHtml(route.catName)} by Noida Sector</h2>
@@ -946,7 +959,11 @@ subRoutes.forEach((route) => {
       </main>`;
   } else if (route.isProfile) {
     const ad = route.adObj;
+    const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
     const details = ad.profileDetails || {};
+    const reviewsList = ad.reviews || [];
+    const faqsList = ad.faqs || [];
+    const nearbyAds = CLASSIFIED_ADS.filter((x) => x.localitySlug === ad.localitySlug && x.slug !== ad.slug).slice(0, 4);
     rootInnerHtml = `
       <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
         <header class="max-w-4xl mx-auto mb-6 border-b border-slate-200 pb-5">
@@ -958,14 +975,45 @@ subRoutes.forEach((route) => {
           </nav>
           <h1 class="text-2xl md:text-4xl font-black text-slate-900 mb-2">${escHtml(ad.title)}</h1>
           <p class="text-sm text-rose-700 font-semibold">${escHtml(route.h2)}</p>
-          <div class="text-xs text-slate-500 mt-2">Location: <strong>${escHtml(ad.locality)}</strong> | Age: <strong>${ad.age || 23}</strong> | WhatsApp: <strong>${PHONE}</strong></div>
+          <div class="text-xs text-slate-500 mt-2">Location: <strong>${escHtml(ad.locality)}</strong> | Age: <strong>${ad.age || 23}</strong> | Rating: <strong>${ad.rating || 4.9}/5</strong> | WhatsApp: <strong>${PHONE}</strong></div>
         </header>
         <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
           <img src="${escAttr((ad.images && ad.images[0]) || '/ecj-mark.svg')}" alt="${escAttr(ad.alt || ad.title)}" width="400" height="533" class="rounded-2xl max-w-sm mx-auto object-cover" />
+          ${ad.rates ? `
+          <div class="grid grid-cols-3 gap-3 text-center text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-semibold">1 Hour COD</div><strong class="text-base text-slate-900">${escHtml(ad.rates.perHour)}</strong></div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="text-rose-700 font-semibold">Per Session</div><strong class="text-base text-rose-900">${escHtml(ad.rates.perSession)}</strong></div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-amber-800 font-semibold">Full Night</div><strong class="text-base text-amber-950">${escHtml(ad.rates.fullNight)}</strong></div>
+          </div>` : ''}
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Height / Age</span><strong>${escHtml(details.height || '5\'5"')} • ${ad.age || 23} Yrs</strong></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Build &amp; Tone</span><strong>${escHtml(details.build || 'Slender')} • ${escHtml(details.complexion || 'Fair')}</strong></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 block">Languages</span><strong>${escHtml((details.languages || ['English', 'Hindi']).join(', '))}</strong></div>
+          </div>
           <div class="prose prose-slate max-w-none text-slate-700 space-y-3">
+            <h2 class="text-lg font-black text-slate-900">About ${escHtml(firstName)} in ${escHtml(ad.locality)}</h2>
             ${(ad.description || '').split(/\n\n+/).filter(Boolean).map((p) => `<p>${escHtml(p)}</p>`).join('')}
           </div>
           ${details.preferredHotels ? `<p class="text-xs text-slate-600"><strong>Priority Venues:</strong> ${escHtml(details.preferredHotels.join(' • '))}</p>` : ''}
+          ${reviewsList.length > 0 ? `
+          <section class="pt-4 border-t border-slate-200">
+            <h2 class="text-base font-black text-slate-900 mb-3">Verified Guest Reviews</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              ${reviewsList.map((r) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">${escHtml(r.author)} (${escHtml(r.stayVenue)}) ★ ${r.rating}</strong><p class="text-slate-600 mt-1">"${escHtml(r.comment)}"</p></div>`).join('')}
+            </div>
+          </section>` : ''}
+          ${faqsList.length > 0 ? `
+          <section class="pt-4 border-t border-slate-200">
+            <h2 class="text-base font-black text-slate-900 mb-3">Booking FAQs — ${escHtml(firstName)}</h2>
+            <div class="space-y-2 text-xs">
+              ${faqsList.map((f) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">${escHtml(f.question || f.q)}</strong><p class="text-slate-600 mt-1">${escHtml(f.answer || f.a)}</p></div>`).join('')}
+            </div>
+          </section>` : ''}
+          ${nearbyAds.length > 0 ? `
+          <section class="pt-4 border-t border-slate-200">
+            <h2 class="text-base font-black text-slate-900 mb-2">More Verified Companions in ${escHtml(ad.locality)}</h2>
+            ${renderProfileCardsGrid(nearbyAds)}
+          </section>` : ''}
           <div class="pt-4 border-t border-slate-200 flex items-center justify-between flex-wrap gap-3">
             <span class="text-xs text-slate-600">Direct WhatsApp Confirmation: <strong>${PHONE}</strong></span>
             <a href="https://wa.me/${PHONE_CLEAN}" class="bg-[#25D366] text-white font-bold text-xs px-5 py-2.5 rounded-xl">Book on WhatsApp →</a>
@@ -998,6 +1046,54 @@ subRoutes.forEach((route) => {
         </section>
       </main>`;
   } else {
+    const infoRichMap = {
+      'noida-escorts': `
+        <h2 class="text-xl font-black text-slate-900">2026 Verified Companion Rate Card &amp; COD Booking Sequence</h2>
+        <p>Transparent Noida hotel outcall pricing eliminates middleman surprises. Select independent college models, air hostess VIPs, or foreign companions with zero advance token and 100% doorstep likeness checks.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">Independent &amp; College Tier</strong><span class="text-base font-black text-rose-700">₹3,000 – ₹6,000 / hr</span><p class="text-xs mt-1">Genuine local models covering Sector 18, 62, 50 &amp; Indirapuram within 20 minutes.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">VIP Air Hostess &amp; Runway Tier</strong><span class="text-base font-black text-rose-700">₹7,000 – ₹10,000 / hr</span><p class="text-xs mt-1">Articulate five-star suite &amp; dinner companions with executive wardrobe etiquette.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">Russian &amp; International Tier</strong><span class="text-base font-black text-rose-700">₹10,000 – ₹15,000 / hr</span><p class="text-xs mt-1">Vetted foreign companions serving Crowne Plaza, Jaypee Greens &amp; Radisson Blu.</p></div>
+        </div>
+        ${renderProfileCardsGrid(CLASSIFIED_ADS.slice(0, 6))}`,
+      'booking': `
+        <h2 class="text-xl font-black text-slate-900">4-Step Zero-Advance Hotel Outcall Dispatch</h2>
+        <p>Reserve verified companionship across Sector 18, Sector 62, Expressway, and Greater Noida in four transparent steps without online UPI prepayments or QR deposits.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>Browse Live Profiles:</strong> Choose your preferred companion category and nearby Noida sector.</li>
+          <li><strong>Confirm Hotel &amp; Timing:</strong> Message WhatsApp desk (${PHONE}) with your hotel name or sector landmark.</li>
+          <li><strong>Verify Photo Match at Door:</strong> Inspect likeness upon arrival inside your hotel room or residence.</li>
+          <li><strong>Pay Directly in Person:</strong> Complete cash or peer-to-peer UPI settlement only after confirmation.</li>
+        </ol>`,
+      'safety-guide': `
+        <h2 class="text-xl font-black text-slate-900">Anti-Scam Rules &amp; Client Verification Protocol</h2>
+        <p>Fake escort directories demand online registration tokens, cab charges, or security deposits before sending anyone. ${BRAND} enforces an unconditional zero-advance policy across all 18 NCR localities.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Never Prepay Online:</strong> Decline QR codes, UPI advances, or gift cards requested before arrival.</li>
+          <li><strong>Right of Refusal at Door:</strong> If a companion does not match her posted photo, cancel at zero cost.</li>
+          <li><strong>Original Hotel ID Etiquette:</strong> Carry valid Govt photo ID for smooth 4-star and 5-star hotel guest entry.</li>
+        </ul>`,
+      'faq': `
+        <h2 class="text-xl font-black text-slate-900">Clear Answers on Verification, Hotels &amp; Payment Safety</h2>
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Do you charge any booking advance or cab fee upfront?</strong><p>No. Every appointment runs strictly on Cash on Delivery upon doorstep arrival.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">How fast do companions arrive in Sector 18 &amp; Sector 62?</strong><p>Central Noida hubs receive 15–20 minute dispatch; Expressway and Greater Noida average 20–30 minutes.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Which Noida hotels allow outcall companions smoothly?</strong><p>Radisson Blu Sector 18, Mosaic Hotel, Park Ascent Sector 62, Sandal Suites Expressway, and Crowne Plaza Greater Noida welcome registered guests with Govt ID.</p></div>
+        </div>`,
+      'about': `
+        <h2 class="text-xl font-black text-slate-900">Verified Photo Standards Across 18 Noida &amp; NCR Sectors</h2>
+        <p>${BRAND} was created to eliminate fake stock catalogs and advance-fee scams in Gautam Buddha Nagar. Every companion profile listed on our platform undergoes live portrait screening before publication.</p>
+        <p>We connect hotel travelers and corporate residents across Central Noida, Noida Expressway, Greater Noida, and Trans-Hindon Ghaziabad directly via ${PHONE} with strict data confidentiality.</p>`,
+      'contact': `
+        <h2 class="text-xl font-black text-slate-900">24/7 Direct Dispatch &amp; Verification Support</h2>
+        <p>Reach our central coordination desk anytime for real-time availability, five-star hotel check-in guidance, and instant outcall scheduling across Noida &amp; NCR.</p>
+        <p>Direct Helpline &amp; WhatsApp: <strong>${PHONE}</strong> • Official Email: <strong>contact@wenoidaescorts.com</strong> • Partner Desk: <strong>r28818890@gmail.com</strong>.</p>`,
+      'gallery': `
+        <h2 class="text-xl font-black text-slate-900">Real Photo VIP Models &amp; Verified Companions</h2>
+        <p>Browse unedited companion previews stationed across Sector 18, Sector 62, Sector 50, Sector 137, Pari Chowk, and Indirapuram.</p>
+        ${renderProfileCardsGrid(CLASSIFIED_ADS.slice(0, 12))}`
+    };
+
     rootInnerHtml = `
       <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
         <header class="max-w-5xl mx-auto mb-6 border-b border-slate-200 pb-5">
@@ -1006,8 +1102,8 @@ subRoutes.forEach((route) => {
           <h2 class="text-base text-slate-600 font-medium">${escHtml(route.h2)}</h2>
         </header>
         <section class="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-4 text-sm text-slate-700">
-          <p>${escHtml(route.desc)}</p>
-          ${route.isAreasHub ? `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs font-bold">${LOCALITIES.map((l) => `<a href="/area/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 block">${escHtml(l.name)}</a>`).join('')}</div>` : ''}
+          ${infoRichMap[route.path] || `<p>${escHtml(route.desc)}</p>`}
+          ${route.isAreasHub ? `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">${LOCALITIES.map((l) => `<a href="/area/${l.slug}/" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 block"><strong class="text-slate-900 block mb-1">${escHtml(l.name)} (${escHtml(l.eta)})</strong><span class="text-slate-600">${escHtml(l.metro.split('(')[0].trim())} • ${escHtml(l.hotels[0]?.name || '')}</span></a>`).join('')}</div>` : ''}
           <div class="pt-4 border-t border-slate-100 flex items-center justify-between flex-wrap gap-3">
             <span class="text-xs text-slate-600">24/7 Helpline: <strong>${PHONE}</strong></span>
             <a href="https://wa.me/${PHONE_CLEAN}" class="bg-[#25D366] text-white font-bold text-xs px-5 py-2.5 rounded-xl">WhatsApp Desk →</a>
