@@ -45,7 +45,6 @@ export const Header: React.FC<HeaderProps> = () => {
               <span className="hidden sm:inline">PARTNER DESK</span>
             </span>
             <span className="text-[11px] sm:text-[13px] font-bold text-slate-100 tracking-tight truncate flex items-center gap-1">
-              <span className="hidden xs:inline sm:inline text-amber-300">Ad &amp; Listing Desk:</span>
               <a
                 href="mailto:r28818890@gmail.com?subject=Advertising%20%26%20Partnership%20Inquiry%20-%20wenoidaescorts.com"
                 rel="nofollow"

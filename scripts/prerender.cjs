@@ -137,7 +137,7 @@ function renderProfileCardsGrid(ads) {
     </div>`;
 }
 
-// Builds genuinely unique per-area HTML directly from NOIDA_AREAS_DATA
+// Builds genuinely distinct HTML for /area/:slug/ vs /:category/:locality/
 function buildUniqueAreaBodyHtml(area, categoryObj) {
   const isDedicatedArea = !categoryObj;
   const catSlug = categoryObj ? categoryObj.slug : 'call-girls';
@@ -146,137 +146,20 @@ function buildUniqueAreaBodyHtml(area, categoryObj) {
   const matchingAds = isDedicatedArea
     ? localAds
     : localAds.filter((a) => a.categorySlug === catSlug);
-  const displayAds = matchingAds.length > 0 ? matchingAds : localAds.length > 0 ? localAds : CLASSIFIED_ADS.slice(0, 6);
+  const catPoolAds = !isDedicatedArea
+    ? CLASSIFIED_ADS.filter((a) => a.categorySlug === catSlug)
+    : [];
+  const displayAds = matchingAds.length > 0
+    ? [...matchingAds, ...localAds.filter((a) => !matchingAds.includes(a))].slice(0, 6)
+    : localAds.length > 0
+      ? localAds.slice(0, 6)
+      : catPoolAds.slice(0, 6);
 
-  const catAngleMap = {
-    'call-girls': {
-      heading: `Independent Call Girls & Doorstep Screening in ${area.name}`,
-      lead: `Clients arranging verified independent call girls in ${area.name} prioritize live photo alignment, punctual arrival near ${area.metro}, and direct Cash on Delivery settlement inside ${area.hotels[0]?.name || area.landmarks[0]} or private gated residences.`
-    },
-    'vip-escorts': {
-      heading: `Elite VIP Models & Executive Suite Companions in ${area.name}`,
-      lead: `Executives and founders hosted at ${area.hotels[0]?.name || area.name} choose articulated runway talent and cabin crew hostesses fluent in fine-dining protocol around ${area.landmarks[0]} with discreet elevator check-ins.`
-    },
-    'russian-escorts': {
-      heading: `Authentic Russian & Foreign VIP Companions Servicing ${area.name}`,
-      lead: `Vetted Eastern European and continental companions travel across NCR corridors to meet guests at ${area.hotels[0]?.name || area.name}. Allow 35–45 minutes cab transfer via ${area.metro} for unhurried two-hour or overnight bookings.`
-    },
-    'transsexual': {
-      heading: `Discreet Transsexual & TS Companionship in ${area.name}`,
-      lead: `Inclusive, non-judgmental TS companion appointments around ${area.landmarks[0]} and ${area.metro} focus on private solo cab arrivals, mutual comfort boundaries, and straightforward Cash on Delivery terms.`
-    },
-    'adult-meetings': {
-      heading: `Consenting Adult Meetings & Relaxed Evening Dates in ${area.name}`,
-      lead: `Designed for spontaneous evening drinks around ${area.landmarks[0]} transitioning smoothly into private relaxation at ${area.hotels[0]?.name || area.name} without agency pressure or subscription fees.`
-    }
-  };
+  const hotel0 = (area.hotels && area.hotels[0]) || { name: area.landmarks[0], stars: '4-Star Hotel', notes: '' };
+  const hotel1 = (area.hotels && area.hotels[1]) || hotel0;
+  const shortMetro = area.metro.split('(')[0].trim();
 
-  const overviewHtml = (area.overview || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n');
-  const hotelsHtml = (area.hotels || []).map((h) => `
-    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">${escHtml(h.stars)}</span>
-        <span class="text-[11px] font-bold text-emerald-700">${escHtml(area.eta)}</span>
-      </div>
-      <h3 class="font-bold text-slate-900 text-sm mb-1">${escHtml(h.name)}</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">${escHtml(h.notes)}</p>
-    </div>`).join('\n');
-
-  const pricingHtml = (area.pricing || []).map((pr) => `
-    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-      <div class="text-xs font-bold text-rose-700 uppercase">${escHtml(pr.tier)}</div>
-      <div class="text-lg font-black text-slate-900 my-1">${escHtml(pr.rate)}</div>
-      <div class="text-xs font-semibold text-slate-700 mb-1">${escHtml(pr.duration)}</div>
-      <p class="text-xs text-slate-600">${escHtml(pr.includes)}</p>
-    </div>`).join('\n');
-
-  const reviewsHtml = (area.reviews || []).map((rev) => `
-    <div class="p-4 rounded-xl bg-white border border-slate-200">
-      <div class="flex items-center justify-between text-xs font-bold text-slate-900 mb-1">
-        <span>${escHtml(rev.clientName)} — ${escHtml(rev.hotelOrLocation)}</span>
-        <span class="text-amber-600">★ ${rev.rating}/5 • ${escHtml(rev.date)}</span>
-      </div>
-      <p class="text-xs text-slate-600 italic leading-relaxed">"${escHtml(rev.reviewText)}"</p>
-    </div>`).join('\n');
-
-  const faqsHtml = (area.faqs || []).map((faq) => `
-    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-      <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${escHtml(faq.question)}</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">${escHtml(faq.answer)}</p>
-    </div>`).join('\n');
-
-  const adjHtml = (area.adjacentSectors || []).map((adj) => `
-    <a href="/${isDedicatedArea ? 'area' : catSlug}/${adj.slug}/" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-xs font-bold text-slate-900 hover:text-amber-700 block">
-      ${escHtml(isDedicatedArea ? `${adj.name} Guide` : `${catName} in ${adj.name}`)} →
-    </a>`).join('\n');
-
-  const catAngle = categoryObj ? catAngleMap[categoryObj.slug] : null;
-
-  return `
-    <article class="space-y-6 text-slate-700 leading-relaxed text-sm">
-      ${catAngle ? `
-      <section class="bg-white border border-rose-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-xl font-black text-slate-900 mb-2">${escHtml(catAngle.heading)}</h2>
-        <p>${escHtml(catAngle.lead)}</p>
-      </section>` : ''}
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
-        <h2 class="text-xl font-black text-slate-900">Neighborhood Overview &amp; Verified Outcall Guide for ${escHtml(area.name)}</h2>
-        ${overviewHtml}
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-xs">
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <strong class="block text-slate-900 mb-1">Metro &amp; Transit Hub</strong>
-            <span>${escHtml(area.metro)}</span>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <strong class="block text-slate-900 mb-1">Key Landmarks</strong>
-            <span>${escHtml((area.landmarks || []).join(', '))}</span>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <strong class="block text-slate-900 mb-1">Dispatch Speed</strong>
-            <span>${escHtml(area.eta)} (${escHtml(area.driveTime)})</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-lg font-black text-slate-900 mb-2">Active Verified Profiles in ${escHtml(area.name)}</h2>
-        <p class="text-xs text-slate-600">Stationed closest to ${escHtml(area.landmarks[0] || area.name)} for prompt doorstep arrival:</p>
-        ${renderProfileCardsGrid(displayAds)}
-      </section>
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
-        <h2 class="text-lg font-black text-slate-900">Recommended 4-Star &amp; 5-Star Hotels in ${escHtml(area.name)}</h2>
-        <p class="text-xs sm:text-sm text-slate-600">${escHtml(area.hotelOutcallGuide)}</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-          ${hotelsHtml}
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 mt-3">
-          <strong class="text-emerald-900">Discretion &amp; Entry Protocol:</strong> ${escHtml(area.discretionNotice)}
-        </div>
-      </section>
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-lg font-black text-slate-900 mb-3">Local Session Rates in ${escHtml(area.name)} (COD)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          ${pricingHtml}
-        </div>
-      </section>
-
-      <section class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-        <h2 class="text-lg font-black text-slate-900 mb-3">Verified Guest Feedback — ${escHtml(area.name)}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${reviewsHtml}
-        </div>
-      </section>
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-        <h2 class="text-lg font-black text-slate-900 mb-3">Frequently Asked Questions — ${escHtml(area.name)}</h2>
-        <div class="space-y-3">
-          ${faqsHtml}
-        </div>
-      </section>
-
+  const otherCategoriesSection = `
       <section class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
         <h2 class="text-sm font-black text-slate-900 mb-3">Compare Categories &amp; Nearby Sectors Around ${escHtml(area.name)}</h2>
         <div class="flex flex-wrap gap-2 mb-4 text-xs">
@@ -290,9 +173,289 @@ function buildUniqueAreaBodyHtml(area, categoryObj) {
           </a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          ${adjHtml}
+          ${(area.adjacentSectors || []).map((adj) => `
+            <a href="/${isDedicatedArea ? 'area' : catSlug}/${adj.slug}/" class="p-3 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-xs font-bold text-slate-900 hover:text-amber-700 block">
+              ${escHtml(isDedicatedArea ? `${adj.name} Guide` : `${catName} in ${adj.name}`)} →
+            </a>
+          `).join('\n')}
+        </div>
+      </section>`;
+
+  if (isDedicatedArea) {
+    const overviewHtml = (area.overview || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n');
+    const hotelsHtml = (area.hotels || []).map((h) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">${escHtml(h.stars)}</span>
+          <span class="text-[11px] font-bold text-emerald-700">${escHtml(area.eta)}</span>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">${escHtml(h.name)}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${escHtml(h.notes)}</p>
+      </div>`).join('\n');
+    const pricingHtml = (area.pricing || []).map((pr) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-bold text-rose-700 uppercase">${escHtml(pr.tier)}</div>
+        <div class="text-lg font-black text-slate-900 my-1">${escHtml(pr.rate)}</div>
+        <div class="text-xs font-semibold text-slate-700 mb-1">${escHtml(pr.duration)}</div>
+        <p class="text-xs text-slate-600">${escHtml(pr.includes)}</p>
+      </div>`).join('\n');
+    const reviewsHtml = (area.reviews || []).map((rev) => `
+      <div class="p-4 rounded-xl bg-white border border-slate-200">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-900 mb-1">
+          <span>${escHtml(rev.clientName)} — ${escHtml(rev.hotelOrLocation)}</span>
+          <span class="text-amber-600">★ ${rev.rating}/5 • ${escHtml(rev.date)}</span>
+        </div>
+        <p class="text-xs text-slate-600 italic leading-relaxed">"${escHtml(rev.reviewText)}"</p>
+      </div>`).join('\n');
+    const faqsHtml = (area.faqs || []).map((faq) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${escHtml(faq.question)}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${escHtml(faq.answer)}</p>
+      </div>`).join('\n');
+
+    return `
+      <article class="space-y-6 text-slate-700 leading-relaxed text-sm">
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <h2 class="text-xl font-black text-slate-900">Neighborhood Overview &amp; Verified Outcall Guide for ${escHtml(area.name)}</h2>
+          ${overviewHtml}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 mb-1">Metro &amp; Transit Hub</strong>
+              <span>${escHtml(area.metro)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 mb-1">Key Landmarks</strong>
+              <span>${escHtml((area.landmarks || []).join(', '))}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 mb-1">Dispatch Speed</strong>
+              <span>${escHtml(area.eta)} (${escHtml(area.driveTime)})</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-black text-slate-900 mb-2">Active Verified Profiles in ${escHtml(area.name)}</h2>
+          <p class="text-xs text-slate-600">Stationed closest to ${escHtml(area.landmarks[0] || area.name)} for prompt doorstep arrival:</p>
+          ${renderProfileCardsGrid(displayAds)}
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <h2 class="text-lg font-black text-slate-900">Recommended 4-Star &amp; 5-Star Hotels in ${escHtml(area.name)}</h2>
+          <p class="text-xs sm:text-sm text-slate-600">${escHtml(area.hotelOutcallGuide)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">${hotelsHtml}</div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 mt-3">
+            <strong class="text-emerald-900">Discretion &amp; Entry Protocol:</strong> ${escHtml(area.discretionNotice)}
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-black text-slate-900 mb-3">Local Session Rates in ${escHtml(area.name)} (COD)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${pricingHtml}</div>
+        </section>
+
+        <section class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <h2 class="text-lg font-black text-slate-900 mb-3">Verified Guest Feedback — ${escHtml(area.name)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${reviewsHtml}</div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-black text-slate-900 mb-3">Frequently Asked Questions — ${escHtml(area.name)}</h2>
+          <div class="space-y-3">${faqsHtml}</div>
+        </section>
+
+        ${otherCategoriesSection}
+      </article>
+    `;
+  }
+
+  // Distinct per-category + per-locality content packages (prevents cross-category duplicate overlap)
+  const catPackages = {
+    'call-girls': {
+      badge: 'Independent Screening & Zero-Advance COD',
+      heading: `Verified Independent Call Girls in ${area.name}`,
+      paras: [
+        `Arranging independent call girls in ${area.name} centers on straightforward reliability: authentic selfies without studio distortion, accurate arrival estimates from ${shortMetro}, and complete cash settlement inside your hotel suite.`,
+        `Companions serving ${area.landmarks.join(', ')} maintain valid government identification for smooth reception verification at ${hotel0.name} and ${hotel1.name}, while private gated residences coordinate smoothly via MyGate or intercom.`
+      ],
+      bullets: [
+        `Express ${area.eta} doorstep arrival near ${area.landmarks[0]}`,
+        `Live door likeness check before cash or peer-to-peer UPI settlement`,
+        `College hostesses & independent local models covering ${area.zone}`
+      ],
+      tiers: [
+        { name: 'Express 1-Hour COD', rate: '₹2,500 – ₹4,000', note: `Quick suite visit near ${area.landmarks[0]}` },
+        { name: 'Two-Hour Extended Date', rate: '₹4,500 – ₹7,000', note: 'Unhurried conversation & private relaxation' },
+        { name: 'Full Night Stay', rate: '₹12,000 – ₹16,000', note: `Overnight companionship across ${area.name}` }
+      ],
+      faqs: [
+        { question: `How fast do independent call girls reach ${area.name}?`, answer: `Because independent companions stage close to ${shortMetro}, typical arrival to ${hotel0.name} takes ${area.eta}.` },
+        { question: `Is any UPI advance required before meeting in ${area.name}?`, answer: `Never. Decline booking tokens; inspect photo likeness at your door and settle directly inside your room.` },
+        { question: `Which hotels in ${area.name} permit verified guest visits?`, answer: `${hotel0.name} (${hotel0.stars}) and ${hotel1.name} accommodate registered adult visitors carrying original photo ID.` }
+      ]
+    },
+    'vip-escorts': {
+      badge: 'Runway Talent, Air Hostesses & Five-Star Concierge',
+      heading: `Elite VIP Escorts & Luxury Suite Hostesses in ${area.name}`,
+      paras: [
+        `Senior founders, visiting executives, and NRI travelers checked into ${hotel0.name} choose our VIP companion tier for articulate conversation, refined evening wardrobe styling, and polished five-star lobby poise.`,
+        `From upscale business dinners near ${area.landmarks[0]} to quiet executive suites along ${area.zone}, VIP models arrive discreetly in unmarked cabs without reception friction.`
+      ],
+      bullets: [
+        `Articulate aviation cabin crew, fashion lookbook models & corporate hostesses`,
+        `Cocktail dress & formal dinner etiquette tailored around ${area.landmarks[0]}`,
+        `Zero credit-card billing trace — direct COD inside ${hotel0.name}`
+      ],
+      tiers: [
+        { name: 'VIP 1-Hour Suite Meet', rate: '₹6,000 – ₹8,500', note: 'Runway or airline crew model visit' },
+        { name: 'Fine-Dining & Suite Combo', rate: '₹10,000 – ₹14,000', note: `Dinner near ${area.landmarks[0]} + private suite` },
+        { name: 'Executive Overnight', rate: '₹18,000 – ₹25,000', note: 'Unhurried all-night 5-star hospitality' }
+      ],
+      faqs: [
+        { question: `What makes VIP escorts different in ${area.name}?`, answer: `VIP tiers feature cabin crew, editorial models, and multilingual corporate hostesses experienced with five-star etiquette at ${hotel0.name}.` },
+        { question: `Can I book a VIP escort for an upscale dinner near ${area.landmarks[0]}?`, answer: `Yes, executive dinner-to-suite bookings with tailored evening attire can be scheduled two hours in advance.` },
+        { question: `Do five-star hotels in ${area.name} allow VIP guest entry smoothly?`, answer: `All VIP companions carry original Aadhaar or Passport for fast, polite front-desk verification.` }
+      ]
+    },
+    'russian-escorts': {
+      badge: 'Vetted International & Slavic Models',
+      heading: `Russian & Foreign VIP Companions Servicing ${area.name}`,
+      paras: [
+        `Finding authentic Eastern European and continental companions near ${area.landmarks[0]} requires verified NCR talent rather than mislabeled catalogs. We authenticate international models residing in South Delhi and Noida luxury enclaves.`,
+        `Because foreign models travel via ${shortMetro} and expressways into ${area.name}, scheduling 35 to 45 minutes ahead ensures crisp arrival to ${hotel0.name} or ${hotel1.name}.`
+      ],
+      bullets: [
+        `Authentic Russian, Ukrainian & European models fluent in conversational English`,
+        `Ideal for clean luxury suites at ${hotel0.name} (${hotel0.stars})`,
+        `35–45 minute pre-booked cab transfer across ${area.zone}`
+      ],
+      tiers: [
+        { name: 'Single Hour International', rate: '₹10,000 – ₹14,000', note: 'Verified foreign model hotel visit' },
+        { name: 'Two-Hour Luxury Session', rate: '₹16,000 – ₹21,000', note: 'Recommended unhurried pacing' },
+        { name: 'Overnight Foreign VIP', rate: '₹28,000 – ₹38,000', note: 'Full-night five-star suite retreat' }
+      ],
+      faqs: [
+        { question: `Are Russian escorts available for same-evening outcalls in ${area.name}?`, answer: `Yes, allow 35–45 minutes cab transit into ${area.name} so foreign models arrive cleanly at ${hotel0.name}.` },
+        { question: `Do foreign companions speak English comfortably?`, answer: `All listed international models hold comfortable English fluency alongside courteous social manners.` },
+        { question: `What documents are needed for international guest entry at ${hotel0.name}?`, answer: `Hotels follow standard foreign-national passport/FRRO registration rules at reception when guests check in.` }
+      ]
+    },
+    'transsexual': {
+      badge: 'Inclusive LGBTQ+ Affirming Privacy',
+      heading: `Verified Transsexual & TS Companions in ${area.name}`,
+      paras: [
+        `Discreet, non-judgmental TS hospitality in ${area.name} begins with authentic portrait verification, clear boundary alignment, and casual low-profile cab arrival near ${area.landmarks[0]}.`,
+        `Whether hosting in a boutique room at ${hotel1.name} or a private apartment near ${shortMetro}, every session guarantees strict privacy and respectful mutual comfort.`
+      ],
+      bullets: [
+        `100% genuine TS portraits verified directly before listing`,
+        `Casual streetwear arrival keeping residential corridors completely discreet`,
+        `Clear WhatsApp boundary alignment prior to dispatch`
+      ],
+      tiers: [
+        { name: '1-Hour Discreet Visit', rate: '₹3,500 – ₹5,500', note: `Hotel or private residence near ${area.landmarks[0]}` },
+        { name: 'Extended 2-Hour Session', rate: '₹6,000 – ₹9,000', note: 'Unhurried private relaxation' },
+        { name: 'Full Night TS Companion', rate: '₹14,000 – ₹18,000', note: 'Complete overnight discretion' }
+      ],
+      faqs: [
+        { question: `How is privacy protected for TS bookings in ${area.name}?`, answer: `Companions travel solo in casual attire and never mention details at building security or reception desks.` },
+        { question: `Are private residential apartments covered near ${shortMetro}?`, answer: `Yes, both accommodating hotels and private flats across ${area.name} are served via Cash on Delivery.` },
+        { question: `Can preferences be discussed calmly before arrival?`, answer: `Yes, share comfort preferences on WhatsApp (${PHONE}) prior to confirmation for an effortless meetup.` }
+      ]
+    },
+    'adult-meetings': {
+      badge: 'Spontaneous NSA Evening Dates & Lounge Chemistry',
+      heading: `Casual Adult Meetings & Private Dates in ${area.name}`,
+      paras: [
+        `Skip endless swiping and flaky dating-app matches. Professionals and travelers across ${area.name} arrange spontaneous evening meetups—from relaxed drinks near ${area.landmarks[0]} to unhurried private suite downtime.`,
+        `Designed around organic chemistry and humor rather than clock-watching, adult meetings near ${hotel0.name} operate with zero agency memberships or upfront app subscriptions.`
+      ],
+      bullets: [
+        `Zero club fees, zero paid chat credits & zero advance deposits`,
+        `Friendly, educated local companions open for evening & late-night dates`,
+        `Smooth transition from ${area.landmarks[0]} dining to private suite comfort`
+      ],
+      tiers: [
+        { name: 'Quick Coffee / Suite Date', rate: '₹3,000 – ₹4,500', note: '60-minute casual meetup' },
+        { name: 'Evening Lounge & Room Date', rate: '₹5,000 – ₹7,500', note: `Two-hour relaxed date near ${area.landmarks[0]}` },
+        { name: 'Weekend Night Companion', rate: '₹12,000 – ₹17,000', note: 'Stress-free overnight companionship' }
+      ],
+      faqs: [
+        { question: `How do adult meetings differ from formal escorts in ${area.name}?`, answer: `Adult meetings focus on relaxed, friendly dating energy—such as drinks near ${area.landmarks[0]} and natural conversation.` },
+        { question: `Can late-night same-day dates be scheduled near ${shortMetro}?`, answer: `Yes, local companions near ${area.name} regularly accommodate evening and late-night spontaneous requests.` },
+        { question: `Do casual dates require registration or online tokens?`, answer: `No registration or advance payment is required; settle directly in person upon meeting.` }
+      ]
+    }
+  };
+
+  const pkg = catPackages[catSlug] || catPackages['call-girls'];
+  return `
+    <article class="space-y-6 text-slate-700 leading-relaxed text-sm">
+      <section class="bg-white border border-rose-200 rounded-2xl p-6 shadow-sm space-y-3">
+        <div class="inline-block bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1 rounded-full">${escHtml(pkg.badge)}</div>
+        <h2 class="text-xl font-black text-slate-900">${escHtml(pkg.heading)}</h2>
+        ${pkg.paras.map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 pt-2">
+          ${pkg.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('\n')}
+        </ul>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-black text-slate-900 mb-2">Available ${escHtml(catName)} Profiles Near ${escHtml(area.name)}</h2>
+        <p class="text-xs text-slate-600">Verified photographs, direct WhatsApp scheduling, and transparent hourly rates:</p>
+        ${renderProfileCardsGrid(displayAds)}
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+        <h2 class="text-lg font-black text-slate-900">${escHtml(area.name)} Local Corridor, Hotels &amp; Discretion Notes</h2>
+        <p>${escHtml(area.overview?.[0] || '')}</p>
+        <p class="text-xs sm:text-sm text-slate-600">${escHtml(area.hotelOutcallGuide || '')}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="block text-slate-900 mb-1">${escHtml(hotel0.name)} (${escHtml(hotel0.stars)})</strong>
+            <span>${escHtml(hotel0.notes || '')}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="block text-slate-900 mb-1">${escHtml(hotel1.name)} (${escHtml(hotel1.stars)})</strong>
+            <span>${escHtml(hotel1.notes || '')}</span>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700">
+          <strong class="text-emerald-900">Discretion Protocol (${escHtml(shortMetro)}):</strong> ${escHtml(area.discretionNotice || '')}
         </div>
       </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-black text-slate-900 mb-3">${escHtml(catName)} Rates &amp; Logistics — ${escHtml(area.name)}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          ${pkg.tiers.map((t) => `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-rose-700 uppercase">${escHtml(t.name)}</div>
+              <div class="text-lg font-black text-slate-900 my-1">${escHtml(t.rate)}</div>
+              <p class="text-xs text-slate-600">${escHtml(t.note)}</p>
+            </div>
+          `).join('\n')}
+        </div>
+        ${(area.reviews && area.reviews[0]) ? `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong class="text-slate-900">Verified Guest Note (${escHtml(area.reviews[0].clientName)}, ${escHtml(area.reviews[0].hotelOrLocation)}):</strong>
+          <span class="italic text-slate-600">"${escHtml(area.reviews[0].reviewText)}"</span>
+        </div>` : ''}
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-black text-slate-900 mb-3">${escHtml(catName)} FAQ — ${escHtml(area.name)}</h2>
+        <div class="space-y-3">
+          ${pkg.faqs.map((faq) => `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-xs sm:text-sm font-black text-slate-900 mb-1">${escHtml(faq.question)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${escHtml(faq.answer)}</p>
+            </div>
+          `).join('\n')}
+        </div>
+      </section>
+
+      ${otherCategoriesSection}
     </article>
   `;
 }
