@@ -1,3 +1,8 @@
+# 301 Permanent Canonical Host Redirects (www -> apex) & Retired Sitemap
+https://www.wenoidaescorts.com/*  https://wenoidaescorts.com/:splat  301
+http://www.wenoidaescorts.com/*   https://wenoidaescorts.com/:splat  301
+/sitemap-profiles.xml             /sitemap.xml                       301
+
 # 301 Permanent Redirects for Legacy /services/ URLs
 /services               /call-girls/         301
 /services/              /call-girls/         301

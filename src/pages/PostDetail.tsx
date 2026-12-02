@@ -56,7 +56,7 @@ const PostDetail: React.FC = () => {
             name: BRAND.name,
             logo: {
               '@type': 'ImageObject',
-              url: `${BRAND.domain}/ecj-logo.svg`,
+              url: `${BRAND.domain}/icon-512.png`,
             },
           },
           mainEntityOfPage: {

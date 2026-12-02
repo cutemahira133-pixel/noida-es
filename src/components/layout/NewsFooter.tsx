@@ -24,7 +24,7 @@ export const NewsFooter: React.FC = () => {
           <div className="lg:col-span-5 space-y-2.5">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(245,158,11,0.25)] flex items-center justify-center shrink-0">
-                <img src="/ecj-mark.svg" alt="Escorts Hub Noida logo" width={36} height={36} className="w-full h-full object-contain rounded-full bg-slate-950" />
+                <img src="/favicon-96x96.png" alt="Escorts Hub Noida logo" width={36} height={36} className="w-full h-full object-contain rounded-full bg-slate-950" />
               </div>
               <div>
                 <span className="font-black text-base text-white tracking-wide">

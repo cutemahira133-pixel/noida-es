@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CONTACT } from '@/config/site';
-import SecretAdminDashboard from '@/components/admin/SecretAdminDashboard';
+
+const SecretAdminDashboard = lazy(() => import('@/components/admin/SecretAdminDashboard'));
 
 interface HeaderProps {
   onOpenPostAd?: () => void;
@@ -87,7 +88,7 @@ export const Header: React.FC<HeaderProps> = () => {
           >
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.55)] transition-all shrink-0 flex items-center justify-center overflow-hidden">
               <img
-                src="/ecj-mark.svg"
+                src="/favicon-96x96.png"
                 alt="Escorts Hub Noida official logo"
                 width={44}
                 height={44}
@@ -126,11 +127,15 @@ export const Header: React.FC<HeaderProps> = () => {
         </div>
       </header>
 
-      {/* Secret Double-Tap Admin Dashboard Modal */}
-      <SecretAdminDashboard
-        isOpen={adminDashboardOpen}
-        onClose={() => setAdminDashboardOpen(false)}
-      />
+      {/* Secret Double-Tap Admin Dashboard Modal (loaded only when opened) */}
+      {adminDashboardOpen && (
+        <Suspense fallback={null}>
+          <SecretAdminDashboard
+            isOpen={adminDashboardOpen}
+            onClose={() => setAdminDashboardOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 };

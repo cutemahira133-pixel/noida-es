@@ -63,7 +63,6 @@ const saveLocalEventBackup = (payload: any) => {
  */
 export const trackPageView = (url: string, title?: string): void => {
   try {
-    // 1. Google Analytics
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_title: title || document.title,
@@ -71,20 +70,16 @@ export const trackPageView = (url: string, title?: string): void => {
         page_path: url,
       });
     }
-
-    // 2. Hostinger Internal Tracker
-    sendHostingerEvent('pageview', url, 'direct');
   } catch (err) {
     // Fail silently
   }
 };
 
 /**
- * Track WhatsApp Click Event in GA4 + Hostinger Internal DB
+ * Track WhatsApp Click Event in GA4
  */
 export const trackWhatsAppClick = (number: string, source: string = 'unknown'): void => {
   try {
-    // 1. Google Analytics
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'whatsapp_click', {
         event_category: 'Lead',
@@ -94,20 +89,16 @@ export const trackWhatsAppClick = (number: string, source: string = 'unknown'): 
         value: 1,
       });
     }
-
-    // 2. Hostinger Internal Tracker
-    sendHostingerEvent('whatsapp', window.location.pathname, source);
   } catch (err) {
     // Fail silently
   }
 };
 
 /**
- * Track Direct Call Click Event in GA4 + Hostinger Internal DB
+ * Track Direct Call Click Event in GA4
  */
 export const trackCallClick = (number: string, source: string = 'unknown'): void => {
   try {
-    // 1. Google Analytics
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'phone_call_click', {
         event_category: 'Lead',
@@ -117,9 +108,6 @@ export const trackCallClick = (number: string, source: string = 'unknown'): void
         value: 1,
       });
     }
-
-    // 2. Hostinger Internal Tracker
-    sendHostingerEvent('call', window.location.pathname, source);
   } catch (err) {
     // Fail silently
   }

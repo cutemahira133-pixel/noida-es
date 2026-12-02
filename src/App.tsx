@@ -7,7 +7,6 @@ import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import AgeVerificationModal from '@/components/common/AgeVerificationModal';
 import WatermarkBackground from '@/components/common/WatermarkBackground';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
-import LocationTracker, { LocationData } from '@/components/common/LocationTracker';
 
 const LocationToAreaRedirect: React.FC = () => {
   const { pathname } = useLocation();
@@ -110,17 +109,10 @@ const AppContent: React.FC = () => {
     return () => clearTimeout(bgTimer);
   }, []);
 
-  const handleLocationFound = async (data: LocationData) => {
-    try {
-      await secureAPI.trackLocation({ city: data.city, region: data.region, country: data.country });
-    } catch {}
-  };
-
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] font-sans antialiased relative">
         <ScrollToTop lenis={lenisRef.current} />
-        <LocationTracker onLocationFound={handleLocationFound} />
 
         {/* Stable Fixed Background Watermark across all pages */}
         <WatermarkBackground />

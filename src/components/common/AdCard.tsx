@@ -50,7 +50,7 @@ export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false }) => {
         <div className="relative aspect-[3/4] overflow-hidden bg-slate-100">
           <Link to={`/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`} className="block w-full h-full">
             <img
-              src={ad.images[0] || '/ecj-mark.svg'}
+              src={ad.images[0] || '/favicon-96x96.png'}
               alt={ad.alt || `${ad.title.split(' - ')[0]} ${ad.age} Yrs VIP Escort in ${ad.locality}`}
               width={400}
               height={533}

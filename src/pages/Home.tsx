@@ -236,7 +236,7 @@ export const Home: React.FC = () => {
         'url': 'https://wenoidaescorts.com/',
         'telephone': '+918218125815',
         'image': 'https://wenoidaescorts.com/ecj-og-image.png',
-        'logo': 'https://wenoidaescorts.com/ecj-logo.svg',
+        'logo': 'https://wenoidaescorts.com/icon-512.png',
         'address': {
           '@type': 'PostalAddress',
           'streetAddress': 'Sector 18, Commercial Belt, Near DLF Mall of India',
@@ -297,7 +297,7 @@ export const Home: React.FC = () => {
       {/* Primary Technical SEO Meta Tags */}
       <SEO
         title="Call Girl Noida & Escorts Service Noida — Real Photo COD"
-        description="Verified Call Girl Noida & Escorts Service Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!"
+        description="Verified Call Girl Noida & Escorts Service Noida with real photos. 20-min hotel outcalls in Sector 18, 62 & Expressway. Pay Cash on Delivery!"
         schema={homeSchema}
         keywords="escorts in noida, noida escorts, escort service in noida, call girls in noida, independent escorts noida, russian escorts noida, sector 18 escorts, sector 62 call girls, cash on delivery escorts noida, hotel outcall escorts noida, 24/7 vip companions noida"
       />

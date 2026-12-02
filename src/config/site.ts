@@ -28,7 +28,7 @@ export const BRAND = {
   subTagline: 'Open 24 Hours • 100% Real Photo Verified • 24/7 Hotel Outcalls in Noida & NCR',
   domain: 'https://wenoidaescorts.com',
   year: '2026',
-  logo: '/ecj-logo.svg',
+  logo: '/icon-512.png',
   ogImage: 'https://wenoidaescorts.com/ecj-og-image.png',
 } as const;
 

@@ -120,7 +120,7 @@ function renderProfileCardsGrid(ads) {
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4">
       ${list.map((ad, idx) => {
         const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
-        const imgSrc = (ad.images && ad.images[0]) || '/ecj-mark.svg';
+        const imgSrc = (ad.images && ad.images[0]) || '/favicon-96x96.png';
         return `
         <a href="/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between transition-all">
           <div class="relative aspect-[3/4] bg-slate-200 overflow-hidden">
@@ -467,7 +467,7 @@ const subRoutes = [];
 subRoutes.push({
   path: '',
   title: uniqueCatalog.staticTitles[''],
-  desc: 'Verified Call Girl Noida & Escorts Service Noida with real photos. Fast 20-min hotel outcall across Sector 18, 62 & Expressway. Cash on Delivery, zero advance!',
+  desc: 'Verified Call Girl Noida & Escorts Service Noida with real photos. 20-min hotel outcalls in Sector 18, 62 & Expressway. Pay Cash on Delivery!',
   h1: 'Escorts in Noida & Verified Call Girls',
   h2: 'Doorstep 24/7 verified VIP hotel outcalls near DLF Mall of India & Noida Expressway',
   isHome: true
@@ -584,7 +584,7 @@ const INFO_PAGES = [
   {
     path: 'faq',
     title: uniqueCatalog.staticTitles['faq'],
-    desc: 'Common questions about escort services, outcall hotel visits, pricing, payment safety, and discretion in Noida. Verified companion payment. Call 8218125815.',
+    desc: 'Answers on Noida escort booking, real-photo checks, hotel outcall rules, rates, and zero-advance Cash on Delivery safety. Call +91 8218125815.',
     h1: 'Frequently Asked Questions (FAQ)',
     h2: 'Clear, Transparent Answers on Booking, Hotel Outcalls & Discretion'
   },
@@ -698,7 +698,7 @@ subRoutes.forEach((route) => {
 
   let routeHtml = baseHtml;
   const canonicalUrl = `${DOMAIN}/${route.path ? (route.path.endsWith('/') ? route.path : `${route.path}/`) : ''}`;
-  const cleanDesc = pickMetaDesc([route.desc], 155);
+  const cleanDesc = pickMetaDesc([route.desc], 160);
   const safeTitle = escAttr(route.title);
   const safeDesc = escAttr(cleanDesc);
 
@@ -737,7 +737,7 @@ subRoutes.forEach((route) => {
           datePublished: route.datePublished || '2026-01-15T10:00:00+05:30',
           dateModified: CURRENT_DATE_ISO,
           author: { '@type': 'Person', name: 'Noida Hospitality & Nightlife Reviewer', url: `${DOMAIN}/about/` },
-          publisher: { '@type': 'Organization', name: BRAND, url: `${DOMAIN}/`, logo: { '@type': 'ImageObject', url: `${DOMAIN}/ecj-logo.svg` } },
+          publisher: { '@type': 'Organization', name: BRAND, url: `${DOMAIN}/`, logo: { '@type': 'ImageObject', url: `${DOMAIN}/icon-512.png` } },
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
         },
         {
@@ -925,7 +925,8 @@ subRoutes.forEach((route) => {
         <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6 space-y-3 text-sm text-slate-700">
           <h2 class="text-xl font-black text-slate-900">${escHtml(route.catName)} Verification &amp; Outcall Protocol</h2>
           <p>${escHtml(hubCopy)}</p>
-          <p>Every booking includes real-photo inspection at your room door prior to Cash on Delivery settlement. Direct WhatsApp coordination operates 24/7 on <strong>${PHONE}</strong>.</p>
+          <p>Every booking includes real-photo inspection at your room door prior to Cash on Delivery settlement. Direct WhatsApp coordination operates 24/7 on <strong>${PHONE}</strong> across Central Noida Sector 18, Electronic City Sector 62, Sector 50, Noida Expressway Sectors 128–142, Greater Noida Pari Chowk, Knowledge Park, Noida Extension, Indirapuram, Vaishali, Vasundhara, and Botanical Garden Metro corridors.</p>
+          <p>Clients visiting 4-star and 5-star business hotels carry standard government photo identification for registered guest entry, avoid online QR deposits or registration tokens completely, and inspect genuine unedited photographs on arrival before settling agreed session fees.</p>
         </section>
         <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6">
           <h2 class="text-lg font-black text-slate-900 mb-2">Verified ${escHtml(route.catName)} Profiles Across Noida &amp; NCR</h2>
@@ -978,7 +979,7 @@ subRoutes.forEach((route) => {
           <div class="text-xs text-slate-500 mt-2">Location: <strong>${escHtml(ad.locality)}</strong> | Age: <strong>${ad.age || 23}</strong> | Rating: <strong>${ad.rating || 4.9}/5</strong> | WhatsApp: <strong>${PHONE}</strong></div>
         </header>
         <article class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
-          <img src="${escAttr((ad.images && ad.images[0]) || '/ecj-mark.svg')}" alt="${escAttr(ad.alt || ad.title)}" width="400" height="533" class="rounded-2xl max-w-sm mx-auto object-cover" />
+          <img src="${escAttr((ad.images && ad.images[0]) || '/favicon-96x96.png')}" alt="${escAttr(ad.alt || ad.title)}" width="400" height="533" class="rounded-2xl max-w-sm mx-auto object-cover" />
           ${ad.rates ? `
           <div class="grid grid-cols-3 gap-3 text-center text-xs">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-semibold">1 Hour COD</div><strong class="text-base text-slate-900">${escHtml(ad.rates.perHour)}</strong></div>
@@ -1049,7 +1050,8 @@ subRoutes.forEach((route) => {
     const infoRichMap = {
       'noida-escorts': `
         <h2 class="text-xl font-black text-slate-900">2026 Verified Companion Rate Card &amp; COD Booking Sequence</h2>
-        <p>Transparent Noida hotel outcall pricing eliminates middleman surprises. Select independent college models, air hostess VIPs, or foreign companions with zero advance token and 100% doorstep likeness checks.</p>
+        <p>Transparent Noida hotel outcall pricing eliminates middleman surprises across Central Noida, Noida Expressway, Greater Noida, and Ghaziabad NCR. Select independent college models, air hostess VIPs, or international companions with zero advance token and 100% doorstep likeness checks upon arrival.</p>
+        <p>Standard hotel outcall visits arrive within 15 to 25 minutes across Sector 18, Sector 62, Sector 50, and Botanical Garden corridors, and within 20 to 35 minutes along Sector 137, Pari Chowk, and Knowledge Park hospitality venues.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">Independent &amp; College Tier</strong><span class="text-base font-black text-rose-700">₹3,000 – ₹6,000 / hr</span><p class="text-xs mt-1">Genuine local models covering Sector 18, 62, 50 &amp; Indirapuram within 20 minutes.</p></div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900">VIP Air Hostess &amp; Runway Tier</strong><span class="text-base font-black text-rose-700">₹7,000 – ₹10,000 / hr</span><p class="text-xs mt-1">Articulate five-star suite &amp; dinner companions with executive wardrobe etiquette.</p></div>
@@ -1058,39 +1060,48 @@ subRoutes.forEach((route) => {
         ${renderProfileCardsGrid(CLASSIFIED_ADS.slice(0, 6))}`,
       'booking': `
         <h2 class="text-xl font-black text-slate-900">4-Step Zero-Advance Hotel Outcall Dispatch</h2>
-        <p>Reserve verified companionship across Sector 18, Sector 62, Expressway, and Greater Noida in four transparent steps without online UPI prepayments or QR deposits.</p>
+        <p>Reserve verified companionship across Sector 18, Sector 62, Expressway, and Greater Noida in four transparent steps without online UPI prepayments, registration charges, or QR deposits. Our 24/7 dispatch team coordinates real-photo availability, direct arrival timing, and discreet hotel room entry across all 18 NCR corridors.</p>
         <ol class="list-decimal pl-5 space-y-2">
-          <li><strong>Browse Live Profiles:</strong> Choose your preferred companion category and nearby Noida sector.</li>
-          <li><strong>Confirm Hotel &amp; Timing:</strong> Message WhatsApp desk (${PHONE}) with your hotel name or sector landmark.</li>
-          <li><strong>Verify Photo Match at Door:</strong> Inspect likeness upon arrival inside your hotel room or residence.</li>
-          <li><strong>Pay Directly in Person:</strong> Complete cash or peer-to-peer UPI settlement only after confirmation.</li>
-        </ol>`,
+          <li><strong>Browse Live Profiles:</strong> Choose your preferred companion category (<a href="/call-girls/" class="text-amber-700 underline">Call Girls</a>, <a href="/vip-escorts/" class="text-amber-700 underline">VIP Escorts</a>, or <a href="/russian-escorts/" class="text-amber-700 underline">Russian Escorts</a>) and nearby Noida sector.</li>
+          <li><strong>Confirm Hotel &amp; Timing:</strong> Message WhatsApp desk (${PHONE}) with your hotel name, check-in ID readiness, and preferred time slot.</li>
+          <li><strong>Verify Photo Match at Door:</strong> Inspect likeness upon arrival inside your hotel room or residence before any payment.</li>
+          <li><strong>Pay Directly in Person:</strong> Complete cash or peer-to-peer UPI settlement only after confirming complete satisfaction.</li>
+        </ol>
+        <p>Supported hospitality zones include Radisson Blu Sector 18, Mosaic Hotel, Savoy Suites Sector 16, Park Ascent Sector 62, Sandal Suites Sector 137, Crowne Plaza Greater Noida, and Fortune Inn Grazia.</p>`,
       'safety-guide': `
         <h2 class="text-xl font-black text-slate-900">Anti-Scam Rules &amp; Client Verification Protocol</h2>
-        <p>Fake escort directories demand online registration tokens, cab charges, or security deposits before sending anyone. ${BRAND} enforces an unconditional zero-advance policy across all 18 NCR localities.</p>
+        <p>Fake escort directories demand online registration tokens, cab charges, hotel pass charges, or security deposits via QR links before sending anyone. ${BRAND} enforces an unconditional zero-advance Cash on Delivery policy across all 18 Noida and NCR localities to protect both visitors and companions.</p>
         <ul class="list-disc pl-5 space-y-2">
-          <li><strong>Never Prepay Online:</strong> Decline QR codes, UPI advances, or gift cards requested before arrival.</li>
-          <li><strong>Right of Refusal at Door:</strong> If a companion does not match her posted photo, cancel at zero cost.</li>
-          <li><strong>Original Hotel ID Etiquette:</strong> Carry valid Govt photo ID for smooth 4-star and 5-star hotel guest entry.</li>
+          <li><strong>Never Prepay Online:</strong> Decline QR codes, UPI advance requests, police clearance claims, or gift cards requested prior to physical arrival.</li>
+          <li><strong>Right of Refusal at Door:</strong> If a companion does not match her posted portfolio photo, cancel immediately at your hotel door with zero cancellation fee.</li>
+          <li><strong>Original Hotel ID Etiquette:</strong> Carry valid Govt photo ID (Aadhaar, Passport, or Driving Licence) for smooth 4-star and 5-star hotel guest check-in.</li>
+          <li><strong>Single Published Helpline:</strong> Confirm all Sector 18, Sector 62, Expressway, and Greater Noida outcalls strictly via our verified line (${PHONE}).</li>
         </ul>`,
       'faq': `
         <h2 class="text-xl font-black text-slate-900">Clear Answers on Verification, Hotels &amp; Payment Safety</h2>
+        <p>Review direct policy answers covering doorstep Cash on Delivery, hotel visitor ID rules, arrival speed across Central Noida and Expressway properties, and privacy protections before scheduling a visit.</p>
         <div class="space-y-3 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Do you charge any booking advance or cab fee upfront?</strong><p>No. Every appointment runs strictly on Cash on Delivery upon doorstep arrival.</p></div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">How fast do companions arrive in Sector 18 &amp; Sector 62?</strong><p>Central Noida hubs receive 15–20 minute dispatch; Expressway and Greater Noida average 20–30 minutes.</p></div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Which Noida hotels allow outcall companions smoothly?</strong><p>Radisson Blu Sector 18, Mosaic Hotel, Park Ascent Sector 62, Sandal Suites Expressway, and Crowne Plaza Greater Noida welcome registered guests with Govt ID.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Do you charge any booking advance or cab fee upfront?</strong><p>No. Every appointment runs strictly on Cash on Delivery upon doorstep arrival, with full right of refusal at the door if photos do not match.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">How fast do companions arrive in Sector 18 &amp; Sector 62?</strong><p>Central Noida hubs receive 15–20 minute dispatch; Noida-Greater Noida Expressway, Pari Chowk, and Ghaziabad NCR hubs average 20–30 minutes.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Which Noida hotels allow outcall companions smoothly?</strong><p>Radisson Blu Sector 18, Mosaic Hotel, Park Ascent Sector 62, Sandal Suites Expressway, Jaypee Greens Golf Resort, and Crowne Plaza Greater Noida welcome registered guests with Govt ID.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Is client phone number privacy protected?</strong><p>Yes. We do not store marketing contact lists or call history; coordination messages on ${PHONE} remain strictly confidential.</p></div>
         </div>`,
       'about': `
         <h2 class="text-xl font-black text-slate-900">Verified Photo Standards Across 18 Noida &amp; NCR Sectors</h2>
-        <p>${BRAND} was created to eliminate fake stock catalogs and advance-fee scams in Gautam Buddha Nagar. Every companion profile listed on our platform undergoes live portrait screening before publication.</p>
-        <p>We connect hotel travelers and corporate residents across Central Noida, Noida Expressway, Greater Noida, and Trans-Hindon Ghaziabad directly via ${PHONE} with strict data confidentiality.</p>`,
+        <p>${BRAND} was established to eliminate fake stock catalogs, catfishing profiles, and advance-fee scams across Gautam Buddha Nagar and neighboring NCR zones. Every companion profile featured on our portal undergoes portrait authentication and location verification before going live.</p>
+        <p>We connect corporate hotel travelers, business visitors, and residents across Central Noida (Sector 18, Film City Sector 16, Botanical Garden, Sector 50, Sector 62, Sector 76–78), Noida Expressway (Sector 128, Sector 137, Sector 142), Greater Noida (Pari Chowk, Knowledge Park, Noida Extension), and Trans-Hindon Ghaziabad (Indirapuram, Vaishali, Vasundhara, Crossings Republik, Kaushambi, Mayur Vihar) directly via ${PHONE}.</p>
+        <p>Every visit operates on strict mutual consent, original hotel ID etiquette, clean hygiene standards, and Cash on Delivery settlement only after live verification at your suite door.</p>`,
       'contact': `
         <h2 class="text-xl font-black text-slate-900">24/7 Direct Dispatch &amp; Verification Support</h2>
-        <p>Reach our central coordination desk anytime for real-time availability, five-star hotel check-in guidance, and instant outcall scheduling across Noida &amp; NCR.</p>
-        <p>Direct Helpline &amp; WhatsApp: <strong>${PHONE}</strong> • Partner Desk: <strong>r28818890@gmail.com</strong>.</p>`,
+        <p>Reach our central Noida coordination desk 24 hours a day, 7 days a week for real-time companion availability, five-star hotel check-in guidance, transparent COD rate quotes, and fast 15–25 minute outcall dispatch across Noida, Greater Noida, and Ghaziabad NCR.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">24/7 Client Helpline &amp; WhatsApp</strong><p>Voice &amp; WhatsApp: <strong>${PHONE}</strong> — Share your preferred sector or hotel name (such as Radisson Blu Sector 18, Park Ascent Sector 62, or Sandal Suites Expressway) for instant photo confirmation.</p></div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong class="block text-slate-900 mb-1">Partner &amp; Listing Inquiry Desk</strong><p>Partner Desk Email: <strong>r28818890<span>&#64;</span>gmail.com</strong> — For independent verification requests, listing updates, and directory partnership queries in Gautam Buddha Nagar.</p></div>
+        </div>
+        <p>Never respond to impersonators requesting UPI prepayments or QR deposits from any unverified phone number outside ${PHONE}.</p>`,
       'gallery': `
         <h2 class="text-xl font-black text-slate-900">Real Photo VIP Models &amp; Verified Companions</h2>
-        <p>Browse unedited companion previews stationed across Sector 18, Sector 62, Sector 50, Sector 137, Pari Chowk, and Indirapuram.</p>
+        <p>Browse unedited companion previews stationed across Sector 18, Sector 62, Sector 50, Sector 137 Expressway, Film City Sector 16, Pari Chowk Greater Noida, Knowledge Park, and Indirapuram Ghaziabad. All profiles carry 100% doorstep likeness verification and transparent COD terms.</p>
         ${renderProfileCardsGrid(CLASSIFIED_ADS.slice(0, 12))}`
     };
 
@@ -1112,7 +1123,57 @@ subRoutes.forEach((route) => {
       </main>`;
   }
 
-  routeHtml = routeHtml.replace(/<div id="root">[\s\S]*?(?=<\/body>)/, `<div id="root">${rootInnerHtml.trim()}</div>\n  `);
+  const preFooterNavHtml = `
+    <footer class="max-w-6xl mx-auto mt-8 pt-6 pb-8 px-4 border-t border-slate-200 text-xs text-slate-600">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+        <div>
+          <strong class="block text-slate-900 mb-1.5 uppercase tracking-wider text-[11px]">Categories</strong>
+          <ul class="space-y-1">
+            <li><a href="/call-girls/" class="hover:text-amber-700">Call Girls in Noida</a></li>
+            <li><a href="/vip-escorts/" class="hover:text-amber-700">VIP Escorts Noida</a></li>
+            <li><a href="/russian-escorts/" class="hover:text-amber-700">Russian Escorts</a></li>
+            <li><a href="/transsexual/" class="hover:text-amber-700">TS Companions</a></li>
+            <li><a href="/adult-meetings/" class="hover:text-amber-700">Adult Meetings</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong class="block text-slate-900 mb-1.5 uppercase tracking-wider text-[11px]">Prime Noida Sectors</strong>
+          <ul class="space-y-1">
+            <li><a href="/area/sector-18/" class="hover:text-amber-700">Sector 18 Noida</a></li>
+            <li><a href="/area/sector-62/" class="hover:text-amber-700">Sector 62 Noida</a></li>
+            <li><a href="/area/sector-50/" class="hover:text-amber-700">Sector 50 Noida</a></li>
+            <li><a href="/area/sector-137/" class="hover:text-amber-700">Sector 137 Expressway</a></li>
+            <li><a href="/area/pari-chowk/" class="hover:text-amber-700">Pari Chowk Greater Noida</a></li>
+            <li><a href="/noida-areas/" class="font-bold text-amber-700 hover:underline">All 18 NCR Sectors →</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong class="block text-slate-900 mb-1.5 uppercase tracking-wider text-[11px]">Guides &amp; Booking</strong>
+          <ul class="space-y-1">
+            <li><a href="/" class="hover:text-amber-700">Home Directory</a></li>
+            <li><a href="/noida-escorts/" class="hover:text-amber-700">2026 Rate Card</a></li>
+            <li><a href="/booking/" class="hover:text-amber-700">24/7 COD Booking</a></li>
+            <li><a href="/safety-guide/" class="hover:text-amber-700">Anti-Scam Safety Guide</a></li>
+            <li><a href="/blog/" class="font-bold text-amber-700 hover:underline">Noida Blog &amp; Hotel Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong class="block text-slate-900 mb-1.5 uppercase tracking-wider text-[11px]">Portal &amp; Support</strong>
+          <ul class="space-y-1">
+            <li><a href="/gallery/" class="hover:text-amber-700">Real Photo Gallery</a></li>
+            <li><a href="/faq/" class="hover:text-amber-700">Frequently Asked Questions</a></li>
+            <li><a href="/about/" class="hover:text-amber-700">About Escorts Hub Noida</a></li>
+            <li><a href="/contact/" class="hover:text-amber-700">Contact &amp; Helpline</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <span>${BRAND} • 24/7 Helpline: <strong>${PHONE}</strong></span>
+        <span>Strictly 18+ Verified Adults • Cash on Delivery</span>
+      </div>
+    </footer>`;
+
+  routeHtml = routeHtml.replace(/<div id="root">[\s\S]*?(?=<\/body>)/, `<div id="root">${rootInnerHtml.trim()}\n${preFooterNavHtml}\n</div>\n  `);
   fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml, 'utf8');
   count++;
 });

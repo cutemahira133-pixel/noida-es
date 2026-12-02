@@ -35,7 +35,7 @@ export const AdDetailPage: React.FC = () => {
   const matchedAd = allAds.find((a) => a.slug === slug && a.categorySlug === category && a.localitySlug === locality);
   const ad = matchedAd || allAds[0];
   const uniqueImages = Array.from(new Set(ad.images || []));
-  const [selectedImage, setSelectedImage] = useState<string>(uniqueImages[0] || '/ecj-mark.svg');
+  const [selectedImage, setSelectedImage] = useState<string>(uniqueImages[0] || '/favicon-96x96.png');
 
   useEffect(() => {
     if (uniqueImages.length > 0) {
