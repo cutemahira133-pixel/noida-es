@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import NewsFooter from '@/components/layout/NewsFooter';
 import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import AgeVerificationModal from '@/components/common/AgeVerificationModal';
+import VisitorCookieManager from '@/components/common/VisitorCookieManager';
 import WatermarkBackground from '@/components/common/WatermarkBackground';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
 
@@ -35,7 +36,6 @@ const CityLanding = lazy(() => import('@/pages/CityLanding'));
 const MasterSeoPillarPage = lazy(() => import('@/pages/MasterSeoPillarPage'));
 import { PAGES_CONTENT } from '@/pages/serviceContent';
 
-import { secureAPI } from '@/services/api';
 import { trackVisitorAndNotifyAdmin } from '@/services/VisitorPushNotifier';
 import { initSecurityShield } from '@/services/securityShield';
 import { trackPageView } from '@/services/analytics';
@@ -100,13 +100,6 @@ const AppContent: React.FC = () => {
     }
 
     initSecurityShield();
-
-    // Defer non-critical background tracking by 3.5s to unblock slow network rendering
-    const bgTimer = setTimeout(() => {
-      secureAPI.trackVisit().catch(() => {});
-    }, 3500);
-
-    return () => clearTimeout(bgTimer);
   }, []);
 
   return (
@@ -182,6 +175,7 @@ const AppContent: React.FC = () => {
           <NewsFooter />
           <WhatsAppButton />
           <AgeVerificationModal />
+          <VisitorCookieManager />
         </div>
       </div>
     </ErrorBoundary>

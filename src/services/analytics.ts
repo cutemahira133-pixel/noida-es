@@ -4,62 +4,10 @@
  * Automatically records Pageviews, Calls, and WhatsApp events both to GA4 and to Hostinger internal database.
  */
 
-export const GA_MEASUREMENT_ID = (import.meta.env?.VITE_GA_MEASUREMENT_ID as string) || 'G-95BL336T63';
-
-const LOCAL_STORAGE_BACKUP_KEY = 'noida_spa_internal_events_backup';
+export const GA_MEASUREMENT_ID = (import.meta.env?.VITE_GA_MEASUREMENT_ID as string) || 'GTM-KD3634GF';
 
 /**
- * Send background event payload to Hostinger internal endpoint /api/track.php
- */
-const sendHostingerEvent = (event: 'pageview' | 'whatsapp' | 'call', page: string, source: string = 'direct', locality: string = '') => {
-  try {
-    const payload = {
-      event,
-      page: page || window.location.pathname,
-      source,
-      locality,
-      timestamp: new Date().toISOString(),
-    };
-
-    // 1. Try Beacon API (ideal for page navigation)
-    if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-      const sent = navigator.sendBeacon('/api/track.php', blob);
-      if (sent) return;
-    }
-
-    // 2. Fallback to standard fetch
-    if (typeof fetch !== 'undefined') {
-      fetch('/api/track.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      }).catch(() => {
-        // Fallback local storage logging for offline/dev
-        saveLocalEventBackup(payload);
-      });
-    }
-  } catch {
-    // Fail silently to never impact user experience
-  }
-};
-
-/** Save local backup for dev / offline testing */
-const saveLocalEventBackup = (payload: any) => {
-  try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_BACKUP_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    list.push({ ...payload, id: 'ev_' + Date.now() });
-    if (list.length > 500) list.shift();
-    localStorage.setItem(LOCAL_STORAGE_BACKUP_KEY, JSON.stringify(list));
-  } catch {
-    // ignore
-  }
-};
-
-/**
- * Track SPA Page View in GA4 + Hostinger Internal DB
+ * Track Page View in Google Tag Manager / gtag
  */
 export const trackPageView = (url: string, title?: string): void => {
   try {
