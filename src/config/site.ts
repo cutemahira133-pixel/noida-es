@@ -51,7 +51,7 @@ export const CONTACT = {
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   directReviewLink: 'https://www.google.com/maps/search/?api=1&query=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301',
   embedMapSrc: 'https://www.google.com/maps?q=Sector+18%2C+Noida%2C+Uttar+Pradesh+201301&output=embed',
-  geo: { lat: '28.5708', lng: '77.3211' },
+  geo: { lat: '28.5708', lng: '77.3261' },
 } as const;
 
 // ── 3. VIP Companion Services List ───────────────────────────

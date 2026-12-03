@@ -39,10 +39,8 @@ export const getLiveBlogs = (referenceTime: Date = new Date()): BlogPost[] => {
 export const getLiveBlogBySlug = (slug: string, referenceTime: Date = new Date()): BlogPost | undefined => {
   const live = getLiveBlogs(referenceTime);
   const found = live.find((b) => b.slug === slug || b.id === slug);
-  if (found) return found;
-
-  // Fallback check against all scheduled in case of direct preview
-  return SCHEDULED_BLOGS.find((b) => b.slug === slug || b.id === slug);
+  // Never expose a time-gated post through a direct URL before its scheduled release.
+  return found;
 };
 
 export const getUpcomingScheduledBlogs = (count = 4, referenceTime: Date = new Date()): BlogPost[] => {

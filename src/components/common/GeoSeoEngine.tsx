@@ -14,8 +14,8 @@ const GeoSeoEngine: React.FC = () => {
     const matchedKey = segments.find((s) => Boolean(NOIDA_AREA_COORDINATES[s]));
     const areaCoord = matchedKey ? NOIDA_AREA_COORDINATES[matchedKey] : null;
 
-    const lat = areaCoord ? String(areaCoord.lat) : '28.5355';
-    const lng = areaCoord ? String(areaCoord.lng) : '77.3910';
+    const lat = areaCoord ? String(areaCoord.lat) : '28.5708';
+    const lng = areaCoord ? String(areaCoord.lng) : '77.3261';
     const placename = areaCoord
       ? `${areaCoord.name}, Noida NCR, India`
       : 'Noida, Gautam Buddha Nagar, Uttar Pradesh, India';

@@ -971,7 +971,23 @@ subRoutes.forEach((route) => {
             name: BRAND,
             telephone: `+91${PHONE_CLEAN}`
           },
-          areaServed: { '@type': 'City', name: `${ad.locality}, Noida` }
+          areaServed: { '@type': 'City', name: `${ad.locality}, Noida` },
+          ...(Array.isArray(ad.reviews) && ad.reviews.length > 0 ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: (ad.reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / ad.reviews.length).toFixed(1),
+              reviewCount: ad.reviews.length,
+              bestRating: 5,
+              worstRating: 1
+            },
+            review: ad.reviews.map((review) => ({
+              '@type': 'Review',
+              author: { '@type': 'Person', name: review.author },
+              datePublished: review.date,
+              reviewBody: review.comment,
+              reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 }
+            }))
+          } : {})
         },
         {
           '@type': 'BreadcrumbList',

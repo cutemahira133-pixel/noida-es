@@ -157,7 +157,7 @@ export const buildFullPageSchema = (opts: FullPageSchemaOptions): Record<string,
       geo: {
         '@type': 'GeoCoordinates',
         latitude: 28.5708,
-        longitude: 77.3260
+        longitude: 77.3261
       },
       areaServed: areas.map((name) => ({ '@type': 'Place', name })),
       openingHoursSpecification: [

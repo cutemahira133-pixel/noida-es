@@ -249,8 +249,8 @@ export const Home: React.FC = () => {
         },
         'geo': {
           '@type': 'GeoCoordinates',
-          'latitude': '28.5355',
-          'longitude': '77.3910'
+          'latitude': '28.5708',
+          'longitude': '77.3261'
         },
         'openingHoursSpecification': {
           '@type': 'OpeningHoursSpecification',
