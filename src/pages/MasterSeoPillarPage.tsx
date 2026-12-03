@@ -102,7 +102,7 @@ export const MasterSeoPillarPage: React.FC<MasterSeoPillarPageProps> = ({ target
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": "28.5708",
-          "longitude": "77.3271"
+          "longitude": "77.3261"
         },
         "aggregateRating": {
           "@type": "AggregateRating",

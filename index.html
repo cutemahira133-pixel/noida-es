@@ -18,12 +18,30 @@
       })();
     </script>
 
-    <!-- Google Tag Manager (GTM-KD3634GF) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KD3634GF"></script>
+    <!-- Defer analytics until the browser is idle or the visitor interacts. -->
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      (function () {
+        var loaded = false;
+        function loadGtm() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KD3634GF';
+          document.head.appendChild(script);
+          ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (eventName) {
+            window.removeEventListener(eventName, loadGtm, { passive: true });
+          });
+        }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (eventName) {
+          window.addEventListener(eventName, loadGtm, { once: true, passive: true });
+        });
+        if ('requestIdleCallback' in window) window.requestIdleCallback(loadGtm, { timeout: 4000 });
+        else window.setTimeout(loadGtm, 2500);
+      })();
     </script>
 
     <!-- PRIMARY SEO META TAGS — CLEAN UNIQUE HOME TITLE -->
@@ -58,11 +76,11 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <!-- GEO / LOCAL SEO META TAGS (Noida Coordinates 28.5355, 77.3910) -->
+    <!-- GEO / LOCAL SEO META TAGS (Noida Coordinates 28.5708, 77.3261) -->
     <meta name="geo.region" content="IN-UP" />
     <meta name="geo.placename" content="Noida, Gautam Buddha Nagar, Uttar Pradesh, India" />
-    <meta name="geo.position" content="28.5355;77.3910" />
-    <meta name="ICBM" content="28.5355, 77.3910" />
+    <meta name="geo.position" content="28.5708;77.3261" />
+    <meta name="ICBM" content="28.5708, 77.3261" />
 
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website" />
@@ -93,7 +111,9 @@
     <link rel="alternate" type="application/rss+xml" title="Escorts Hub Noida RSS Feed" href="https://wenoidaescorts.com/rss.xml" />
     <link rel="alternate" type="application/atom+xml" title="Escorts Hub Noida Atom Feed" href="https://wenoidaescorts.com/atom.xml" />
 
-    <!-- Fonts loaded self-hosted from /fonts/*.woff2 via bundled CSS (zero external font latency) -->
+    <!-- Self-hosted font preloads reduce render-blocking text paint. -->
+    <link rel="preload" href="/fonts/montserrat-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Safe Speculation Rules (Only pre-renders verified directory routes) -->
     <script type="speculationrules">
@@ -146,8 +166,8 @@
           },
           "geo": {
             "@type": "GeoCoordinates",
-            "latitude": "28.5355",
-            "longitude": "77.3910"
+            "latitude": "28.5708",
+            "longitude": "77.3261"
           },
           "areaServed": [
             "Sector 18 Noida", "Sector 62 Noida", "Sector 50 Noida", "Sector 137 Noida",
