@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   MapPin, 
@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 import { NOIDA_AREAS_DATA, getNoidaAreaDetail, getAllAreaKeywords } from '@/data/noidaAreasData';
-import { INITIAL_CLASSIFIED_ADS } from '@/config/portalData';
+import { getRankedCompanionsByArea, NOIDA_AREA_COORDINATES } from '@/config/portalData';
 import AdCard from '@/components/common/AdCard';
 import SEO from '@/components/common/SEO';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
@@ -31,18 +31,24 @@ export const CityLanding: React.FC = () => {
   const area = slug ? getNoidaAreaDetail(slug) : undefined;
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
+  // Filter & rank verified girl photo profiles by GPS proximity (< 2 km local first, then nearest sectors)
+  const localAds = useMemo(() => {
+    if (!area) return [];
+    return getRankedCompanionsByArea(area.slug, undefined, 6.5).slice(0, 12);
+  }, [area]);
+
   if (!area) {
     return <Navigate to="/" replace />;
   }
 
-  // Filter verified classified ads for this locality
-  const localAds = INITIAL_CLASSIFIED_ADS.filter(ad => ad.localitySlug === area.slug);
+  const areaCoords = NOIDA_AREA_COORDINATES[area.slug];
+  const areaPincode = areaCoords?.pincode || '201301';
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIdx(openFaqIdx === idx ? null : idx);
   };
 
-  // Structured Data (FAQPage + LocalBusiness + BreadcrumbList)
+  // Structured Data (LocalBusiness + ItemList of Verified Girl Profiles + FAQPage + BreadcrumbList)
   const canonicalUrl = `${BRAND.domain}/area/${area.slug}/`;
   const schema = {
     '@context': 'https://schema.org',
@@ -54,7 +60,7 @@ export const CityLanding: React.FC = () => {
         description: area.metaDescription,
         url: canonicalUrl,
         telephone: `+91${CONTACT.phone}`,
-        image: BRAND.ogImage,
+        image: localAds[0]?.images?.[0] ? `${BRAND.domain}${localAds[0].images[0]}` : BRAND.ogImage,
         priceRange: '₹2,500 - ₹20,000',
         paymentAccepted: 'Cash, UPI',
         currenciesAccepted: 'INR',
@@ -63,7 +69,7 @@ export const CityLanding: React.FC = () => {
           streetAddress: area.landmarks.join(', '),
           addressLocality: area.name,
           addressRegion: 'Uttar Pradesh',
-          postalCode: '201301',
+          postalCode: areaPincode,
           addressCountry: 'IN'
         },
         geo: {
@@ -82,6 +88,19 @@ export const CityLanding: React.FC = () => {
           ratingValue: '4.95',
           reviewCount: '128'
         }
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${canonicalUrl}#profiles`,
+        name: `Verified Escorts & Real Photo Companions in ${area.name}`,
+        numberOfItems: localAds.length,
+        itemListElement: localAds.map((ad, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: ad.title,
+          url: `${BRAND.domain}/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`,
+          image: ad.images?.[0] ? `${BRAND.domain}${ad.images[0]}` : BRAND.ogImage,
+        })),
       },
       {
         '@type': 'FAQPage',
@@ -211,15 +230,15 @@ export const CityLanding: React.FC = () => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12">
 
-        {/* 1. Verified Model Classifieds for this Area */}
+        {/* 1. Verified Girl Photo Profiles Ranked by Proximity (< 2 km local + nearby) */}
         <section>
           <div className="flex items-center justify-between mb-6">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 uppercase tracking-wider mb-1">
-                <Flame size={14} /> 100% Real Photo Verified
+                <Flame size={14} /> 100% Real Girl Photos • Ranked by GPS Proximity (&lt; 2 km Radius First)
               </div>
               <h2 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                Verified Companions in {area.name}
+                Verified Companions &amp; Girl Photos in {area.name}
               </h2>
             </div>
             <a
@@ -234,8 +253,56 @@ export const CityLanding: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
             {localAds.map((ad, idx) => (
-              <AdCard key={ad.id} ad={ad} featured={idx < 2} />
+              <AdCard key={ad.id} ad={ad} featured={idx < 2} distanceBadge={ad.distanceLabel} />
             ))}
+          </div>
+        </section>
+
+        {/* 1b. Hyperlocal Metro, Landmark & Hotel Distance Matrix */}
+        <section className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm">
+          <div className="mb-4">
+            <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">
+              Hyperlocal Dispatch Reach • PIN {areaPincode}
+            </span>
+            <h2 className="text-lg sm:text-2xl font-black text-slate-900">
+              {area.name} Metro, Landmark &amp; Hotel Distance Matrix
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b-2 border-slate-200 text-slate-900 font-black">
+                  <th className="py-2.5 pr-4">Transit / Landmark Hub</th>
+                  <th className="py-2.5 px-4">Type</th>
+                  <th className="py-2.5 px-4">Outcall ETA</th>
+                  <th className="py-2.5 pl-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-2.5 pr-4 font-bold text-slate-900">{area.metro}</td>
+                  <td className="py-2.5 px-4">Nearest Metro</td>
+                  <td className="py-2.5 px-4 font-semibold text-emerald-700">10–15 Mins</td>
+                  <td className="py-2.5 pl-4">Active 24/7</td>
+                </tr>
+                {area.hotels.map((h, i) => (
+                  <tr key={i}>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">{h.name}</td>
+                    <td className="py-2.5 px-4">{h.stars}</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">{area.eta}</td>
+                    <td className="py-2.5 pl-4">COD Verified</td>
+                  </tr>
+                ))}
+                {area.landmarks.slice(0, 2).map((lm, i) => (
+                  <tr key={`lm-${i}`}>
+                    <td className="py-2.5 pr-4 font-semibold text-slate-800">{lm}</td>
+                    <td className="py-2.5 px-4">Commercial Landmark</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">{area.eta}</td>
+                    <td className="py-2.5 pl-4">Fast Pickup</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 

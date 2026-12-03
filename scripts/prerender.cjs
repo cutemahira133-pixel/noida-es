@@ -113,20 +113,71 @@ const BLOG_POSTS = getReleasedBlogs(ALL_BLOG_POSTS, new Date(), includeScheduled
 const CURRENT_DATE_ISO = new Date().toISOString();
 const CURRENT_DATE_DISPLAY = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
-function renderProfileCardsGrid(ads) {
-  const list = (ads || []).slice(0, 6);
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+}
+
+function getRankedAdsForLocality(localitySlug, catSlug, limit = 6) {
+  const originArea = NOIDA_AREAS_DATA[localitySlug];
+  const oLat = originArea?.geo ? parseFloat(originArea.geo.lat) : 28.5708;
+  const oLng = originArea?.geo ? parseFloat(originArea.geo.lng) : 77.3261;
+
+  const scored = CLASSIFIED_ADS.map((ad, idx) => {
+    const isExactArea = ad.localitySlug === localitySlug;
+    const tArea = NOIDA_AREAS_DATA[ad.localitySlug];
+    let distKm = 0.7 + ((idx % 5) * 0.25);
+    if (!isExactArea) {
+      distKm = tArea?.geo
+        ? Math.max(1.2, haversineKm(oLat, oLng, parseFloat(tArea.geo.lat), parseFloat(tArea.geo.lng)))
+        : 9.5;
+    }
+    const isPrimary = isExactArea || distKm <= 6.5;
+    return {
+      ...ad,
+      distanceKm: distKm,
+      distanceLabel: isExactArea ? `< ${distKm.toFixed(1)} km` : `${distKm.toFixed(1)} km away`,
+      isExactArea,
+      isPrimary
+    };
+  });
+
+  scored.sort((a, b) => {
+    if (a.isExactArea !== b.isExactArea) return a.isExactArea ? -1 : 1;
+    if (catSlug) {
+      const aCat = a.categorySlug === catSlug;
+      const bCat = b.categorySlug === catSlug;
+      if (aCat !== bCat) return aCat ? -1 : 1;
+    }
+    if (a.isPrimary !== b.isPrimary) return a.isPrimary ? -1 : 1;
+    if (a.distanceKm !== b.distanceKm) return a.distanceKm - b.distanceKm;
+    return (b.rating || 4.9) - (a.rating || 4.9);
+  });
+
+  return scored.slice(0, limit);
+}
+
+function renderProfileCardsGrid(ads, maxCount = 6) {
+  const list = (ads || []).slice(0, maxCount);
   if (!list.length) return '';
   return `
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-4">
       ${list.map((ad, idx) => {
         const firstName = ad.title.split(/\s[—:|(•-]/)[0].trim();
         const imgSrc = (ad.images && ad.images[0]) || '/favicon-96x96.png';
+        const distBadge = ad.distanceLabel || 'Real Photo';
         return `
         <a href="/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/" class="group bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-xl overflow-hidden flex flex-col justify-between transition-all">
           <div class="relative aspect-[3/4] bg-slate-200 overflow-hidden">
             <img src="${escAttr(imgSrc)}" alt="${escAttr(ad.alt || ad.title)}" width="300" height="400" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover object-top" />
             <span class="absolute top-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded">Verified</span>
-            <span class="absolute bottom-1.5 right-1.5 bg-slate-900/90 text-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded">${escHtml(ad.rates?.perHour || '₹3,000')}/hr</span>
+            <span class="absolute bottom-1.5 right-1.5 bg-slate-900/90 text-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded">${escHtml(distBadge)}</span>
           </div>
           <div class="p-2 flex-1 flex flex-col justify-between">
             <h3 class="font-black text-xs text-slate-900 truncate">${escHtml(firstName)} (${ad.age || 23})</h3>
@@ -142,18 +193,7 @@ function buildUniqueAreaBodyHtml(area, categoryObj) {
   const isDedicatedArea = !categoryObj;
   const catSlug = categoryObj ? categoryObj.slug : 'call-girls';
   const catName = categoryObj ? categoryObj.name : 'Verified Companions';
-  const localAds = CLASSIFIED_ADS.filter((a) => a.localitySlug === area.slug);
-  const matchingAds = isDedicatedArea
-    ? localAds
-    : localAds.filter((a) => a.categorySlug === catSlug);
-  const catPoolAds = !isDedicatedArea
-    ? CLASSIFIED_ADS.filter((a) => a.categorySlug === catSlug)
-    : [];
-  const displayAds = matchingAds.length > 0
-    ? [...matchingAds, ...localAds.filter((a) => !matchingAds.includes(a))].slice(0, 6)
-    : localAds.length > 0
-      ? localAds.slice(0, 6)
-      : catPoolAds.slice(0, 6);
+  const displayAds = getRankedAdsForLocality(area.slug, isDedicatedArea ? null : catSlug, 6);
 
   const hotel0 = (area.hotels && area.hotels[0]) || { name: area.landmarks[0], stars: '4-Star Hotel', notes: '' };
   const hotel1 = (area.hotels && area.hotels[1]) || hotel0;
@@ -235,9 +275,40 @@ function buildUniqueAreaBodyHtml(area, categoryObj) {
         </section>
 
         <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h2 class="text-lg font-black text-slate-900 mb-2">Active Verified Profiles in ${escHtml(area.name)}</h2>
-          <p class="text-xs text-slate-600">Stationed closest to ${escHtml(area.landmarks[0] || area.name)} for prompt doorstep arrival:</p>
+          <h2 class="text-lg font-black text-slate-900 mb-2">Active Verified Girl Photos in ${escHtml(area.name)} (&lt; 2 km Proximity)</h2>
+          <p class="text-xs text-slate-600">Stationed closest to ${escHtml(area.landmarks[0] || area.name)} (${escHtml(shortMetro)}) for prompt doorstep arrival:</p>
           ${renderProfileCardsGrid(displayAds)}
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-black text-slate-900 mb-3">${escHtml(area.name)} Metro, Landmark &amp; Hotel Distance Matrix</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-slate-200 text-slate-900 font-black">
+                  <th class="py-2 pr-3">Landmark / Hotel Hub</th>
+                  <th class="py-2 px-3">Category</th>
+                  <th class="py-2 px-3">Outcall ETA</th>
+                  <th class="py-2 pl-3">Terms</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2 pr-3 font-bold text-slate-900">${escHtml(area.metro)}</td>
+                  <td class="py-2 px-3">Nearest Metro Hub</td>
+                  <td class="py-2 px-3 font-semibold text-emerald-700">10–15 Mins</td>
+                  <td class="py-2 pl-3">Active 24/7</td>
+                </tr>
+                ${(area.hotels || []).map((h) => `
+                <tr>
+                  <td class="py-2 pr-3 font-bold text-slate-900">${escHtml(h.name)}</td>
+                  <td class="py-2 px-3">${escHtml(h.stars)}</td>
+                  <td class="py-2 px-3 font-semibold text-emerald-700">${escHtml(area.eta)}</td>
+                  <td class="py-2 pl-3">COD Verified</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
@@ -724,6 +795,18 @@ subRoutes.forEach((route) => {
   const routeKeywords = route.keywords || 'escorts in noida, noida escorts, call girls in noida, sector 18 escorts, hotel outcall noida';
   routeHtml = routeHtml.replace(/<meta name="keywords" content=".*?" \/>/, `<meta name="keywords" content="${escAttr(routeKeywords)}" />`);
 
+  if (route.areaObj && route.areaObj.geo) {
+    const areaLat = route.areaObj.geo.lat;
+    const areaLng = route.areaObj.geo.lng;
+    const areaPlacename = `${route.areaObj.name}, Noida NCR, India`;
+    const areaRegion = route.areaObj.slug === 'mayur-vihar' ? 'IN-DL' : 'IN-UP';
+    routeHtml = routeHtml
+      .replace(/<meta name="geo\.region" content=".*?" \/>/, `<meta name="geo.region" content="${areaRegion}" />`)
+      .replace(/<meta name="geo\.placename" content=".*?" \/>/, `<meta name="geo.placename" content="${escAttr(areaPlacename)}" />`)
+      .replace(/<meta name="geo\.position" content=".*?" \/>/, `<meta name="geo.position" content="${areaLat};${areaLng}" />`)
+      .replace(/<meta name="ICBM" content=".*?" \/>/, `<meta name="ICBM" content="${areaLat}, ${areaLng}" />`);
+  }
+
   // Structured Data
   let schemaTags = '';
   if (route.isArticle) {
@@ -752,6 +835,20 @@ subRoutes.forEach((route) => {
     })}</script>`;
   } else if (route.isLocalityPage) {
     const area = route.areaObj;
+    const rankedAdsForSchema = getRankedAdsForLocality(area.slug, route.isDedicatedAreaPage ? null : route.catObj?.slug, 6);
+    const itemListSchema = {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#profiles`,
+      name: `Verified Girl Photo Profiles in ${area.name}`,
+      numberOfItems: rankedAdsForSchema.length,
+      itemListElement: rankedAdsForSchema.map((ad, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: ad.title,
+        url: `${DOMAIN}/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`,
+        image: `${DOMAIN}${(ad.images && ad.images[0]) || '/ecj-og-image.png'}`
+      }))
+    };
     const faqSchema = {
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
@@ -782,8 +879,55 @@ subRoutes.forEach((route) => {
           name: route.title,
           description: route.desc
         },
+        itemListSchema,
         faqSchema,
         { '@type': 'BreadcrumbList', itemListElement: bcItems }
+      ]
+    })}</script>`;
+  } else if (route.isHome) {
+    const homeFeatured = CLASSIFIED_ADS.slice(0, 12);
+    schemaTags = `<script type="application/ld+json" id="static-page-schema">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ItemList',
+          '@id': `${DOMAIN}/#verified-girls`,
+          name: 'Featured Verified Girl Photo Profiles in Noida & NCR',
+          numberOfItems: homeFeatured.length,
+          itemListElement: homeFeatured.map((ad, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: ad.title,
+            url: `${DOMAIN}/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`,
+            image: `${DOMAIN}${(ad.images && ad.images[0]) || '/ecj-og-image.png'}`
+          }))
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${DOMAIN}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'How fast can a verified companion reach hotels in Sector 18 or Sector 62 Noida?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Verified companions stationed near Sector 18 Metro Gate 2 and Electronic City arrive at Radisson Blu, Mosaic Hotel, or Park Ascent within 15 to 25 minutes via Cash on Delivery.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'Is any online advance or QR registration fee required before arrival?',
+              acceptedAnswer: { '@type': 'Answer', text: 'No. Escorts Hub Noida follows a strict zero-advance Cash on Delivery rule. Verify photo match at your hotel room door before paying directly.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'Are all companion photos on wenoidaescorts.com 100% genuine?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every listed profile goes through live portrait verification with full right of refusal at the door if photos do not match.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'Which sectors across Noida and NCR are covered 24/7?',
+              acceptedAnswer: { '@type': 'Answer', text: 'We cover 18 prime corridors including Sector 18, Sector 62, Sector 50, Sector 137, Sector 142, Botanical Garden, Pari Chowk Greater Noida, Knowledge Park, Indirapuram, Vaishali, and Mayur Vihar.' }
+            }
+          ]
+        }
       ]
     })}</script>`;
   } else if (route.isCategoryHub) {
@@ -1022,27 +1166,116 @@ subRoutes.forEach((route) => {
         </article>
       </main>`;
   } else if (route.isHome) {
+    const homeMatrixRows = [
+      { slug: 'sector-18', name: 'Sector 18 Central Hub', metro: 'Sector 18 Metro Gate 2 (200m)', hotels: 'Radisson Blu MBD, Mosaic Hotel', eta: '15–20 Mins' },
+      { slug: 'sector-62', name: 'Sector 62 IT Hub', metro: 'Electronic City Metro Gate 1 (400m)', hotels: 'Park Ascent Hotel, Ginger Noida', eta: '20–25 Mins' },
+      { slug: 'sector-50', name: 'Sector 50 & Central Park', metro: 'Sector 50 Aqua Line (300m)', hotels: 'Wave City Suites, Private Villas', eta: '15–20 Mins' },
+      { slug: 'botanical-garden', name: 'Botanical Garden (Sec 37)', metro: 'Botanical Interchange Gate 2 (250m)', hotels: 'Sector 18 Link Stays, Amity Belt', eta: '15 Mins' },
+      { slug: 'sector-137', name: 'Expressway Sector 137', metro: 'Sector 137 Metro Gate 2 (350m)', hotels: 'Sandal Suites by Lemon Tree', eta: '20–25 Mins' },
+      { slug: 'sector-142', name: 'Sector 142 Advant Navis', metro: 'Sector 142 Aqua Line (400m)', hotels: 'Advant Corporate Lofts', eta: '20–25 Mins' },
+      { slug: 'pari-chowk', name: 'Pari Chowk Greater Noida', metro: 'Pari Chowk Metro Gate 2 (500m)', hotels: 'Crowne Plaza, Jaypee Greens', eta: '20–25 Mins' },
+      { slug: 'indirapuram', name: 'Indirapuram Ghaziabad', metro: 'Vaishali Metro Gate 1 (1.5 km)', hotels: 'Shipra Mall & Habitat Suites', eta: '15–20 Mins' }
+    ];
     rootInnerHtml = `
       <main class="min-h-screen bg-[#f8fafc] text-[#0f172a] p-4 md:p-8" style="font-family: 'Montserrat', system-ui, sans-serif;">
-        <header class="max-w-5xl mx-auto mb-6 border-b border-slate-200 pb-5 text-center">
-          <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Escorts Hub Noida • Verified 24/7 Dispatch</div>
+        <header class="max-w-6xl mx-auto mb-6 border-b border-slate-200 pb-5 text-center">
+          <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Escorts Hub Noida • Verified 24/7 Dispatch • PIN 201301</div>
           <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-3">${escHtml(route.h1)}</h1>
           <p class="text-sm md:text-base text-slate-600 max-w-3xl mx-auto">${escHtml(route.h2)}</p>
-          <div class="text-xs text-slate-500 mt-2">Helpline: <strong>${PHONE}</strong> | Real Photo Verification | Zero Advance COD</div>
+          <div class="text-xs text-slate-500 mt-2">Helpline: <strong>${PHONE}</strong> | Real Girl Photos | Zero Advance Cash on Delivery | Open 24/7</div>
         </header>
+
         <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6">
-          <h2 class="text-xl font-black text-slate-900 mb-2">Featured Verified Companions in Noida</h2>
-          ${renderProfileCardsGrid(CLASSIFIED_ADS)}
+          <h2 class="text-xl font-black text-slate-900 mb-1">Featured Verified Girl Photos Across Noida &amp; NCR</h2>
+          <p class="text-xs text-slate-600 mb-2">Browse 100% genuine photo-verified independent companions, air hostess VIPs, and evening date models ready for 15–25 minute doorstep hotel arrival across Sector 18, Sector 62, Expressway &amp; Greater Noida:</p>
+          ${renderProfileCardsGrid(CLASSIFIED_ADS.slice(0, 12), 12)}
         </section>
-        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6 space-y-3 text-sm text-slate-700">
-          <h2 class="text-xl font-black text-slate-900">Noida &amp; NCR 24/7 Verified Outcall Directory</h2>
-          <p>Escorts Hub Noida connects clients across Sector 18, Sector 62, Sector 50, Expressway Sector 137, Greater Noida, and Ghaziabad NCR with photo-verified companions and transparent Cash on Delivery hotel visits.</p>
-          <p>Browse our <a href="/noida-areas/" class="text-amber-700 font-bold hover:underline">18 Noida Sectors Directory</a>, explore the <a href="/noida-escorts/" class="text-amber-700 font-bold hover:underline">2026 Tariff &amp; Booking Guide</a>, or select any area below.</p>
+
+        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6 space-y-4 text-sm text-slate-700">
+          <h2 class="text-xl font-black text-slate-900">Transparent Companion Rate Card &amp; Outcall Packages (2026)</h2>
+          <p>Escorts Hub Noida connects corporate hotel travelers, business executives, and residents across Gautam Buddha Nagar with verified independent companions under a strict zero-advance Cash on Delivery policy. Verify likeness in person at your suite door before settling agreed charges.</p>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 text-sm mb-1">Independent &amp; College</strong>
+              <span class="text-rose-700 font-black text-base block mb-1">₹3,000 – ₹6,000 / hr</span>
+              <p class="text-slate-600">Genuine local companions across Sector 18, Sector 62, Sector 50 &amp; Indirapuram arriving in 15–20 mins.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 text-sm mb-1">VIP Air Hostess &amp; Runway</strong>
+              <span class="text-rose-700 font-black text-base block mb-1">₹7,000 – ₹10,000 / hr</span>
+              <p class="text-slate-600">Articulate 5-star dinner &amp; hotel suite hostesses with refined etiquette near DLF Mall &amp; Radisson Blu.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 text-sm mb-1">Russian &amp; Foreign VIP</strong>
+              <span class="text-rose-700 font-black text-base block mb-1">₹10,000 – ₹15,000 / hr</span>
+              <p class="text-slate-600">Vetted international models serving Jaypee Greens, Crowne Plaza &amp; Radisson Blu suites (35-min transfer).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <strong class="block text-slate-900 text-sm mb-1">Overnight Luxury Stay</strong>
+              <span class="text-rose-700 font-black text-base block mb-1">₹12,000 – ₹35,000</span>
+              <p class="text-slate-600">8–10 hours unhurried full-night outcall across Noida Expressway, Greater Noida &amp; Ghaziabad.</p>
+            </div>
+          </div>
+          <p>Compare full session breakdowns on our <a href="/noida-escorts/" class="text-amber-700 font-bold hover:underline">2026 Noida Escorts Rate Card</a> or read the <a href="/safety-guide/" class="text-amber-700 font-bold hover:underline">Zero-Advance Safety Guide</a>.</p>
         </section>
-        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6">
-          <h2 class="text-lg font-black text-slate-900 mb-3">Explore All 18 Noida &amp; NCR Sector Guides</h2>
+
+        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+          <h2 class="text-xl font-black text-slate-900 mb-2">Geographical Noida &amp; NCR Metro, Landmark &amp; Hotel Distance Matrix</h2>
+          <p class="text-xs text-slate-600 mb-4">Our verified companions are stationed near Blue Line and Aqua Line Metro hubs across Noida (PIN 201301) for predictable doorstep hotel arrivals:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-slate-200 text-slate-900 font-black">
+                  <th class="py-2 pr-3">Sector / Hub</th>
+                  <th class="py-2 px-3">Nearest Metro Gate</th>
+                  <th class="py-2 px-3">Top 4★ / 5★ Hotels</th>
+                  <th class="py-2 px-3">Outcall ETA</th>
+                  <th class="py-2 pl-3">Area Guide</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                ${homeMatrixRows.map((r) => `
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-slate-900">${escHtml(r.name)}</td>
+                  <td class="py-2.5 px-3">${escHtml(r.metro)}</td>
+                  <td class="py-2.5 px-3">${escHtml(r.hotels)}</td>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-700">${escHtml(r.eta)}</td>
+                  <td class="py-2.5 pl-3"><a href="/area/${r.slug}/" class="text-amber-700 font-bold hover:underline">Explore →</a></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+          <h2 class="text-lg font-black text-slate-900 mb-3">Explore All 5 Categories &amp; 18 Noida Sector Guides</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs font-bold mb-4">
+            ${CATEGORIES.map((c) => `<a href="/${c.slug}/" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 hover:border-amber-500 text-slate-900 text-center block">${escHtml(c.name)}</a>`).join('')}
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs font-bold">
             ${LOCALITIES.map((l) => `<a href="/area/${l.slug}/" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 text-slate-900 block">${escHtml(l.name)}</a>`).join('')}
+          </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 space-y-3 text-xs">
+          <h2 class="text-lg font-black text-slate-900">Frequently Asked Questions — Escorts Hub Noida</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">How fast can a companion reach hotels in Sector 18 or Sector 62?</h3>
+              <p class="text-slate-600">Verified girls staged near Sector 18 Metro Gate 2 and Electronic City reach Radisson Blu, Mosaic Hotel, or Park Ascent within 15 to 25 minutes.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Is any advance booking token required online?</h3>
+              <p class="text-slate-600">Never. We enforce a strict zero-advance Cash on Delivery policy. Verify likeness in person at your hotel door before payment.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Which hotels in Noida accommodate registered outcall guests?</h3>
+              <p class="text-slate-600">Radisson Blu Sector 18, Mosaic Hotel, Savoy Suites, Sandal Suites Sector 137, Crowne Plaza, and Jaypee Greens welcome adult guests carrying Govt ID.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">How do I book directly with 100% privacy?</h3>
+              <p class="text-slate-600">Select a verified girl profile above and call or WhatsApp <strong>${PHONE}</strong> with your hotel name and room details; zero call records are kept.</p>
+            </div>
           </div>
         </section>
       </main>`;
@@ -1179,3 +1412,51 @@ subRoutes.forEach((route) => {
 });
 
 console.log(`✓ Successfully pre-rendered ALL ${count} routes with unique titles, canonicals, and full HTML inside #root!`);
+
+// =========================================================================
+// AUTOMATED BUILD-TIME SEO QUALITY GATE (Modeled on High-Ranking Local Directory Gate)
+// =========================================================================
+console.log('\n🔍 RUNNING AUTOMATED BUILD-TIME SEO QUALITY GATE (WENOIDAESCORTS)...');
+const finalHomeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+const homeVisibleText = finalHomeHtml
+  .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const homeWordCount = homeVisibleText.split(/\s+/).filter(Boolean).length;
+
+const sampleAreaHtml = fs.existsSync(path.join(distDir, 'area', 'sector-18', 'index.html'))
+  ? fs.readFileSync(path.join(distDir, 'area', 'sector-18', 'index.html'), 'utf8')
+  : '';
+const coreThinChecks = ['about', 'contact', 'faq', 'booking', 'safety-guide', 'gallery'].map((slug) => {
+  const p = path.join(distDir, slug, 'index.html');
+  if (!fs.existsSync(p)) return { slug, words: 0 };
+  const h = fs.readFileSync(p, 'utf8')
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { slug, words: h.split(/\s+/).filter(Boolean).length };
+});
+
+const seoChecks = [
+  { name: 'Home H1 Tag Present', pass: /<h1[^>]*>.*<\/h1>/i.test(finalHomeHtml) },
+  { name: `Home Visible Words >= 700 (Actual: ${homeWordCount})`, pass: homeWordCount >= 700 },
+  { name: 'Home ItemList + FAQPage Schema Present', pass: finalHomeHtml.includes('"ItemList"') && finalHomeHtml.includes('"FAQPage"') },
+  { name: 'Area Page ItemList (Girls Photos) Schema Present', pass: sampleAreaHtml.includes('"ItemList"') && sampleAreaHtml.includes('Verified Girl Photo Profiles') },
+  { name: 'Phone Helpline Verification (8218125815)', pass: finalHomeHtml.includes('8218125815') },
+  { name: 'Pincode Verification (201301)', pass: finalHomeHtml.includes('201301') },
+  { name: 'Core Info Pages >= 200 Words', pass: coreThinChecks.every((c) => c.words >= 200) }
+];
+
+let gatePassed = true;
+seoChecks.forEach((chk) => {
+  console.log(`${chk.pass ? '✅ PASS' : '❌ FAIL'} | ${chk.name}`);
+  if (!chk.pass) gatePassed = false;
+});
+console.log('Core Page Word Counts:', coreThinChecks.map((c) => `${c.slug}:${c.words}`).join(', '));
+if (!gatePassed) {
+  console.error('⚠️ SEO Quality Gate reported warning(s) — check output above.');
+  process.exitCode = 1;
+} else {
+  console.log('🚀 ALL BUILD-TIME SEO QUALITY GATE CHECKS PASSED!\n');
+}

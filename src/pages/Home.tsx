@@ -33,6 +33,8 @@ import { NoidaSearchBar } from '@/components/common/NoidaSearchBar';
 import AdCard from '@/components/common/AdCard';
 import LiveActivityToast from '@/components/common/LiveActivityToast';
 import SimilarKeywordsCloud from '@/components/common/SimilarKeywordsCloud';
+import LandmarkReachGuide from '@/components/sections/LandmarkReachGuide';
+import GoogleAiOverviewSeo from '@/components/sections/GoogleAiOverviewSeo';
 
 const getCategoryIcon = (iconName: string) => {
   switch (iconName) {
@@ -283,6 +285,19 @@ export const Home: React.FC = () => {
             '@type': 'Answer',
             'text': faq.a
           }
+        }))
+      },
+      {
+        '@type': 'ItemList',
+        '@id': 'https://wenoidaescorts.com/#verified-girls',
+        'name': 'Featured Verified Girl Photo Profiles in Noida & NCR',
+        'numberOfItems': 12,
+        'itemListElement': INITIAL_CLASSIFIED_ADS.slice(0, 12).map((ad, idx) => ({
+          '@type': 'ListItem',
+          'position': idx + 1,
+          'name': ad.title,
+          'url': `https://wenoidaescorts.com/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`,
+          'image': ad.images?.[0] ? `https://wenoidaescorts.com${ad.images[0]}` : 'https://wenoidaescorts.com/ecj-og-image.png'
         }))
       }
     ]
@@ -549,12 +564,73 @@ export const Home: React.FC = () => {
             ))}
           </div>
 
+          <div className="mt-10 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
+            <div className="mb-3">
+              <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 block">
+                Geographical Reach &amp; Metro Proximity
+              </span>
+              <h3 className="text-lg sm:text-xl font-black text-slate-900">
+                Noida &amp; NCR Sector Outcall Distance Matrix
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b-2 border-slate-200 text-slate-900 font-black">
+                    <th className="py-2 pr-4">Sector / Corridor</th>
+                    <th className="py-2 px-4">Nearest Metro &amp; Landmarks</th>
+                    <th className="py-2 px-4">Outcall ETA</th>
+                    <th className="py-2 pl-4">Directory Guide</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700">
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Sector 18 Central Hub</td>
+                    <td className="py-2.5 px-4">Sector 18 Metro Gate 2, Radisson Blu, DLF Mall</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">15–20 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/sector-18/" className="text-amber-700 font-bold hover:underline">View Sector 18 →</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Sector 62 Electronic City</td>
+                    <td className="py-2.5 px-4">Electronic City Metro, Park Ascent, Stellar IT Park</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">20–25 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/sector-62/" className="text-amber-700 font-bold hover:underline">View Sector 62 →</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Sector 50 &amp; Botanical Garden</td>
+                    <td className="py-2.5 px-4">Sector 50 Aqua Line, Botanical Interchange Gate 2</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">15–20 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/sector-50/" className="text-amber-700 font-bold hover:underline">View Sector 50 →</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Noida Expressway (Sec 137 / 142)</td>
+                    <td className="py-2.5 px-4">Sandal Suites, Advant Navis, Felix Hospital</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">20–25 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/sector-137/" className="text-amber-700 font-bold hover:underline">View Sec 137 →</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Pari Chowk &amp; Knowledge Park</td>
+                    <td className="py-2.5 px-4">Crowne Plaza, Jaypee Greens, India Expo Mart</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">20–30 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/pari-chowk/" className="text-amber-700 font-bold hover:underline">View Pari Chowk →</Link></td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-bold text-slate-900">Indirapuram &amp; Vaishali</td>
+                    <td className="py-2.5 px-4">Vaishali Metro Gate 2, Shipra Mall, Habitat Centre</td>
+                    <td className="py-2.5 px-4 font-semibold text-emerald-700">15–20 Mins</td>
+                    <td className="py-2.5 pl-4"><Link to="/area/indirapuram/" className="text-amber-700 font-bold hover:underline">View Indirapuram →</Link></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className="text-center mt-6">
             <Link
               to="/noida-areas/"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 underline underline-offset-4"
             >
-              <Navigation size={13} /> View Comprehensive Noida & NCR Sector Index with Metro Stations
+              <Navigation size={13} /> View Comprehensive Noida &amp; NCR Sector Index with Metro Stations
             </Link>
           </div>
         </div>
@@ -788,6 +864,10 @@ export const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* ── 7b. LANDMARK REACH & AI OVERVIEW DIRECT ANSWERS ───────── */}
+      <LandmarkReachGuide />
+      <GoogleAiOverviewSeo />
 
       {/* ── 8. FINAL DUAL CALL-TO-ACTION SECTION ──────────────────── */}
       <section className="py-12 sm:py-16 bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950 text-white shadow-xl relative overflow-hidden">

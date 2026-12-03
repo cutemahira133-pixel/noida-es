@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   MapPin, 
@@ -27,7 +27,8 @@ import {
   INITIAL_CLASSIFIED_ADS, 
   ClassifiedAd,
   getCategoryBySlug,
-  getLocalityBySlug
+  getLocalityBySlug,
+  getRankedCompanionsByArea
 } from '@/config/portalData';
 import { getNoidaAreaDetail } from '@/data/noidaAreasData';
 import { generateLocalizedSeo } from '@/config/seoContentGenerator';
@@ -75,18 +76,21 @@ export const CategoryListingPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    let result = [...allAds];
+    if (currentLocality) {
+      const ranked = getRankedCompanionsByArea(
+        currentLocality.slug,
+        currentCategory?.slug,
+        6.5,
+        allAds
+      );
+      setFilteredAds(ranked.slice(0, 12));
+      return;
+    }
 
-    // Filter by category
+    let result = [...allAds];
     if (currentCategory && currentCategory.slug !== 'all') {
       result = result.filter((ad) => ad.categorySlug === currentCategory.slug);
     }
-
-    // Filter by locality
-    if (currentLocality) {
-      result = result.filter((ad) => ad.localitySlug === currentLocality.slug);
-    }
-
     setFilteredAds(result);
   }, [category, locality, allAds]);
 
@@ -130,6 +134,27 @@ export const CategoryListingPage: React.FC = () => {
 
   const seoData = generateLocalizedSeo(currentCategory, currentLocality);
 
+  const enrichedSchema = useMemo(() => {
+    const items = filteredAds.slice(0, 12).map((ad, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: ad.title,
+      url: `${BRAND.domain}/${ad.categorySlug}/${ad.localitySlug}/${ad.slug}/`,
+      image: ad.images?.[0] ? `${BRAND.domain}${ad.images[0]}` : BRAND.ogImage,
+    }));
+    const itemListNode = {
+      '@type': 'ItemList',
+      name: `${currentCategory.name} Verified Girl Photos in ${currentLocality ? currentLocality.name : 'Noida'}`,
+      numberOfItems: items.length,
+      itemListElement: items,
+    };
+    const base = seoData.schema as Record<string, any>;
+    if (base && Array.isArray(base['@graph'])) {
+      return { ...base, '@graph': [...base['@graph'], itemListNode] };
+    }
+    return [base, itemListNode].filter(Boolean);
+  }, [seoData.schema, filteredAds, currentCategory.name, currentLocality]);
+
   if (!isValidRoute) {
     return <Navigate to="/" replace />;
   }
@@ -147,7 +172,7 @@ export const CategoryListingPage: React.FC = () => {
       <SEO
         title={seoData.metaTitle}
         description={seoData.metaDescription}
-        schema={seoData.schema}
+        schema={enrichedSchema}
         keywords={seoData.keywords?.join(', ')}
       />
 
@@ -282,7 +307,7 @@ export const CategoryListingPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5">
             {filteredAds.map((ad, idx) => (
-              <AdCard key={ad.id} ad={ad} featured={idx < 4} />
+              <AdCard key={ad.id} ad={ad} featured={idx < 4} distanceBadge={(ad as any).distanceLabel} />
             ))}
           </div>
         </div>

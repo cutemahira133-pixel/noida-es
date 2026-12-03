@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, Navigation, Footprints, Train, Car, Clock, ShieldCheck, PhoneCall, ExternalLink, MessageCircle } from 'lucide-react';
 import { BRAND, CONTACT } from '@/config/site';
 
@@ -30,7 +31,9 @@ export const LandmarkReachGuide: React.FC = () => {
               <div className="inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] md:text-xs font-bold mb-1">
                 15 - 20 Mins Arrival
               </div>
-              <h3 className="text-xs md:text-lg font-bold text-white mb-1">Sector 18 Hub</h3>
+              <h3 className="text-xs md:text-lg font-bold text-white mb-1">
+                <Link to="/area/sector-18/" className="hover:text-amber-400 transition-colors">Sector 18 Hub</Link>
+              </h3>
               <p className="text-slate-400 text-[10px] md:text-xs leading-tight">
                 Radisson Blu, DLF Mall of India, Atta Market, and Sector 18 Metro Gate 2.
               </p>
@@ -46,7 +49,9 @@ export const LandmarkReachGuide: React.FC = () => {
               <div className="inline-block px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[9px] md:text-xs font-bold mb-1">
                 20 - 25 Mins Arrival
               </div>
-              <h3 className="text-xs md:text-lg font-bold text-white mb-1">Sector 62 IT Hub</h3>
+              <h3 className="text-xs md:text-lg font-bold text-white mb-1">
+                <Link to="/area/sector-62/" className="hover:text-amber-400 transition-colors">Sector 62 IT Hub</Link>
+              </h3>
               <p className="text-slate-400 text-[10px] md:text-xs leading-tight">
                 Park Ascent Hotel, Stellar IT Park, Electronic City Metro, and corporate suites.
               </p>
@@ -62,7 +67,9 @@ export const LandmarkReachGuide: React.FC = () => {
               <div className="inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] md:text-xs font-bold mb-1">
                 20 - 25 Mins Arrival
               </div>
-              <h3 className="text-xs md:text-lg font-bold text-white mb-1">Noida Expressway</h3>
+              <h3 className="text-xs md:text-lg font-bold text-white mb-1">
+                <Link to="/area/sector-137/" className="hover:text-amber-400 transition-colors">Noida Expressway</Link>
+              </h3>
               <p className="text-slate-400 text-[10px] md:text-xs leading-tight">
                 Advant Navis Sector 142, Felix Hospital Sector 137, and Sandal Suites.
               </p>
@@ -78,7 +85,9 @@ export const LandmarkReachGuide: React.FC = () => {
               <div className="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[9px] md:text-xs font-bold mb-1">
                 25 - 30 Mins Arrival
               </div>
-              <h3 className="text-xs md:text-lg font-bold text-white mb-1">Pari Chowk & Expo Mart</h3>
+              <h3 className="text-xs md:text-lg font-bold text-white mb-1">
+                <Link to="/area/pari-chowk/" className="hover:text-amber-400 transition-colors">Pari Chowk &amp; Expo Mart</Link>
+              </h3>
               <p className="text-slate-400 text-[10px] md:text-xs leading-tight">
                 India Expo Mart, Crowne Plaza, Jaypee Greens, and Knowledge Park resorts.
               </p>
@@ -92,9 +101,9 @@ export const LandmarkReachGuide: React.FC = () => {
             <div className="flex items-center justify-center md:justify-start gap-1.5 text-rose-400 font-semibold text-xs">
               <MapPin className="w-3.5 h-3.5" /> 24/7 Verified Service Desk
             </div>
-            <h4 className="text-sm md:text-xl font-bold text-white">
+            <h3 className="text-sm md:text-xl font-bold text-white">
               {BRAND.name} — Noida City Desk
-            </h4>
+            </h3>
             <p className="text-slate-400 text-[11px] md:text-sm max-w-xl">
               {CONTACT.address}
             </p>

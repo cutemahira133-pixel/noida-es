@@ -27,7 +27,8 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Environment variables (API keys — never commit these!)
+# Audit & env files
+audit/
 .env
 .env.local
 .env.*.local

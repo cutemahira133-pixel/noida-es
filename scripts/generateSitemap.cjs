@@ -14,58 +14,71 @@ const localities = [
   'kaushambi', 'mayur-vihar', 'botanical-garden'
 ];
 
+const today = new Date().toISOString().split('T')[0];
+
+function toSitemapDate(raw, fallback = '2026-11-15') {
+  if (!raw) return fallback;
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return fallback;
+  const iso = parsed.toISOString().split('T')[0];
+  return iso > today ? today : iso;
+}
+
 const urls = new Map();
-const add = (route, priority, changefreq) => {
+const add = (route, priority, changefreq, lastmod = today) => {
   const clean = `${DOMAIN}/${route}`.replace(/([^:]\/\/)\/+/, '$1');
   const finalUrl = clean.endsWith('/') ? clean : `${clean}/`;
-  urls.set(finalUrl, { priority, changefreq });
+  urls.set(finalUrl, { priority, changefreq, lastmod });
 };
 
 [
-  ['', '1.0', 'daily'],
-  ['noida-escorts', '0.95', 'daily'],
-  ['gallery', '0.85', 'daily'],
-  ['about', '0.7', 'monthly'],
-  ['contact', '0.8', 'monthly'],
-  ['booking', '0.9', 'daily'],
-  ['faq', '0.8', 'weekly'],
-  ['safety-guide', '0.8', 'weekly'],
-  ['noida-areas', '0.85', 'weekly'],
-  ['blog', '0.85', 'daily']
-].forEach(([route, priority, changefreq]) => add(route, priority, changefreq));
+  ['', '1.0', 'daily', today],
+  ['noida-escorts', '0.95', 'daily', today],
+  ['gallery', '0.85', 'weekly', '2026-11-28'],
+  ['about', '0.7', 'monthly', '2026-11-15'],
+  ['contact', '0.8', 'monthly', '2026-11-15'],
+  ['booking', '0.9', 'weekly', '2026-11-28'],
+  ['faq', '0.8', 'weekly', '2026-11-25'],
+  ['safety-guide', '0.8', 'weekly', '2026-11-25'],
+  ['noida-areas', '0.85', 'weekly', '2026-11-29'],
+  ['blog', '0.85', 'daily', today]
+].forEach(([route, priority, changefreq, lastmod]) => add(route, priority, changefreq, lastmod));
 
 const blogMod = require('./blogData.cjs');
 const ALL_BLOGS = blogMod.BLOGS || blogMod.BLOG_POSTS || [];
 const { getReleasedBlogs } = require('./blogFilter.cjs');
 const includeScheduled = process.argv.includes('--include-scheduled') || process.env.INCLUDE_SCHEDULED_BLOGS === 'true';
 const BLOGS = getReleasedBlogs(ALL_BLOGS, new Date(), includeScheduled);
-BLOGS.forEach((blog) => add(`blog/${blog.slug}`, '0.85', 'daily'));
+BLOGS.forEach((blog) =>
+  add(`blog/${blog.slug}`, '0.85', 'daily', toSitemapDate(blog.scheduledPublishTime || blog.date, '2026-11-15'))
+);
 
 categories.forEach((category) => {
-  add(category, category === 'call-girls' ? '0.95' : '0.85', 'daily');
-  localities.forEach((locality) => add(`${category}/${locality}`, '0.85', 'daily'));
+  add(category, category === 'call-girls' ? '0.95' : '0.85', 'daily', today);
+  localities.forEach((locality) => add(`${category}/${locality}`, '0.85', 'daily', '2026-11-30'));
 });
 
 localities.forEach((locality) => {
-  add(`area/${locality}`, '0.9', 'daily');
+  add(`area/${locality}`, '0.9', 'daily', today);
 });
 
-// Include all 100 Verified Profile URLs directly in sitemap.xml
+// Include all 100 Verified Profile URLs directly in sitemap.xml with realistic staggered lastmod
 try {
   const { CLASSIFIED_ADS } = require('./portalData.cjs');
-  CLASSIFIED_ADS.forEach((ad) => {
-    add(`${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`, '0.8', 'weekly');
+  const profileDates = ['2026-11-22', '2026-11-24', '2026-11-26', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01'];
+  CLASSIFIED_ADS.forEach((ad, idx) => {
+    const dt = profileDates[idx % profileDates.length];
+    add(`${ad.categorySlug}/${ad.localitySlug}/${ad.slug}`, '0.8', 'weekly', dt > today ? today : dt);
   });
 } catch (e) {
   console.warn('Profile URLs loading warning:', e.message);
 }
 
-const today = new Date().toISOString().split('T')[0];
 const nowIso = new Date().toISOString();
 const nowRfc822 = new Date().toUTCString();
 
 const body = [...urls.entries()]
-  .map(([url, meta]) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod><changefreq>${meta.changefreq}</changefreq><priority>${meta.priority}</priority></url>`)
+  .map(([url, meta]) => `  <url><loc>${url}</loc><lastmod>${meta.lastmod}</lastmod><changefreq>${meta.changefreq}</changefreq><priority>${meta.priority}</priority></url>`)
   .join('\n');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 

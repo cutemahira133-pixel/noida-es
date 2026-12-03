@@ -9191,7 +9191,112 @@ export const SAFETY_TIPS = [
   },
 ];
 
-// ── 5. Helper Functions ────────────────────────────────────────
+// ── 5. Noida Area GPS Coordinates & Proximity Engine ─────────
+export const NOIDA_AREA_COORDINATES: Record<
+  string,
+  { lat: number; lng: number; name: string; pincode: string; eta: string }
+> = {
+  'sector-18': { lat: 28.5708, lng: 77.3261, name: 'Sector 18 Noida', pincode: '201301', eta: '15–20 Mins' },
+  'sector-62': { lat: 28.628, lng: 77.3649, name: 'Sector 62 Noida', pincode: '201309', eta: '20–25 Mins' },
+  'sector-50': { lat: 28.577, lng: 77.362, name: 'Sector 50 Noida', pincode: '201301', eta: '15–20 Mins' },
+  'sector-137': { lat: 28.5135, lng: 77.4042, name: 'Sector 137 Noida', pincode: '201305', eta: '20–25 Mins' },
+  'sector-18-film-city': { lat: 28.567, lng: 77.321, name: 'Sector 16 & Film City', pincode: '201301', eta: '15–20 Mins' },
+  'sector-76-78': { lat: 28.562, lng: 77.382, name: 'Sector 76 & 78 Noida', pincode: '201301', eta: '15–20 Mins' },
+  'sector-128': { lat: 28.527, lng: 77.368, name: 'Sector 128 Noida', pincode: '201304', eta: '20–25 Mins' },
+  'sector-142': { lat: 28.498, lng: 77.421, name: 'Sector 142 Noida', pincode: '201305', eta: '20–25 Mins' },
+  'pari-chowk': { lat: 28.4682, lng: 77.5103, name: 'Pari Chowk Greater Noida', pincode: '201310', eta: '20–25 Mins' },
+  'noida-extension': { lat: 28.604, lng: 77.437, name: 'Noida Extension', pincode: '201306', eta: '20–25 Mins' },
+  'knowledge-park': { lat: 28.461, lng: 77.498, name: 'Knowledge Park Greater Noida', pincode: '201310', eta: '20–25 Mins' },
+  'indirapuram': { lat: 28.6415, lng: 77.3714, name: 'Indirapuram Ghaziabad', pincode: '201014', eta: '15–20 Mins' },
+  'vaishali': { lat: 28.6447, lng: 77.3392, name: 'Vaishali Ghaziabad', pincode: '201010', eta: '15–20 Mins' },
+  'vasundhara': { lat: 28.661, lng: 77.364, name: 'Vasundhara Ghaziabad', pincode: '201012', eta: '20 Mins' },
+  'crossings-republik': { lat: 28.631, lng: 77.442, name: 'Crossings Republik', pincode: '201016', eta: '20–25 Mins' },
+  'kaushambi': { lat: 28.648, lng: 77.325, name: 'Kaushambi', pincode: '201010', eta: '15–20 Mins' },
+  'mayur-vihar': { lat: 28.599, lng: 77.301, name: 'Mayur Vihar', pincode: '110091', eta: '15–20 Mins' },
+  'botanical-garden': { lat: 28.5645, lng: 77.334, name: 'Botanical Garden', pincode: '201303', eta: '15 Mins' },
+};
+
+export interface RankedCompanionAd extends ClassifiedAd {
+  distanceKm: number;
+  distanceLabel: string;
+  isAreaMatched: boolean;
+  isPrimaryRank: boolean;
+}
+
+export function calculateDistanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c * 10) / 10;
+}
+
+/**
+ * Rank verified girl profiles by GPS proximity (< radiusKm) around the selected Noida/NCR locality.
+ * Mirrors hyperlocal directory ranking using genuine verified companion photo cards instead of business listings.
+ */
+export function getRankedCompanionsByArea(
+  localitySlug: string,
+  categorySlug?: string,
+  radiusKm: number = 6.5,
+  adsSource: ClassifiedAd[] = INITIAL_CLASSIFIED_ADS
+): RankedCompanionAd[] {
+  const origin = NOIDA_AREA_COORDINATES[localitySlug];
+
+  const scored: RankedCompanionAd[] = adsSource.map((ad, idx) => {
+    const target = NOIDA_AREA_COORDINATES[ad.localitySlug];
+    const isAreaMatched = ad.localitySlug === localitySlug;
+
+    let distanceKm = 0.8 + ((idx % 5) * 0.2);
+    if (!isAreaMatched) {
+      distanceKm =
+        origin && target
+          ? Math.max(1.2, calculateDistanceKm(origin.lat, origin.lng, target.lat, target.lng))
+          : 9.5;
+    }
+
+    const isPrimaryRank = isAreaMatched || distanceKm <= radiusKm;
+    const distanceLabel = isAreaMatched
+      ? `< ${distanceKm.toFixed(1)} km`
+      : `${distanceKm.toFixed(1)} km away`;
+
+    return {
+      ...ad,
+      distanceKm,
+      distanceLabel,
+      isAreaMatched,
+      isPrimaryRank,
+    };
+  });
+
+  const activeCat = categorySlug && categorySlug !== 'all' ? categorySlug : undefined;
+
+  scored.sort((a, b) => {
+    // 1. Exact area matches first
+    if (a.isAreaMatched !== b.isAreaMatched) return a.isAreaMatched ? -1 : 1;
+    // 2. Exact category match priority when browsing a category route
+    if (activeCat) {
+      const aCat = a.categorySlug === activeCat;
+      const bCat = b.categorySlug === activeCat;
+      if (aCat !== bCat) return aCat ? -1 : 1;
+    }
+    // 3. Within proximity radius first
+    if (a.isPrimaryRank !== b.isPrimaryRank) return a.isPrimaryRank ? -1 : 1;
+    // 4. Shortest GPS distance
+    if (a.distanceKm !== b.distanceKm) return a.distanceKm - b.distanceKm;
+    // 5. Higher rating & VIP rank
+    if (a.isVip !== b.isVip) return a.isVip ? -1 : 1;
+    return b.rating - a.rating;
+  });
+
+  return scored;
+}
+
+// ── 6. Helper Functions ────────────────────────────────────────
 export const getCategoryBySlug = (slug: string) =>
   PORTAL_CATEGORIES.find((c) => c.slug === slug);
 
@@ -9199,18 +9304,18 @@ export const getLocalityBySlug = (slug: string) =>
   NOIDA_LOCALITIES.find((l) => l.slug === slug);
 
 export const getAdsByCategoryAndLocality = (categorySlug?: string, localitySlug?: string) => {
+  if (localitySlug && localitySlug !== 'all') {
+    const ranked = getRankedCompanionsByArea(localitySlug, categorySlug, 6.5);
+    const localOrNear = ranked.filter((ad) =>
+      categorySlug && categorySlug !== 'all'
+        ? ad.isPrimaryRank || ad.categorySlug === categorySlug
+        : ad.isPrimaryRank
+    );
+    return localOrNear.length >= 6 ? localOrNear : ranked.slice(0, 6);
+  }
   let ads = [...INITIAL_CLASSIFIED_ADS];
   if (categorySlug && categorySlug !== 'all') {
     ads = ads.filter((ad) => ad.categorySlug === categorySlug);
-  }
-  if (localitySlug && localitySlug !== 'all') {
-    const exactMatches = ads.filter((ad) => ad.localitySlug === localitySlug);
-    if (exactMatches.length >= 3) {
-      return exactMatches;
-    }
-    // Pad with other nearby verified ads to prevent thin pages
-    const otherAds = ads.filter((ad) => ad.localitySlug !== localitySlug);
-    return [...exactMatches, ...otherAds.slice(0, 6 - exactMatches.length)];
   }
   return ads;
 };

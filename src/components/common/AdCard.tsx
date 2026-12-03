@@ -6,11 +6,13 @@ import { Link } from 'react-router-dom';
 import ReviewModal from '@/components/common/ReviewModal';
 
 interface AdCardProps {
-  ad: ClassifiedAd;
+  ad: ClassifiedAd & { distanceLabel?: string };
   featured?: boolean;
+  distanceBadge?: string;
 }
 
-export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false }) => {
+export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false, distanceBadge }) => {
+  const proximityText = distanceBadge || ad.distanceLabel;
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [ratingState, setRatingState] = useState({
     rating: ad.rating,
@@ -127,7 +129,7 @@ export const AdCard: React.FC<AdCardProps> = ({ ad, featured = false }) => {
               </button>
 
               <span className="text-emerald-700 font-bold text-[8px] sm:text-[9px] uppercase tracking-wider bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
-                24/7 Outcall
+                {proximityText || '24/7 Outcall'}
               </span>
             </div>
           </div>
